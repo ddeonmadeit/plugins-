@@ -55,8 +55,8 @@ jobs:
         if: steps.cache.outputs.cache-hit != 'true'
         run: |
           set -eo pipefail
-          sudo apt-get update
-          sudo apt-get install -y unzip p7zip-full python3-numpy python3-scipy python3-soundfile
+          sudo apt-get -o Acquire::Retries=5 update
+          sudo apt-get -o Acquire::Retries=5 install -y unzip p7zip-full python3-numpy python3-scipy python3-soundfile
           mkdir -p libraries
           for builder in plugins/*/library/build_library.py; do
             [[ -f "$builder" ]] || continue
@@ -111,8 +111,8 @@ jobs:
       - name: Install dependencies
         if: env.PLUGINS != ''
         run: |
-          sudo apt-get update
-          sudo apt-get install -y ninja-build xvfb ffmpeg libasound2-dev libx11-dev libxrandr-dev libxinerama-dev \
+          sudo apt-get -o Acquire::Retries=5 update
+          sudo apt-get -o Acquire::Retries=5 install -y ninja-build xvfb ffmpeg libasound2-dev libx11-dev libxrandr-dev libxinerama-dev \
             libxcursor-dev libxcomposite-dev libxi-dev libfreetype-dev libfontconfig1-dev libcurl4-openssl-dev \
             python3-numpy python3-scipy python3-soundfile python3-matplotlib
 
