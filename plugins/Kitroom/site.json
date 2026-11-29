@@ -28,7 +28,7 @@
   "whatsNew": {
     "version": "1.17.1",
     "items": [
-      "Now on Windows: a 64-bit VST3 for FL Studio and Ableton Live on Windows 10 and 11, with an installer, a zip, and a one-line PowerShell command that installs or updates every plugin.",
+      "Now on Windows: a 64-bit VST3 for FL Studio and Ableton Live on Windows 10 and 11, with an installer, a zip, and a one-line PowerShell command that installs or updates it.",
       "On Mac nothing changes: this is the same plugin as 1.17.0, so there's no need to update."
     ]
   }
