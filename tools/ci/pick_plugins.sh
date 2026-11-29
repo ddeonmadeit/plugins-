@@ -1,13 +1,19 @@
 #!/usr/bin/env bash
 # Which plugins this run builds (space-separated, may be empty). A push to a branch builds the plugins it
 # changed (all of them when shared code changed, none for CI / site / docs only; see changed_plugins.py),
-# plus, on main, every plugin due a release. Pull requests, tags, manual runs and a branch's first push
-# build everything. Needs GH_TOKEN and BEFORE (github.event.before).
+# plus, on main, every plugin due a release. Pull requests, tags, manual runs, a branch's first push and a
+# commit whose message contains "[build all]" build everything. Needs GH_TOKEN and BEFORE (github.event.before).
 set -eo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 meta() { python3 "$ROOT/tools/ci/plugin_meta.py" --only "$1" | python3 -c "import json,sys; p=json.load(sys.stdin)[0]; print($2)"; }
 all="$(python3 "$ROOT/tools/ci/plugin_meta.py" --names | tr '\n' ' ')"
 if [[ "$GITHUB_EVENT_NAME" != push || "$GITHUB_REF" == refs/tags/* || -z "$BEFORE" || "$BEFORE" =~ ^0+$ ]]; then
+    echo $all
+    exit 0
+fi
+# "[build all]" in the pushed commit's message builds everything: a CI-only change otherwise builds nothing,
+# so this is how a change to the workflow or the packaging scripts gets tested on a branch.
+if git -C "$ROOT" log -1 --format=%B "${GITHUB_SHA:-HEAD}" 2> /dev/null | grep -qF "[build all]"; then
     echo $all
     exit 0
 fi

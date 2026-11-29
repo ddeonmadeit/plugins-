@@ -396,9 +396,18 @@ jobs:
       - name: Configure (clang-cl, x64)
         if: env.PLUGINS != ''
         run: |
-          clang-cl --version
+          # The standalone LLVM, not the clang 19 bundled with Visual Studio (first on PATH after vcvars), whose
+          # intrin.h breaks C files ("attribute 'target' multiversioning cannot be combined with always_inline").
+          llvm="/c/Program Files/LLVM/bin"
+          major=$("$llvm/clang-cl.exe" --version 2>/dev/null | sed -n 's/.*clang version \([0-9]*\).*/\1/p' | head -1)
+          if [[ -z "$major" || "$major" -lt 20 ]]; then
+            choco upgrade llvm -y --no-progress > /dev/null
+          fi
+          "$llvm/clang-cl.exe" --version
+          tool() { cygpath -m "$llvm/$1.exe"; }
           cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DDD_BUILD_HARNESS=OFF -DDD_BUILD_TESTS=OFF \
-                -DCMAKE_C_COMPILER=clang-cl -DCMAKE_CXX_COMPILER=clang-cl -DCMAKE_LINKER=lld-link -DCMAKE_AR=llvm-lib
+                -DCMAKE_C_COMPILER="$(tool clang-cl)" -DCMAKE_CXX_COMPILER="$(tool clang-cl)" \
+                -DCMAKE_LINKER="$(tool lld-link)" -DCMAKE_AR="$(tool llvm-lib)"
 
       - name: Build
         if: env.PLUGINS != ''
