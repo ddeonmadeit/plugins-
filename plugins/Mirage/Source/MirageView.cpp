@@ -226,7 +226,7 @@ void HueDot::paint (juce::Graphics& g)
 
 //==============================================================================
 HueWheel::HueWheel (juce::RangedAudioParameter& p, int size)
-    : param (p), attachment (p, [this] (float v) { hue = v; repaint(); })
+    : attachment (p, [this] (float v) { hue = v; repaint(); })
 {
     setSize (size, size);
     dd::gui::setHelp (*this, "Hue", "Drag around the ring to turn every colour of the panel. Double-click for the original red and orange.");

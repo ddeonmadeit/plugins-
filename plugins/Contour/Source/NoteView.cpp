@@ -1491,7 +1491,7 @@ void SessionView::DragKey::mouseDrag (const juce::MouseEvent& e)
     });
 }
 
-SessionView::SessionView (ContourProcessor& p, EditorState& s, NoteCanvas& c) : proc (p), state (s), canvas (c)
+SessionView::SessionView (ContourProcessor& p, EditorState&, NoteCanvas& c) : proc (p), canvas (c)
 {
     playKey.onClick = [this] { canvas.togglePlay(); };
     loadKey.onClick = [this]

@@ -27,7 +27,6 @@ private:
         void resized() override;
 
     private:
-        KitroomProcessor& proc;
         dd::gui::TopBar topBar;
         dd::gui::DescriptionLine description;
         KitView kit;

@@ -69,7 +69,7 @@ const juce::StringArray& motionHelp()
 
 //==============================================================================
 ChoiceKeys::ChoiceKeys (juce::RangedAudioParameter& p, int columns, const juce::StringArray& help)
-    : param (p), attachment (p, [this] (float v)
+    : attachment (p, [this] (float v)
       {
           const int index = juce::roundToInt (v);
           for (int i = 0; i < keys.size(); ++i)

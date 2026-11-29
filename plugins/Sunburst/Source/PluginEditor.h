@@ -26,7 +26,6 @@ private:
         void resized() override;
 
     private:
-        SunburstProcessor& proc;
         dd::gui::TopBar topBar;
         dd::gui::DescriptionLine description;
         dd::gui::TapeStopControl tapeStop;

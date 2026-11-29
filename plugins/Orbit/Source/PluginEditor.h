@@ -13,7 +13,6 @@ public:
     void resized() override;
 
 private:
-    juce::RangedAudioParameter& param;
     juce::ParameterAttachment attachment;
     juce::OwnedArray<dd::gui::Key> keys;
     int cols;

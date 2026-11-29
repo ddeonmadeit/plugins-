@@ -72,8 +72,7 @@ std::map<juce::String, juce::String> kitroomHelp()
 } // namespace
 
 KitroomEditor::Content::Content (KitroomProcessor& p)
-    : proc (p),
-      topBar (p.presets, "KIT", "ROOM", "Live Drum Kit / Multi-Mic"),
+    : topBar (p.presets, "KIT", "ROOM", "Live Drum Kit / Multi-Mic"),
       description (topBar.presets()),
       kit (p),
       element (p),

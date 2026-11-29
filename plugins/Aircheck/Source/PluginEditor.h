@@ -26,7 +26,6 @@ private:
         void resized() override;
 
     private:
-        AircheckProcessor& proc;
         dd::gui::TopBar topBar;
         dd::gui::DescriptionLine description;
         dd::gui::Panel tune, shift, eq, voice, comp, deess, smooth, air, dbl, chorus, vocoder, delay, reverb, tapeP, output;

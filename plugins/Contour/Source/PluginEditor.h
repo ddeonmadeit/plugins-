@@ -26,7 +26,6 @@ private:
         void resized() override;
 
     private:
-        ContourProcessor& proc;
         contour::EditorState state;
         dd::gui::TopBar topBar;
         dd::gui::DescriptionLine description;

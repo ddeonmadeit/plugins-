@@ -1078,7 +1078,7 @@ void SessionView::DragKey::mouseDrag (const juce::MouseEvent& e)
     });
 }
 
-SessionView::SessionView (HushProcessor& p, EditorState& s, SoundCanvas& c) : proc (p), state (s), canvas (c)
+SessionView::SessionView (HushProcessor& p, EditorState&, SoundCanvas& c) : proc (p), canvas (c)
 {
     playKey.onClick = [this] { canvas.togglePlay(); };
     loadKey.onClick = [this]

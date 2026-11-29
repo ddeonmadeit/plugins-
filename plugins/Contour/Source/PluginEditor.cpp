@@ -8,8 +8,7 @@ const juce::Colour kA = dd::gui::sunset::orange;
 } // namespace
 
 ContourEditor::Content::Content (ContourProcessor& p)
-    : proc (p),
-      topBar (p.presets, "CON", "TOUR", "Note Editor"),
+    : topBar (p.presets, "CON", "TOUR", "Note Editor"),
       description (topBar.presets()),
       follow (p),
       notes ("Notes", 14, 8, kA),

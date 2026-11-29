@@ -26,7 +26,6 @@ private:
         void resized() override;
 
     private:
-        AfterglowProcessor& proc;
         dd::gui::TopBar topBar;   // no description line: the horizon shows the preset's name and description
         dd::gui::LampSwitch polySwitch;
         dd::gui::TapeStopControl tapeStop;

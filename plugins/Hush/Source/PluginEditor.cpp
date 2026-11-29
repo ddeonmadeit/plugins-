@@ -45,8 +45,7 @@ private:
 } // namespace
 
 HushEditor::Content::Content (HushProcessor& p)
-    : proc (p),
-      topBar (p.presets, "HU", "SH", "Per-Sound De-Esser"),
+    : topBar (p.presets, "HU", "SH", "Per-Sound De-Esser"),
       description (topBar.presets()),
       follow (p),
       sounds ("Sounds", 14, 8, kA),

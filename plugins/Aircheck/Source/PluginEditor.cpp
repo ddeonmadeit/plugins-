@@ -10,8 +10,7 @@ const juce::Colour kA = sunset::orange;
 } // namespace
 
 AircheckEditor::Content::Content (AircheckProcessor& p)
-    : proc (p),
-      topBar (p.presets, "AIR", "CHECK", "Vocal Chain + Tuning + Pitch Shift"),
+    : topBar (p.presets, "AIR", "CHECK", "Vocal Chain + Tuning + Pitch Shift"),
       description (topBar.presets()),
       tune ("Pitch Correction", 5, 4, kA),
       shift ("Pitch Shift", 2, 4, kA),

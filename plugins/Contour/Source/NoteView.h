@@ -190,7 +190,6 @@ private:
 
     void timerCallback() override;
     ContourProcessor& proc;
-    EditorState& state;
     NoteCanvas& canvas;
     dd::gui::Key playKey { "Play" }, loadKey { "Load" }, bounceKey { "Print" }, clearKey { "Clear" }, keyKey { "Detect Key" };
     DragKey dragKey { *this };

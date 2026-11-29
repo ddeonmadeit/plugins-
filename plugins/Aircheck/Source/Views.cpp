@@ -25,8 +25,7 @@ void glowStroke (juce::Graphics& g, const juce::Path& p, float width, float glow
 
 //==============================================================================
 ShiftView::ShiftView (AircheckProcessor& p)
-    : proc (p),
-      shiftAtt (*p.apvts.getParameter ("pitchShift"), [this] (float v) { shift = v; repaint(); }),
+    : shiftAtt (*p.apvts.getParameter ("pitchShift"), [this] (float v) { shift = v; repaint(); }),
       formantAtt (*p.apvts.getParameter ("pitchFormant"), [this] (float v) { formant = v; repaint(); })
 {
     shiftAtt.sendInitialUpdate();

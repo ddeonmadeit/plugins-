@@ -42,7 +42,6 @@ private:
     void timerCallback() override;
     juce::Rectangle<float> plotArea() const;
     void setFrom (juce::Point<float>);
-    AircheckProcessor& proc;
     juce::ParameterAttachment shiftAtt, formantAtt;
     float shift = 0.0f, formant = 0.0f;
     bool popup = false;   // a right-click opens the automation menu and moves nothing

@@ -79,8 +79,7 @@ std::map<juce::String, juce::String> sunburstHelp()
 } // namespace
 
 SunburstEditor::Content::Content (SunburstProcessor& p)
-    : proc (p),
-      topBar (p.presets, "SUN", "BURST", "Acoustic / Electric Guitar"),
+    : topBar (p.presets, "SUN", "BURST", "Acoustic / Electric Guitar"),
       description (topBar.presets()),
       tapeStop (p.apvts),
       guitar (p),

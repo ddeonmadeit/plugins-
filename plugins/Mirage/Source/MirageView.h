@@ -134,7 +134,6 @@ public:
 
 private:
     void setFrom (juce::Point<float>);
-    juce::RangedAudioParameter& param;
     juce::ParameterAttachment attachment;
     juce::Image ring;
     float hue = 0.0f;

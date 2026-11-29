@@ -18,17 +18,20 @@ mkdir -p "$DIST"
 DIST="$(cd "$DIST" && pwd)"
 
 ISCC="${ISCC:-}"
-for c in "/c/Program Files (x86)/Inno Setup 6/ISCC.exe" "/c/Program Files/Inno Setup 6/ISCC.exe"; do
+for c in "/c/Program Files (x86)/Inno Setup "*/ISCC.exe "/c/Program Files/Inno Setup "*/ISCC.exe; do
     [[ -n "$ISCC" || ! -f "$c" ]] || ISCC="$c"
 done
 [[ -n "$ISCC" ]] || { echo "Inno Setup's ISCC.exe not found (choco install innosetup)"; exit 1; }
+command -v 7z > /dev/null || PATH="/c/Program Files/7-Zip:$PATH"
 
 # DD_ONLY=SubGrit restricts packaging to the plugins built in this run.
 python3 "$ROOT/tools/ci/plugin_meta.py" ${DD_ONLY:+--only "$DD_ONLY"} > "$DIST/plugins.json"
-count=$(python3 -c "import json; print(len(json.load(open('$DIST/plugins.json'))))")
+# Paths go to Windows Python as separate arguments: Git Bash converts those (/d/a/... -> D:/a/...), not paths
+# inside a -c string.
+count=$(python3 -c "import json, sys; print(len(json.load(open(sys.argv[1]))))" "$DIST/plugins.json")
 
 for i in $(seq 0 $((count - 1))); do
-    meta() { python3 -c "import json; print(json.load(open('$DIST/plugins.json'))[$i]['$1'])"; }
+    meta() { python3 -c "import json, sys; print(json.load(open(sys.argv[1]))[$i]['$1'])" "$DIST/plugins.json"; }
     target=$(meta target); product=$(meta product); version=$(meta version); kind=$(meta kind)
     vst3="$BUILD/plugins/$target/${target}_artefacts/Release/VST3/$product.vst3"
     [[ -f "$vst3/Contents/x86_64-win/$product.vst3" ]] || { echo "missing $vst3/Contents/x86_64-win/$product.vst3"; exit 1; }

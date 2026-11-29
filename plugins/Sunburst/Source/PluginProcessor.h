@@ -69,7 +69,6 @@ private:
     double sr = 44100.0;
     double hostBeat = 0.0, freeBeat = 0.0, bpm = 120.0;
     float modWheel = 0.0f, bendValue = 0.0f;
-    std::array<float, kChunk> dblScratch {};
 
     dd::Biquad sideLowCut[2];
     dd::GlueCompressor glue;

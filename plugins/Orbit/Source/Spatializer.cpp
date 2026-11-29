@@ -438,7 +438,7 @@ void Spatializer::process (const float* inL, const float* inR, float* outL, floa
 void Spatializer::renderSegment (const float* inL, const float* inR, float* outL, float* outR, int n, int q)
 {
     constexpr float invK = 1.0f / (float) kMaxChunk;
-    auto ramp = [q, invK] (float a, float b, int j) noexcept { return a + (b - a) * (float) (q + j + 1) * invK; };
+    auto ramp = [q] (float a, float b, int j) noexcept { return a + (b - a) * (float) (q + j + 1) * invK; };
     const bool speakers = speakersNow;
 
     std::fill (wetL.begin(), wetL.begin() + n, 0.0f);

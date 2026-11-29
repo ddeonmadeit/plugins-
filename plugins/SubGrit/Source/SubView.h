@@ -37,5 +37,4 @@ private:
     struct Ring { float age = 1.0f, strength = 0.0f; };
     std::array<Ring, 5> rings {};
     int note = -1;
-    double lastTick = 0.0;
 };

@@ -96,7 +96,7 @@ private:
 
     // Late field.
     std::array<dd::DelayBuffer, kLines> lines;
-    std::array<float, kLines> lineLen {}, lineGain {}, lineDampA {}, lineState {}, lineOut {};
+    std::array<float, kLines> lineLen {}, lineGain {}, lineDampA {}, lineState {};
     std::array<double, kLines> modPhase {};
     std::array<float, kLines> modRate {}, modPrev {}, modNext {};
 

@@ -18,8 +18,7 @@ constexpr int kFxW = 272;   // the effects side of the deck
 
 //==============================================================================
 AfterglowEditor::Content::Content (AfterglowProcessor& p)
-    : proc (p),
-      topBar (p.presets, "AFTER", "GLOW", "Pads / Textures / Soundscapes"),
+    : topBar (p.presets, "AFTER", "GLOW", "Pads / Textures / Soundscapes"),
       polySwitch (*p.apvts.getParameter ("perfPoly"), "Poly", sunset::amber),
       tapeStop (p.apvts),
       horizon (p),

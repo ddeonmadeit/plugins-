@@ -177,7 +177,6 @@ private:
 
     void timerCallback() override;
     HushProcessor& proc;
-    EditorState& state;
     SoundCanvas& canvas;
     dd::gui::Key playKey { "Play" }, loadKey { "Load" }, bounceKey { "Print" }, clearKey { "Clear" };
     DragKey dragKey { *this };
