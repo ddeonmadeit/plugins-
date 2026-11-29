@@ -1,15 +1,18 @@
 # ddeonmadeit plugins: agent guide
 
 Monorepo for audio plugins (VST3 + AU + Standalone) built with JUCE 9 and CMake. The owner
-uses **FL Studio and Ableton Live on macOS**; every plugin must ship as a universal (arm64 + x86_64) VST3 and AU
-and work in both (key names, install steps and help text cover both DAWs; see "DAWs" under Conventions).
-Development happens in a Linux container, and macOS binaries are built by GitHub Actions.
+uses **FL Studio and Ableton Live on macOS and Windows**; every plugin must ship as a universal (arm64 + x86_64)
+VST3 and AU for macOS and a 64-bit VST3 for Windows 10 / 11, and work in both DAWs (key names, install steps and
+help text cover both DAWs and both systems; see "DAWs" under Conventions). Development happens in a Linux
+container; macOS and Windows binaries are built by GitHub Actions (Windows with clang-cl, never MSVC's cl.exe:
+Orbit's DSP uses Clang vector extensions, and the top-level CMakeLists.txt refuses anything else).
 
 **Download page (permanent): https://ddeonmadeit.github.io/plugins-/**. CI rebuilds it on every push to
 `main` and every release. Every plugin in `plugins/` appears there automatically; its download buttons go
 live once it has a release. **Releasing = version bump**: when a push to `main` contains a plugin whose
 `site.json` has `"publish": true` and whose `VERSION` (in its CMakeLists.txt) has no release yet, CI builds,
-validates and releases it as `<Name>-v<version>`. New plugins start with `"publish": false`; flip it when the
+validates and releases it as `<Name>-v<version>` (one release with the macOS .pkg / .zip and the Windows
+.exe / .zip, created only once Linux QA, the macOS job and the Windows job all passed). New plugins start with `"publish": false`; flip it when the
 owner is happy. To ship an update, bump `VERSION` and push. Details: `.claude/skills/mac-release/SKILL.md`.
 A push builds only the plugins it changed plus releases due (`tools/ci/pick_plugins.sh`; shared code = all, CI / site / docs = none),
 and the site keeps the published previews of plugins not rebuilt, so a one-plugin change is live in ~15 min.
@@ -17,6 +20,10 @@ and the site keeps the published previews of plugins not rebuilt, so a one-plugi
 Installers aren't notarized yet (that needs the owner's Apple Developer ID; CI is ready for it, see the
 mac-release skill), so a double-clicked .pkg gets macOS's "Apple could not verify" warning. The no-warning
 install is the Terminal command the page offers: `curl -fsSL https://ddeonmadeit.github.io/plugins-/install.sh | bash`.
+The Windows installers aren't code-signed either (that needs the owner's code-signing certificate), so a
+double-clicked .exe may get SmartScreen's "Windows protected your PC"; the no-warning install is the PowerShell
+command: `irm https://ddeonmadeit.github.io/plugins-/install.ps1 | iex` (one UAC prompt, runs the same installers
+silently; `tools/ci/test_install_ps1.ps1` runs it for real on every Windows CI build).
 When an author name is needed anywhere (signing, credits, metadata), the owner's is **DEON**.
 
 ## Skills (read the matching one before starting)
@@ -27,7 +34,7 @@ When an author name is needed anywhere (signing, credits, metadata), the owner's
 | Check how a plugin sounds without ears: render, analyze, fix | `.claude/skills/audio-qa/SKILL.md` |
 | Design bass / 808 / artist-style presets | `.claude/skills/preset-design/SKILL.md` |
 | Sample-based instrument (real drums etc.): sourcing, library pipeline, streaming, shipping samples | `.claude/skills/sample-plugin/SKILL.md` |
-| Build, sign, package and release for macOS / FL Studio / Ableton | `.claude/skills/mac-release/SKILL.md` |
+| Build, sign, package and release for macOS and Windows / FL Studio / Ableton | `.claude/skills/mac-release/SKILL.md` |
 | JUCE 9 API gotchas hit so far | `.claude/skills/juce-gotchas/SKILL.md` |
 
 ## Layout
@@ -54,21 +61,27 @@ modules/dd_gui            house look (see "Visual style"): DARK/LITE theme token
                           grid Panel, TopBar + PresetBar keys + DescriptionLine, Atmosphere, console Scope, TapeStopControl,
                           materials (keycaps, lit keys, trays, switches, console, wells), embedded Instrument Sans (fonts/, SIL OFL)
 plugins/<Name>/           one plugin: CMakeLists.txt, Source/, Presets/<CATEGORY>/NN_Name.json, qa.json,
-                          site.json (tagline, description, accent, highlights, installTips for the download page),
-                          optional library/ (sample library builder) and README-mac.txt (zip README notes)
+                          site.json (tagline, description, accent, highlights, installTips for the download page:
+                          wording for both systems), optional library/ (sample library builder) and README.txt
+                          (notes appended to both zips' README, so no .pkg / Cmd-only wording)
 templates/plugin/         scaffold used by tools/new_plugin.py (//@SYNTH //@EFFECT blocks)
 tools/harness/            generic headless CLI compiled per plugin (render any notes at any tempo, snapshot, stress, param-info)
 tools/qa/                 analyze.py (objective audio QA), variety.py (presets = different instruments?), spectrum.py (tonal balance),
                           tone.py (match a reference sound: width, tremolo, warble, octave balance),
                           preset_lint/fill/normalize, run_qa.sh, drum_velocity.py,
                           vocal/ (real singers from VocalSet: pitch engine vs Rubber Band, de-esser / Smooth / comp, presets' esses + EQ)
-tools/ci/                 plugin_meta.py (reads dd_add_plugin args + site.json), package_macos.sh (+ sample libraries),
-                          macos_signing.sh + notarize_macos.sh (Developer ID, active once the owner adds the secrets)
-tools/site/               make_previews.py, build_site.py + template.html (download page), install.sh (Terminal
-                          installer template), release_notes.py
+tools/ci/                 plugin_meta.py (reads dd_add_plugin args + site.json), pick_build.sh (what a job builds and
+                          releases), package_macos.sh / package_windows.sh (+ sample libraries), macos_signing.sh +
+                          notarize_macos.sh (Developer ID, active once the owner adds the secrets), test_install_ps1.ps1
+tools/site/               make_previews.py, build_site.py + template.html (download page with a Mac / Windows switch),
+                          install.sh (Terminal) and install.ps1 (PowerShell) installer templates, release_notes.py
 packaging/macos/          Install.command + README.txt shipped in the zip
-.github/workflows/        build.yml: sample libraries (built once, cached) -> Linux QA + previews and macOS
-                          universal build/sign/package/validate -> GitHub Release -> download site (gh-pages)
+packaging/windows/        installer.iss (Inno Setup: VST3 -> C:\Program Files\Common Files\VST3, libraries ->
+                          C:\ProgramData\ddeonmadeit\<Name>\Library, uninstall in Settings > Apps), Install.cmd /
+                          Install.ps1 + README.txt shipped in the zip
+.github/workflows/        build.yml: sample libraries (built once, cached) -> Linux QA + previews, macOS universal
+                          build/sign/package/auval/pluginval and Windows x64 build/pluginval/package/installer test
+                          -> GitHub Release (both systems) -> download site (gh-pages)
 ```
 
 ## Everyday commands
@@ -108,7 +121,10 @@ libfreetype-dev, libfontconfig1-dev, xvfb; Python: numpy, scipy, soundfile, matp
   (Contour, Hush) and calls `dd::gui::giveKeysOnlyTo (content, canvas)` so buttons and menus never hold the keys;
   keys the canvas doesn't use must return false so they reach the DAW (Space stops its transport).
   Capture plugins (Contour, Hush) work against the song timeline: in Ableton that means Arrangement View.
-  Site/README text names the steps for both DAWs.
+  Site/README text names the steps for both DAWs, on both systems (Windows: Settings is Ctrl+, in Ableton, FL scans
+  C:\Program Files\Common Files\VST3). Shortcuts use `isCommandDown()` (Cmd on Mac, Ctrl on Windows); text that
+  names one says both. Paths go through JUCE special locations (sample libraries: `commonApplicationDataDirectory`
+  + `ddeonmadeit/<Name>/Library` off macOS, i.e. C:\ProgramData on Windows), never a hard-coded Mac path.
 - Use `DD_PLUGIN_NAME` / `DD_PLUGIN_VERSION` / `DD_PLUGIN_COMPANY`, not `JucePlugin_*`, so sources also
   compile into the harness.
 - `setStateInformation` must use `dd::replaceStateExactly()` (pluginval fails with plain `replaceState`).
@@ -178,11 +194,13 @@ Every plugin follows it exactly; it replaced the earlier brushed-brown-metal loo
 1. `tools/qa/run_qa.sh <Name>` passes: no NaN/Inf, true peak <= 0 dBTP, no DC, sub mono, presets within
    the plugin's loudness window, no near-duplicate presets, stress test clean at 1 / 128 / 1024 samples and 96 kHz,
    every control's right-click opens its automation menu and every edit reaches the host inside a gesture.
-2. pluginval strictness 8 passes on Linux (and on macOS in CI), auval passes in CI.
+2. pluginval strictness 8 passes on Linux (and on macOS and Windows in CI), auval passes in CI.
 3. You looked at the UI snapshot and the spectrogram sheet (`qa-out/<Name>/renders/sheet.png`).
-4. The macOS job is green and its artifact contains `<Name>-<ver>-macOS.pkg` and `.zip`.
-5. Released: the Release `<Name>-v<ver>` has both assets, and the download page shows the new version
-   with working links (check https://ddeonmadeit.github.io/plugins-/ after the `site` job).
+4. The macOS job is green and its artifact contains `<Name>-<ver>-macOS.pkg` and `.zip`; the Windows job is
+   green (pluginval strictness 8, the PowerShell installer test) and its artifact contains `<Name>-<ver>-Windows.exe`
+   and `.zip`.
+5. Released: the Release `<Name>-v<ver>` has all four assets, and the download page shows the new version
+   with working links for both systems (check https://ddeonmadeit.github.io/plugins-/ after the `site` job).
 
 ## Plugins
 

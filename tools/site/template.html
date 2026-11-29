@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ddeonmadeit plugins</title>
-<meta name="description" content="Free VST3 and AU plugins for macOS, for FL Studio and Ableton Live.">
+<meta name="description" content="Free VST3 and AU plugins for macOS and Windows, for FL Studio and Ableton Live.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -55,6 +55,11 @@ ul.hl { margin: 14px 0 0; padding-left: 18px; color: var(--dim); display: grid; 
 .btn.primary { background: var(--c); color: #0b0b0d; }
 .btn.secondary { border: 1px solid var(--edge); color: var(--fg); font-size: 14px; }
 .btn:focus-visible, .chip:focus-visible, .play:focus-visible, summary:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+/* Mac / Windows: the page shows one system's downloads and steps at a time (html[data-os]). */
+html[data-os="mac"] .only-win, html[data-os="win"] .only-mac { display: none !important; }
+.os-switch { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; font-size: 14px; color: var(--dim); }
+.os-switch .chip { --c: var(--flame); }
+.dl hr { border: 0; border-top: 1px solid var(--edge); margin: 2px 0; width: 100%; }
 .req { font-size: 13px; color: var(--dim); margin: 0; }
 .soon { color: var(--dim); font-size: 14px; margin: 0; }
 
@@ -68,6 +73,7 @@ code { font-family: var(--mono); font-size: 13px; background: var(--track); padd
 .quick h2 { margin: 0; font-family: var(--display); font-weight: 700; font-size: 28px; letter-spacing: 0.03em; line-height: 1; }
 .quick p { margin: 0; color: var(--dim); max-width: 70ch; }
 .quick p b { color: var(--fg); font-weight: 600; }
+.quick .os { display: grid; gap: 10px; }
 .cmd { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: stretch; }
 .cmd code { display: block; background: var(--bg); border: 1px solid var(--edge); border-radius: 8px; padding: 10px 12px; font-size: 13px; line-height: 1.45; }
 .cmd.small code { font-size: 11.5px; padding: 8px 10px; }
@@ -104,9 +110,19 @@ footer { margin-top: 48px; color: var(--dim); font-size: 13px; display: grid; ga
   <header class="site">
     <p class="eyebrow">ddeonmadeit</p>
     <h1>PLUGINS</h1>
-    <p class="lede">Free <b>VST3 + AU</b> instruments and effects for <b>macOS</b> (Apple Silicon and Intel), for FL Studio and Ableton Live (and any DAW that loads VST3 or AU). Every download link on this page always points at the newest release.</p>
+    <p class="lede">Free instruments and effects for <b>Windows</b> (64-bit, VST3) and <b>macOS</b> (Apple Silicon and Intel, VST3 + AU), for FL Studio and Ableton Live (and any DAW that loads VST3 or AU). Every download link on this page always points at the newest release.</p>
+    <div class="os-switch" role="group" aria-label="Show downloads for">
+      <span>Downloads for</span>
+      <button class="chip" type="button" data-os="win" aria-pressed="false">Windows</button>
+      <button class="chip" type="button" data-os="mac" aria-pressed="false">Mac</button>
+    </div>
   </header>
-  <section class="quick" id="quick" aria-labelledby="quick-h" hidden>
+  <section class="quick only-win" id="quick-win" aria-labelledby="quick-win-h" hidden>
+    <h2 id="quick-win-h">Install on Windows with one command</h2>
+    <p>Press the <b>Windows key</b>, type <b>PowerShell</b>, press Enter, paste this line and press Enter. It installs every plugin, or updates the ones you already have, without the <b>“Windows protected your PC”</b> warning. Click <b>Yes</b> when Windows asks whether to allow changes. Close FL Studio and Ableton Live first.</p>
+    <div class="cmd" id="cmd-win"></div>
+  </section>
+  <section class="quick only-mac" id="quick" aria-labelledby="quick-h" hidden>
     <h2 id="quick-h">Install without the macOS warning</h2>
     <p>Open <b>Terminal</b> (press <b>⌘ Space</b>, type <b>Terminal</b>, press Return), paste this line and press Return. It installs every plugin, or updates the ones you already have, and macOS won't say <b>“Apple could not verify…”</b>. When it asks for your Mac password, type it and press Return (nothing shows while you type).</p>
     <div class="cmd" id="cmd-all"></div>
@@ -114,7 +130,8 @@ footer { margin-top: 48px; color: var(--dim); font-size: 13px; display: grid; ga
   <main id="plugins"></main>
   <footer>
     <p id="updated"></p>
-    <p id="notary"></p>
+    <p id="notary" class="only-mac"></p>
+    <p id="smartscreen" class="only-win"></p>
   </footer>
 </div>
 <audio id="player" preload="none"></audio>
@@ -123,6 +140,16 @@ const SITE = __SITE__;
 const PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>';
 const PAUSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg>';
 const player = document.getElementById("player");
+// Which system's downloads to show: the visitor's, until they pick the other one.
+function pickOs(os) {
+  document.documentElement.dataset.os = os;
+  document.querySelectorAll(".os-switch .chip").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.os === os)));
+  try { localStorage.setItem("dd-os", os); } catch (e) {}
+}
+let savedOs = null;
+try { savedOs = localStorage.getItem("dd-os"); } catch (e) {}
+pickOs(savedOs === "win" || savedOs === "mac" ? savedOs : (/Windows/i.test(navigator.userAgent) ? "win" : "mac"));
+document.querySelectorAll(".os-switch .chip").forEach(b => b.addEventListener("click", () => { pickOs(b.dataset.os); redraw(); }));
 const rows = [];
 let current = null;
 
@@ -168,7 +195,7 @@ function cmdBox(text, small) {
   const code = el("code", null, text);
   const btn = el("button", "copy", "Copy");
   btn.type = "button";
-  btn.setAttribute("aria-label", "Copy the Terminal command");
+  btn.setAttribute("aria-label", "Copy the command");
   btn.addEventListener("click", async () => {
     try { await navigator.clipboard.writeText(text); }
     catch (e) { const r = document.createRange(); r.selectNodeContents(code); const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand("copy"); }
@@ -179,15 +206,25 @@ function cmdBox(text, small) {
   return box;
 }
 function pluginCmd(p) { return SITE.installCmd + " -s " + p.product; }
+function pluginCmdWin(p) { return "& ([scriptblock]::Create((irm " + SITE.installScriptWin + "))) " + p.product; }
 
 function installSteps(p) {
-  const d = el("details", "install");
-  d.append(el("summary", null, "How to install (FL Studio, Ableton Live)"));
-  const ol = el("ol");
-  const where = "FL Studio: Options → Manage plugins → Find more plugins. " + p.product + " appears under " + (p.kind === "SYNTH" ? "Generators" : "Effects") + ".";
+  const kindWhere = p.kind === "SYNTH" ? "Generators" : "Effects";
+  const track = p.kind === "SYNTH" ? "a MIDI track." : "a track.";
+  const where = "FL Studio: Options → Manage plugins → Find more plugins. " + p.product + " appears under " + kindWhere + ".";
+  const list = (summary, cls, steps, extra) => {
+    const d = el("details", "install " + cls);
+    d.append(el("summary", null, summary));
+    const ol = el("ol");
+    steps.forEach(s => ol.append(el("li", null, s)));
+    if (extra) ol.append(extra);
+    d.append(ol);
+    return d;
+  };
+
   const ableton = "Ableton Live: Settings (⌘,) → Plug-Ins: turn on Use Audio Units and Use VST3 Plug-In System Folders, then click Rescan. "
-    + p.product + " appears in the browser under Plug-Ins (ddeonmadeit folder); drag it onto " + (p.kind === "SYNTH" ? "a MIDI track." : "a track.");
-  const steps = p.release && !p.release.notarized ? [
+    + p.product + " appears in the browser under Plug-Ins (ddeonmadeit folder); drag it onto " + track;
+  const mac = p.release && !p.release.notarized ? [
     "Easiest, with no macOS warning: open Terminal, paste the command under the download button, press Return and type your Mac password when asked.",
     "Or download the .pkg and double-click it. macOS says “Apple could not verify…” the first time: click Done, open System Settings → Privacy & Security, click Open Anyway, then run the .pkg again.",
     where,
@@ -197,14 +234,29 @@ function installSteps(p) {
     where,
     ableton,
   ];
-  steps.push(...(p.installTips || []));
-  steps.push("Updating from an older version: quit your DAW, run the new .pkg (it replaces the old version), then reopen. Your projects keep all their settings and the new presets appear in the plugin's preset menu. If Ableton still shows the old version, click Rescan in Settings → Plug-Ins.");
-  steps.forEach(s => ol.append(el("li", null, s)));
-  const alt = el("li");
-  alt.innerHTML = "No admin password? Download the .zip, unzip it, and run <code>bash ~/Downloads/" + p.product + "-*-macOS/Install.command</code> in Terminal.";
-  ol.append(alt);
-  d.append(ol);
-  return d;
+  mac.push(...(p.installTips || []));
+  mac.push("Updating from an older version: quit your DAW, run the new .pkg (it replaces the old version), then reopen. Your projects keep all their settings and the new presets appear in the plugin's preset menu. If Ableton still shows the old version, click Rescan in Settings → Plug-Ins.");
+  const macAlt = el("li");
+  macAlt.innerHTML = "No admin password? Download the .zip, unzip it, and run <code>bash ~/Downloads/" + p.product + "-*-macOS/Install.command</code> in Terminal.";
+
+  const abletonWin = "Ableton Live: Settings (Ctrl+,) → Plug-Ins: turn on Use VST3 Plug-In System Folders, then click Rescan. "
+    + p.product + " appears in the browser under Plug-Ins (ddeonmadeit folder); drag it onto " + track;
+  const win = [
+    "Easiest, with no Windows warning: close your DAW, open PowerShell (Windows key, type PowerShell, Enter), paste the command under the download button, press Enter and click Yes when Windows asks.",
+    "Or download the .exe and double-click it. The installers aren't code-signed yet, so Windows may say “Windows protected your PC”: click More info, then Run anyway.",
+    "It installs into C:\\Program Files\\Common Files\\VST3" + (p.library ? " (and its sound library into C:\\ProgramData\\ddeonmadeit)." : "."),
+    where,
+    abletonWin,
+  ];
+  win.push(...(p.installTips || []));
+  win.push("Updating from an older version: close your DAW, run the new installer (it replaces the old version), then reopen. Your projects keep all their settings. Settings → Apps uninstalls it.");
+  const winAlt = el("li");
+  winAlt.innerHTML = "Prefer a zip? Download it, right-click → Extract All, then double-click <code>Install.cmd</code> in the unzipped folder.";
+
+  const frag = document.createDocumentFragment();
+  frag.append(list("How to install on Windows (FL Studio, Ableton Live)", "only-win", win, winAlt),
+              list("How to install on Mac (FL Studio, Ableton Live)", "only-mac", mac, macAlt));
+  return frag;
 }
 
 function presetPlayer(p) {
@@ -260,10 +312,21 @@ function render() {
     const dl = el("div", "dl");
     if (p.release) {
       dl.append(el("div", "ver", "Version " + p.release.version + " · " + p.release.date));
-      if (p.release.pkg) { const b = el("a", "btn primary", "Download for Mac (.pkg, " + mb(p.release.pkg.size) + ")"); b.href = p.release.pkg.url; dl.append(b); }
-      if (p.release.zip) { const b = el("a", "btn secondary", "Zip + install script (" + mb(p.release.zip.size) + ")"); b.href = p.release.zip.url; dl.append(b); }
-      if (p.release.pkg && !p.release.notarized) { dl.append(el("p", "req", "No-warning install, paste in Terminal:"), cmdBox(pluginCmd(p), true)); }
-      dl.append(el("p", "req", "macOS 11 or newer · Apple Silicon + Intel · VST3 + AU"));
+      const winPart = el("div", "only-win"), macPart = el("div", "only-mac");
+      winPart.style.display = macPart.style.display = "grid"; winPart.style.gap = macPart.style.gap = "10px";
+      if (p.release.exe) {
+        const b = el("a", "btn primary", "Download for Windows (.exe, " + mb(p.release.exe.size) + ")"); b.href = p.release.exe.url; winPart.append(b);
+        if (p.release.winzip) { const z = el("a", "btn secondary", "Zip + install script (" + mb(p.release.winzip.size) + ")"); z.href = p.release.winzip.url; winPart.append(z); }
+        winPart.append(el("p", "req", "No-warning install, paste in PowerShell:"), cmdBox(pluginCmdWin(p), true));
+        winPart.append(el("p", "req", "Windows 10 or 11 · 64-bit · VST3"));
+      } else {
+        winPart.append(el("p", "soon", "The Windows version comes with the next release."));
+      }
+      if (p.release.pkg) { const b = el("a", "btn primary", "Download for Mac (.pkg, " + mb(p.release.pkg.size) + ")"); b.href = p.release.pkg.url; macPart.append(b); }
+      if (p.release.zip) { const b = el("a", "btn secondary", "Zip + install script (" + mb(p.release.zip.size) + ")"); b.href = p.release.zip.url; macPart.append(b); }
+      if (p.release.pkg && !p.release.notarized) { macPart.append(el("p", "req", "No-warning install, paste in Terminal:"), cmdBox(pluginCmd(p), true)); }
+      macPart.append(el("p", "req", "macOS 11 or newer · Apple Silicon + Intel · VST3 + AU"));
+      dl.append(winPart, macPart);
       const notes = el("a", "req", "Release notes and older versions"); notes.href = p.release.url; dl.append(notes);
     } else {
       dl.append(el("p", "soon", "Not released yet. Check back soon."));
@@ -279,6 +342,11 @@ function render() {
     document.getElementById("cmd-all").replaceWith(cmdBox(SITE.installCmd, false));
     document.getElementById("quick").hidden = false;
     document.getElementById("notary").textContent = "The installers aren't notarized by Apple yet, so a double-clicked .pkg gets the “Apple could not verify” warning once (System Settings → Privacy & Security → Open Anyway). The Terminal command installs the same .pkg without it.";
+  }
+  if (SITE.plugins.some(p => p.release && p.release.exe)) {
+    document.getElementById("cmd-win").replaceWith(cmdBox(SITE.installCmdWin, false));
+    document.getElementById("quick-win").hidden = false;
+    document.getElementById("smartscreen").textContent = "The Windows installers aren't code-signed yet, so a double-clicked .exe may get “Windows protected your PC” (More info → Run anyway). The PowerShell command runs the same installers without it.";
   }
 }
 function redraw() { rows.forEach(r => { if (!r.row.hidden) drawWave(r, current === r && isFinite(player.duration) ? player.currentTime / player.duration : 0); }); }

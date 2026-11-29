@@ -12,8 +12,8 @@ AFTERGLOW: PLAYING IT
   a lead preset glide and play legato as designed. It stays as you set it when you change presets.
   Pads like held chords and the sustain pedal; leads (mono / legato presets) like overlapping notes.
   LIVE presets play real recorded instruments (strings, piano, harp, flute, sax, horns, organ,
-  mallets). They need the instrument library (about 100 MB): the .pkg installs it, and with the
-  .zip Install.command copies the "Afterglow Library" folder. Without it those layers stay silent
+  mallets). They need the instrument library (about 100 MB): the installer puts it in place, and with
+  the .zip the install script copies the "Afterglow Library" folder. Without it those layers stay silent
   and the screen says NOT INSTALLED. Play harder for the louder recorded dynamic.
   ARP (bottom right) plays the notes you hold one at a time, in time with the song; the menu beside
   it sets the speed. The ARPS presets have it on.
@@ -24,8 +24,8 @@ AFTERGLOW: PLAYING IT
   once so it appears in the track's automation chooser, then draw it in Arrangement View.
 
 UPDATING
-  Quit your DAW, run the new .pkg (it replaces the old version), then reopen your project. Sounds
-  you already used keep all their settings. Update the same way you first installed (.pkg or zip).
+  Quit your DAW, run the new installer (it replaces the old version), then reopen your project. Sounds
+  you already used keep all their settings. Update the same way you first installed (installer or zip).
 
   Live instruments: VSCO 2 Community Edition and the Versilian Community Sample Library by
   Versilian Studios, CC0 (public domain). See ATTRIBUTION.txt in the library folder.

@@ -192,6 +192,8 @@ jobs:
     name: macOS universal (VST3 + AU)
     needs: libraries
     runs-on: macos-15
+    outputs:
+      notarized: ${{ steps.notarize.outputs.notarized }}
     steps:
       - uses: actions/checkout@v4
 
@@ -216,47 +218,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RELEASE_INPUT: ${{ github.event.inputs.release }}
           BEFORE: ${{ github.event.before }}
-        run: |
-          set -eo pipefail
-          meta() { python3 tools/ci/plugin_meta.py --only "$1" | python3 -c "import json,sys; p=json.load(sys.stdin)[0]; print($2)"; }
-          released() { gh release view "$1" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; }
-          releases=""; only=""; nothing=""
-          if [[ "$GITHUB_REF" == refs/tags/*-v* ]]; then
-            plugin="${GITHUB_REF_NAME%-v*}"; version="${GITHUB_REF_NAME##*-v}"
-            python3 tools/ci/plugin_meta.py --only "$plugin" > /dev/null || { echo "::error::No plugin named '$plugin' in plugins/"; exit 1; }
-            declared=$(meta "$plugin" "p['version']")
-            [[ "$declared" == "$version" ]] || { echo "::error::Tag says $plugin $version but its CMakeLists.txt says VERSION $declared"; exit 1; }
-            releases="$plugin"; only="$plugin"
-          elif [[ -n "$RELEASE_INPUT" ]]; then
-            python3 tools/ci/plugin_meta.py --only "$RELEASE_INPUT" > /dev/null || { echo "::error::No plugin named '$RELEASE_INPUT' in plugins/"; exit 1; }
-            version=$(meta "$RELEASE_INPUT" "p['version']")
-            ! released "$RELEASE_INPUT-v$version" || { echo "::error::$RELEASE_INPUT $version is already released. Bump VERSION first."; exit 1; }
-            releases="$RELEASE_INPUT"; only="$RELEASE_INPUT"
-          elif [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main ]]; then
-            # Release on version bump: every plugin with "publish": true in site.json whose VERSION has no release yet.
-            for p in $(python3 tools/ci/plugin_meta.py --names); do
-              if [[ "$(meta "$p" "p['site'].get('publish', False)")" == True ]] && ! released "$p-v$(meta "$p" "p['version']")"; then
-                releases="$releases $p"
-              fi
-            done
-          fi
-          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" != refs/tags/* ]]; then
-            # Branch pushes build only what changed (plus releases due on main).
-            picked="$(BEFORE="$BEFORE" tools/ci/pick_plugins.sh)"
-            if [[ "$(echo $picked)" != "$(python3 tools/ci/plugin_meta.py --names | tr '\n' ' ' | xargs)" ]]; then
-              only="$(echo $picked | tr ' ' ',')"
-              [[ -n "$only" ]] || nothing=1
-            fi
-          fi
-          if [[ -n "$only" ]]; then echo "DD_ONLY=$only" >> "$GITHUB_ENV"; fi
-          echo "RELEASES=$(echo $releases)" >> "$GITHUB_ENV"
-          if [[ -n "$nothing" ]]; then
-            echo "PLUGINS=" >> "$GITHUB_ENV"
-            echo "Building: nothing"
-          else
-            echo "PLUGINS=$(python3 tools/ci/plugin_meta.py ${only:+--only $only} --names | tr '\n' ' ')" >> "$GITHUB_ENV"
-            echo "Building: $(python3 tools/ci/plugin_meta.py ${only:+--only $only} --names | tr '\n' ' ')  Releasing: $(echo ${releases:-nothing})"
-          fi
+        run: tools/ci/pick_build.sh
 
       - name: Cache JUCE
         uses: actions/cache@v4
@@ -340,6 +302,7 @@ jobs:
           done
 
       - name: Notarize releases
+        id: notarize
         if: env.RELEASES != '' && env.DD_SIGN_INSTALLER != ''
         env:
           APPLE_ID: ${{ secrets.APPLE_ID }}
@@ -351,7 +314,7 @@ jobs:
             version=$(python3 tools/ci/plugin_meta.py --only "$p" | python3 -c "import json,sys; print(json.load(sys.stdin)[0]['version'])")
             tools/ci/notarize_macos.sh "dist/$p-$version-macOS.pkg" "dist/$p-$version-macOS.zip"
           done
-          echo "DD_NOTARIZED=1" >> "$GITHUB_ENV"
+          echo "notarized=1" >> "$GITHUB_OUTPUT"
 
       - name: Upload installers
         if: env.PLUGINS != ''
@@ -362,22 +325,196 @@ jobs:
             dist/*.pkg
             dist/*.zip
 
+  windows:
+    name: Windows x64 (VST3)
+    needs: libraries
+    runs-on: windows-2022
+    defaults:
+      run:
+        shell: bash
+    steps:
+      # Shell scripts must keep their LF line endings (and Install.cmd its CRLF, see .gitattributes).
+      - name: Keep line endings as committed
+        run: git config --global core.autocrlf false
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Tools on PATH
+        run: |
+          # The CI scripts call python3, which Windows doesn't have; its print() also ends lines with CRLF,
+          # which bash would keep in every name it reads.
+          mkdir -p "$HOME/shims"
+          printf '#!/bin/bash\nset -o pipefail\npython "$@" | tr -d "\\r"\n' > "$HOME/shims/python3"
+          chmod +x "$HOME/shims/python3"
+          cygpath -w "$HOME/shims" >> "$GITHUB_PATH"
+          python -m pip install --quiet ninja
+
+      - name: Restore sample libraries
+        uses: actions/cache/restore@v4
+        with:
+          path: libraries
+          key: ${{ needs.libraries.outputs.key }}
+          enableCrossOsArchive: true
+          fail-on-cache-miss: true
+
+      - name: Point plugins at their libraries
+        run: |
+          for d in libraries/*/; do
+            [[ -d "$d" ]] || continue
+            p=$(basename "$d")
+            echo "$(echo "$p" | tr '[:lower:]' '[:upper:]')_LIBRARY=$(cygpath -w "$PWD/libraries/$p")" >> "$GITHUB_ENV"
+          done
+
+      - name: Pick plugins
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_INPUT: ${{ github.event.inputs.release }}
+          BEFORE: ${{ github.event.before }}
+        run: tools/ci/pick_build.sh
+
+      # clang-cl needs the Visual Studio environment (Windows SDK, C++ library, rc.exe).
+      - name: Visual Studio environment
+        if: env.PLUGINS != ''
+        shell: pwsh
+        run: |
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * `
+                  -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          cmd /c "`"$vs\VC\Auxiliary\Build\vcvars64.bat`" > nul && set" | ForEach-Object {
+            if ($_ -match '^([^=]+)=(.*)$') { "$($Matches[1])=$($Matches[2])" | Out-File $env:GITHUB_ENV -Append -Encoding utf8 }
+          }
+
+      - name: Cache JUCE
+        uses: actions/cache@v4
+        with:
+          path: build/_deps
+          key: juce-windows-${{ hashFiles('CMakeLists.txt') }}
+
+      - name: Configure (clang-cl, x64)
+        if: env.PLUGINS != ''
+        run: |
+          clang-cl --version
+          cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DDD_BUILD_HARNESS=OFF -DDD_BUILD_TESTS=OFF \
+                -DCMAKE_C_COMPILER=clang-cl -DCMAKE_CXX_COMPILER=clang-cl -DCMAKE_LINKER=lld-link -DCMAKE_AR=llvm-lib
+
+      - name: Build
+        if: env.PLUGINS != ''
+        run: |
+          targets=""
+          for p in $PLUGINS; do targets="$targets ${p}_VST3"; done
+          cmake --build build --parallel --target $targets
+
+      - name: Validate VST3 (pluginval)
+        if: env.PLUGINS != ''
+        run: |
+          # GitHub's asset server now and then answers with something that is not the zip: retry until it is.
+          for i in 1 2 3 4 5; do
+            if curl -fsSL --retry 3 -o pluginval.zip https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_Windows.zip \
+                && unzip -tq pluginval.zip > /dev/null; then break; fi
+            echo "pluginval download $i failed, retrying"; sleep $((i * 5))
+          done
+          unzip -q pluginval.zip -d pluginval
+          python3 tools/ci/plugin_meta.py > plugins.json
+          for p in $PLUGINS; do
+            product=$(python3 -c "import json; print({x['target']: x['product'] for x in json.load(open('plugins.json'))}['$p'])")
+            vst3=$(cygpath -w "$PWD/build/plugins/$p/${p}_artefacts/Release/VST3/$product.vst3")
+            pluginval/pluginval.exe --strictness-level 8 --validate-in-process --timeout-ms 600000 \
+              --output-dir "$(cygpath -w "$PWD/pluginval-logs")" --validate "$vst3"
+          done
+
+      - name: Package (installer + zip)
+        if: env.PLUGINS != ''
+        run: |
+          choco upgrade innosetup -y --no-progress > /dev/null   # installs or updates Inno Setup (6.3+ needed)
+          tools/ci/package_windows.sh build dist libraries
+
+      # The site's PowerShell installer, run for real on the installers just built (the runner is an
+      # administrator, as the script makes itself): install, "up to date", reinstall, uninstall.
+      - name: Test the PowerShell installer
+        if: env.PLUGINS != ''
+        run: |
+          python3 - <<'EOF'
+          import hashlib, json, pathlib, sys
+          sys.path.insert(0, "tools/site")
+          import build_site
+          items = []
+          for p in json.load(open("dist/plugins.json")):
+              exe = pathlib.Path("dist/%s-%s-Windows.exe" % (p["target"], p["version"])).resolve()
+              items.append((p["product"], p["version"], {"url": exe.as_uri(), "size": exe.stat().st_size,
+                                                         "sha256": hashlib.sha256(exe.read_bytes()).hexdigest()}))
+          open("test-install.ps1", "w", newline="\r\n").write(build_site.install_ps1("https://example.invalid/", items))
+          EOF
+          powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/ci/test_install_ps1.ps1 test-install.ps1 dist/plugins.json
+
+      - name: Upload installers
+        if: env.PLUGINS != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: Windows-installers
+          path: |
+            dist/*.exe
+            dist/*.zip
+
+      - name: Upload pluginval logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Windows-pluginval-logs
+          path: pluginval-logs
+
+  # One GitHub Release per plugin due, with the macOS and Windows installers, once every check passed.
+  release:
+    name: GitHub Releases
+    needs: [linux-qa, macos, windows]
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/') || github.event.inputs.release != '')
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pick releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_INPUT: ${{ github.event.inputs.release }}
+          BEFORE: ${{ github.event.before }}
+        run: tools/ci/pick_build.sh
+
+      - name: Download macOS installers
+        if: env.RELEASES != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: macOS-installers
+          path: dist
+
+      - name: Download Windows installers
+        if: env.RELEASES != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: Windows-installers
+          path: dist
+
       - name: Publish GitHub Releases
         if: env.RELEASES != ''
         env:
           GH_TOKEN: ${{ github.token }}
+          DD_NOTARIZED: ${{ needs.macos.outputs.notarized }}
         run: |
           set -eo pipefail
+          ls -la dist
           for p in $RELEASES; do
             version=$(python3 tools/ci/plugin_meta.py --only "$p" | python3 -c "import json,sys; print(json.load(sys.stdin)[0]['version'])")
+            assets=("dist/$p-$version-macOS.pkg" "dist/$p-$version-macOS.zip" "dist/$p-$version-Windows.exe" "dist/$p-$version-Windows.zip")
+            for a in "${assets[@]}"; do [[ -f "$a" ]] || { echo "::error::missing $a"; exit 1; }; done
             python3 tools/site/release_notes.py "$p" "$version" > "dist/$p-notes.md"
-            gh release create "$p-v$version" "dist/$p-$version-macOS.pkg" "dist/$p-$version-macOS.zip" \
+            gh release create "$p-v$version" "${assets[@]}" \
               --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$p $version" --notes-file "dist/$p-notes.md"
           done
 
   site:
     name: Download site (GitHub Pages)
-    needs: [linux-qa, macos]
+    needs: [linux-qa, macos, windows, release]
     if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/'))
     runs-on: ubuntu-24.04
     concurrency:

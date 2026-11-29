@@ -1,6 +1,6 @@
 SUNBURST: PLAYING THE GUITARS
-  Sunburst needs its sample library (about 130 MB of recorded guitars). The .pkg installs it for
-  you; with the .zip, Install.command copies the "Sunburst Library" folder. Without it the plug-in
+  Sunburst needs its sample library (about 130 MB of recorded guitars). The installer puts it in
+  place; with the .zip, the install script copies the "Sunburst Library" folder. Without it the plug-in
   opens but shows "SAMPLE LIBRARY NOT FOUND".
 
   Keys (FL Studio note names, C5 = middle C; Ableton names every key two octaves lower,
@@ -29,5 +29,5 @@ SUNBURST: PLAYING THE GUITARS
   library folder.
 
 UPDATING
-  Quit your DAW, run the new .pkg (it replaces the old version and keeps the sample library up to
+  Quit your DAW, run the new installer (it replaces the old version and keeps the sample library up to
   date), then reopen your project. Your settings are kept.

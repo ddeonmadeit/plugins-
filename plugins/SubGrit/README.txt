@@ -7,5 +7,5 @@ PLAYING 808s
   POLY (top right) plays chords with any preset; switch it off for mono 808 slides and glides.
 
 UPDATING
-  Quit your DAW, run the new .pkg (it replaces the old version), then reopen your project. Sounds
-  you already used keep all their settings. Update the same way you first installed (.pkg or zip).
+  Quit your DAW, run the new installer (it replaces the old version), then reopen your project. Sounds
+  you already used keep all their settings. Update the same way you first installed (installer or zip).

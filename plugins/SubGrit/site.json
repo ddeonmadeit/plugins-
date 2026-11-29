@@ -17,11 +17,10 @@
     "Notes play at real pitch: the classic 808 range is C2–C3 in FL Studio's piano roll, C0–C1 in Ableton's (or use the Octave knob)."
   ],
   "whatsNew": {
-    "version": "1.16.0",
+    "version": "1.16.1",
     "items": [
-      "Automate any control the way FL's own plugins do: right-click it and choose Create automation clip (FL Studio's own menu, also Link to controller; Cubase, Bitwig, Reaper and Studio One open its automation lane). In Ableton the right-click menu says where to pick it in the track's automation chooser. A right-click never moves anything.",
-      "Works on the six macros, POLY and every knob under ALL KNOBS.",
-      "Point at a control and the line under the presets says RIGHT-CLICK: AUTOMATE."
+      "Now on Windows: a 64-bit VST3 for FL Studio and Ableton Live on Windows 10 and 11, with an installer, a zip, and a one-line PowerShell command that installs or updates every plugin.",
+      "On Mac nothing changes: this is the same plugin as 1.16.0, so there's no need to update."
     ]
   }
 }

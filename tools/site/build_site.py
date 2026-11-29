@@ -6,11 +6,12 @@ Build the download site (one page listing every plugin in plugins/).
   python3 tools/site/build_site.py --releases releases.json --previews qa-out/site-previews --out _site
 
 Each plugin's download block points at its newest published release tagged "<Plugin>-v<version>"
-with assets "<Plugin>-<version>-macOS.pkg/.zip". A plugin with "publish": true but no release yet is
+with assets "<Plugin>-<version>-macOS.pkg/.zip" and "<Plugin>-<version>-Windows.exe/.zip". A plugin with "publish": true but no release yet is
 listed as "not released yet"; unpublished plugins without a release are left off the page.
 Text comes from plugins/<Plugin>/site.json; previews from tools/site/make_previews.py.
-Also writes install.sh (from tools/site/install.sh): the Terminal installer the page offers, with the
-newest .pkg of every released plugin baked in.
+Also writes install.sh (from tools/site/install.sh) and install.ps1 (from tools/site/install.ps1): the
+Terminal (macOS) and PowerShell (Windows) installers the page offers, with the newest installer of every
+released plugin baked in.
 """
 import argparse
 import datetime
@@ -51,8 +52,16 @@ def latest_release(releases, target):
                     "date": (r.get("published_at") or "")[:10],
                     # release_notes.py marks releases whose installers Apple notarized
                     "notarized": NOTARIZED_MARK in (r.get("body") or ""),
-                    "pkg": asset("-macOS.pkg"), "zip": asset("-macOS.zip")}
+                    "pkg": asset("-macOS.pkg"), "zip": asset("-macOS.zip"),
+                    "exe": asset("-Windows.exe"), "winzip": asset("-Windows.zip")}
     return best
+
+
+def install_ps1(site_url, plugins):
+    """tools/site/install.ps1 with (product, version, exe asset) baked in for each plugin."""
+    lines = ["        '%s|%s|%s|%s|%d'" % (name, version, exe["url"], exe["sha256"], exe["size"]) for name, version, exe in plugins]
+    script = open(os.path.join(HERE, "install.ps1")).read()
+    return script.replace("__SITE_URL__", site_url).replace("__RELEASES__", "\n".join(lines))
 
 
 def main():
@@ -70,7 +79,9 @@ def main():
     owner, name = args.repo.split("/", 1)
     site_url = "https://%s.github.io/%s/" % (owner.lower(), name)
     site = {"repo": args.repo, "generated": datetime.date.today().isoformat(), "plugins": [],
-            "installCmd": "curl -fsSL %sinstall.sh | bash" % site_url}
+            "installCmd": "curl -fsSL %sinstall.sh | bash" % site_url,
+            "installCmdWin": "irm %sinstall.ps1 | iex" % site_url,
+            "installScriptWin": "%sinstall.ps1" % site_url}
     for p in plugins:
         s = p.get("site", {})
         release = latest_release(releases, p["target"])
@@ -82,6 +93,7 @@ def main():
                  "accent": s.get("accent", "#ff5a1f"), "highlights": s.get("highlights", []),
                  "installTips": s.get("installTips", []), "previewNote": s.get("previewNote", ""),
                  "whatsNew": s.get("whatsNew"),
+                 "library": os.path.exists(os.path.join(ROOT, "plugins", p["target"], "library", "build_library.py")),
                  "release": release, "previews": []}
 
         src = os.path.join(args.previews, p["target"])
@@ -106,6 +118,10 @@ def main():
     script = script.replace("__SITE_URL__", site_url).replace("__RELEASES__", "\n".join(lines))
     open(os.path.join(args.out, "install.sh"), "w").write(script)
     print("wrote %s/install.sh (%d plugins)" % (args.out, len(lines)))
+
+    win = [(e["product"], e["release"]["version"], e["release"]["exe"]) for e in site["plugins"] if e["release"] and e["release"]["exe"]]
+    open(os.path.join(args.out, "install.ps1"), "w", newline="\r\n").write(install_ps1(site_url, win))
+    print("wrote %s/install.ps1 (%d plugins)" % (args.out, len(win)))
 
     html = open(os.path.join(HERE, "template.html")).read()
     data = json.dumps(site, separators=(",", ":")).replace("</", "<\\/")

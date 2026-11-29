@@ -2,7 +2,7 @@ dd_add_plugin(Orbit
     PRODUCT_NAME "Orbit"
     PLUGIN_CODE  Orbt
     KIND         EFFECT
-    VERSION      1.3.0
+    VERSION      1.3.1
     PRESETS_DIR  Presets
     SOURCES
         Source/PluginProcessor.cpp

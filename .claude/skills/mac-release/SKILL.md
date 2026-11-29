@@ -1,9 +1,9 @@
 ---
 name: mac-release
-description: Build, sign, validate, package and release plugins for macOS (FL Studio, Logic, Ableton) through GitHub Actions, and explain installation to the user. Use when shipping a plugin, debugging the macOS CI job, or answering "how do I install it".
+description: Build, sign, validate, package and release plugins for macOS and Windows (FL Studio, Logic, Ableton) through GitHub Actions, and explain installation to the user. Use when shipping a plugin, debugging the macOS or Windows CI job, or answering "how do I install it".
 ---
 
-# macOS build and release
+# macOS and Windows build and release
 
 There is no Mac in the dev container. `.github/workflows/build.yml` does it on `macos-15` for every
 plugin listed by `tools/ci/plugin_meta.py` (parsed from each `dd_add_plugin()` call):
@@ -22,16 +22,56 @@ plugin listed by `tools/ci/plugin_meta.py` (parsed from each `dd_add_plugin()` c
    during an editor test: the VM's paravirtual Metal driver, which real Macs never load); any other failure
    fails the job.
 6. Released plugins only, when Developer ID is set up: `tools/ci/notarize_macos.sh` (notarytool submit --wait,
-   staple the pkg, staple the bundles inside the zip) and `DD_NOTARIZED=1` for the release notes.
-7. Upload artifact `macOS-installers`; in a release run, `gh release create <Name>-v<version>` (the tag is
-   created at the built commit) named "<Name> <version>" with those two files and notes from
-   `tools/site/release_notes.py`.
+   staple the pkg, staple the bundles inside the zip); the job's `notarized` output becomes `DD_NOTARIZED=1`
+   for the release notes.
+7. Upload artifact `macOS-installers`.
+
+What each job builds and releases comes from `tools/ci/pick_build.sh` (macOS, Windows and release jobs alike).
+
+## Windows (the `windows` job, `windows-2022`, Git Bash steps)
+
+1. `git config --global core.autocrlf false` before checkout (scripts keep LF; `.gitattributes` keeps
+   `Install.cmd` CRLF). The CI scripts call `python3`: a shim on PATH runs `python` and strips the CRLF its
+   print() writes, or every name bash reads would end in `\r`.
+2. vcvars64 (via vswhere) exported to `$GITHUB_ENV`, then configure with Ninja and
+   `-DCMAKE_C_COMPILER=clang-cl -DCMAKE_CXX_COMPILER=clang-cl -DCMAKE_LINKER=lld-link -DCMAKE_AR=llvm-lib`
+   (LLVM from the runner image; lld-link and llvm-lib because JUCE's LTO flag for clang-cl is `-flto`, which
+   link.exe / lib.exe can't read). Never MSVC's cl.exe: Orbit uses Clang vector extensions, and the root
+   CMakeLists.txt refuses it. The C++ runtime is linked statically (`CMAKE_MSVC_RUNTIME_LIBRARY`), so no
+   Visual C++ Redistributable is needed. Harness and tests are off; only `<Name>_VST3` is built.
+3. pluginval strictness 8 (`pluginval_Windows.zip`, logs uploaded on failure). Sample-based plugins get
+   `<NAME>_LIBRARY` pointed at the restored libraries (Windows paths via `cygpath -w`).
+4. `tools/ci/package_windows.sh`: `<Name>-<ver>-Windows.zip` (the .vst3 folder, "<Name> Library", Install.cmd +
+   Install.ps1, README.txt in CRLF) and `<Name>-<ver>-Windows.exe` from `packaging/windows/installer.iss`
+   (Inno Setup 6.3+, `choco upgrade innosetup`): VST3 -> `C:\Program Files\Common Files\VST3\<Name>.vst3`, library
+   -> `C:\ProgramData\ddeonmadeit\<Name>\Library` (where the plug-in looks off macOS), AppId `ddeonmadeit.<Name>`
+   (Settings > Apps entry `ddeonmadeit.<Name>_is1`, version in DisplayVersion), old files removed first,
+   uninstaller in `C:\ProgramData\ddeonmadeit\Uninstall\<Name>`. Git Bash rewrites `/D...` switches as paths,
+   so ISCC runs under `MSYS_NO_PATHCONV=1`.
+5. `tools/ci/test_install_ps1.ps1` runs the site's `install.ps1` (a copy whose URLs are `file:///` the
+   installers just built) in Windows PowerShell 5.1: install everything, "already installed", `-Reinstall`, an
+   unknown name, then the uninstaller.
+6. Upload artifact `Windows-installers`.
+
+Not code-signed: SmartScreen may say "Windows protected your PC" on a double-clicked .exe (More info > Run
+anyway). The PowerShell command avoids it (files fetched by PowerShell carry no download mark). Signing needs
+the owner's Authenticode certificate (or Azure Trusted Signing), then a `signtool sign` of the DLL and the
+installer in `package_windows.sh` (not written yet).
+
+## Release and site
+
+The `release` job (push to main, a release tag, or a manual run with release = <Name>) runs after Linux QA,
+macOS and Windows all passed: for each plugin `pick_build.sh` lists, `gh release create <Name>-v<version>` (the
+tag is created at the built commit) named "<Name> <version>" with the four installers
+(`-macOS.pkg/.zip`, `-Windows.exe/.zip`) and notes from `tools/site/release_notes.py` (Windows and Mac steps).
 
 The Linux job runs the full audio QA (`tools/qa/run_qa.sh`) plus pluginval, uploads `qa-report`, and
 renders preset previews (`tools/site/make_previews.py`) as the `site-previews` artifact.
 
-The `site` job (push to main or a release tag, after both jobs) queries the releases API, runs
-`tools/site/build_site.py` (writes `index.html` and `install.sh`, the Terminal installer) and force-pushes a single-commit `gh-pages` branch. GitHub Pages serves it at
+The `site` job (push to main or a release tag, after the release job) queries the releases API, runs
+`tools/site/build_site.py` (writes `index.html`, `install.sh`, the Terminal installer, and `install.ps1`, the
+PowerShell one) and force-pushes a single-commit `gh-pages` branch. The page shows the visitor's system (a
+Windows / Mac switch, remembered per browser). GitHub Pages serves it at
 **https://ddeonmadeit.github.io/plugins-/** (Pages was enabled automatically by the first gh-pages push;
 nothing to configure). Each plugin's card uses `plugins/<Name>/site.json` and its newest release.
 
@@ -39,7 +79,7 @@ nothing to configure). Each plugin's card uses `plugins/<Name>/site.json` and it
 
 No `gh` CLI: use the GitHub MCP tools (`mcp__github__actions_list` / `actions_get` / `get_job_logs`)
 on `ddeonmadeit/plugins-`. After a push, find the run for the branch, wait for it, read failing job logs.
-Fix and push again until both jobs are green.
+Fix and push again until every job is green.
 
 ## Releasing
 
@@ -54,8 +94,8 @@ release = <Name>, or push a `<Name>-v<version>` tag from their own machine. From
 works: the GitHub integration gets 403 on workflow dispatch and the git proxy drops tag pushes. Plain
 branch pushes are fine, hence the version-bump model.
 3. When the run finishes, verify: `mcp__github__actions_list` shows the run green; the asset URL
-   `https://github.com/ddeonmadeit/plugins-/releases/download/<Name>-v<ver>/<Name>-<ver>-macOS.pkg`
-   answers `curl -sI` with 302; https://ddeonmadeit.github.io/plugins-/ shows the version.
+   `https://github.com/ddeonmadeit/plugins-/releases/download/<Name>-v<ver>/<Name>-<ver>-macOS.pkg` (and
+   `-Windows.exe`) answers `curl -sI` with 302; https://ddeonmadeit.github.io/plugins-/ shows the version.
 
 If the macOS job is cancelled before any step ran (annotation "The job was not acquired by Runner of type
 hosted even after multiple attempts": GitHub ran out of macOS runners), nothing is released, and from this

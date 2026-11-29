@@ -1,6 +1,6 @@
 KITROOM: KEYS AND SOUNDS
-  Kitroom needs its sound library (about 250 MB of multi-mic drum recordings). The .pkg installs it
-  for you; with the .zip, Install.command copies the "Kitroom Library" folder. Without it the plug-in
+  Kitroom needs its sound library (about 250 MB of multi-mic drum recordings). The installer puts it
+  in place; with the .zip, the install script copies the "Kitroom Library" folder. Without it the plug-in
   opens but shows "Drum samples not found".
 
   Every piece of the kit is on its own key, General MIDI layout. FL Studio names (C5 = middle C):
@@ -24,5 +24,5 @@ KITROOM: KEYS AND SOUNDS
   from the Versilian Community Sample Library, CC0. See ATTRIBUTION.txt in the library folder.
 
 UPDATING
-  Quit your DAW, run the new .pkg (it replaces the old version and keeps the sound library up to
+  Quit your DAW, run the new installer (it replaces the old version and keeps the sound library up to
   date), then reopen your project. Kits you already used keep all their settings.

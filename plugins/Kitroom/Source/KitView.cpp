@@ -946,8 +946,12 @@ void KitView::paint (juce::Graphics& g)
         g.drawText ("Drum samples not found", r.removeFromTop (50), juce::Justification::centredBottom);
         g.setColour (kCream);
         g.setFont (dd::gui::LookAndFeel::font (13.0f));
-        g.drawFittedText ("Install Kitroom with its .pkg (or Install.command) so the sample library\nis in Library/Application Support/ddeonmadeit/Kitroom.",
-                          r.toNearestInt().reduced (16, 6), juce::Justification::centred, 3);
+       #if JUCE_WINDOWS
+        const char* where = "Install Kitroom with its installer (or the zip's Install.cmd) so the sample library\nis in C:\\ProgramData\\ddeonmadeit\\Kitroom.";
+       #else
+        const char* where = "Install Kitroom with its .pkg (or Install.command) so the sample library\nis in Library/Application Support/ddeonmadeit/Kitroom.";
+       #endif
+        g.drawFittedText (where, r.toNearestInt().reduced (16, 6), juce::Justification::centred, 3);
     }
 
     // Window edge: shadow cast by the chassis lip along the top, a dark rim all round.

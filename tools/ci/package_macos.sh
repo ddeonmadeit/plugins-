@@ -5,7 +5,7 @@
 #   dist/<Plugin>-<version>-macOS.pkg   installer -> /Library/Audio/Plug-Ins/{VST3,Components}
 #                                       (+ /Library/Application Support/ddeonmadeit/<Plugin>/Library for sample libraries)
 #   dist/<Plugin>-<version>-macOS.zip   bundles (+ "<Plugin> Library") + Install.command + README.txt
-# README.txt is packaging/macos/README.txt followed by plugins/<Plugin>/README-mac.txt when it exists.
+# README.txt is packaging/macos/README.txt followed by plugins/<Plugin>/README.txt when it exists.
 # Signing: Developer ID (hardened runtime, timestamped, pkg signed too) when macos_signing.sh found the
 # owner's certificates (DD_SIGN_APP / DD_SIGN_INSTALLER), ad-hoc otherwise (Apple Silicon needs at least that).
 # notarize_macos.sh then notarizes the released installers.
@@ -53,8 +53,8 @@ for i in $(seq 0 $((count - 1))); do
     fi
     cp "$ROOT/packaging/macos/Install.command" "$stage/"
     cat "$ROOT/packaging/macos/README.txt" > "$stage/README.txt"
-    if [[ -f "$ROOT/plugins/$target/README-mac.txt" ]]; then
-        { echo; cat "$ROOT/plugins/$target/README-mac.txt"; } >> "$stage/README.txt"
+    if [[ -f "$ROOT/plugins/$target/README.txt" ]]; then
+        { echo; cat "$ROOT/plugins/$target/README.txt"; } >> "$stage/README.txt"
     fi
     chmod +x "$stage/Install.command"
     ditto -c -k --keepParent "$stage" "$DIST/$target-$version-macOS.zip"

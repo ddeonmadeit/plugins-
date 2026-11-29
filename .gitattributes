@@ -1,0 +1,4 @@
+# Windows scripts keep CRLF (cmd.exe misreads LF batch files); shell scripts keep LF on every checkout.
+*.cmd text eol=crlf
+*.sh text eol=lf
+*.command text eol=lf

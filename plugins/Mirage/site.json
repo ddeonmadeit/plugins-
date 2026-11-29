@@ -20,10 +20,10 @@
   ],
   "previewNote": "Mirage does not change the sound; the preview is the test programme passing through.",
   "whatsNew": {
-    "version": "1.4.0",
+    "version": "1.4.1",
     "items": [
-      "Automate any control the way FL's own plugins do: right-click it and choose Create automation clip (FL Studio's own menu, also Link to controller; Cubase, Bitwig, Reaper and Studio One open its automation lane). In Ableton the right-click menu says where to pick it in the track's automation chooser. A right-click never moves anything.",
-      "Right-click a dial, the hue dot, SCENE or STYLE to automate it, so the visuals can change with the song."
+      "Now on Windows: a 64-bit VST3 for FL Studio and Ableton Live on Windows 10 and 11, with an installer, a zip, and a one-line PowerShell command that installs or updates every plugin.",
+      "On Mac nothing changes: this is the same plugin as 1.4.0, so there's no need to update."
     ]
   }
 }

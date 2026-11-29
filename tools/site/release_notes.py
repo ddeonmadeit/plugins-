@@ -28,7 +28,29 @@ if new.get("version") == version and new.get("items"):
     lines += ["### What's new in %s" % version] + ["- " + h for h in new["items"]] + ["", "### Everything in %s" % meta["product"]]
 for h in site.get("highlights", []):
     lines.append("- " + h)
-lines += ["", "### Install (macOS 11+, Apple Silicon + Intel, VST3 + AU)"]
+ableton_win = ("Ableton Live: Settings (Ctrl+,) → Plug-Ins: turn on **Use VST3 Plug-In System Folders**, then click **Rescan**. "
+               "%s appears in the browser under Plug-Ins (ddeonmadeit folder); drag it onto %s."
+               % (meta["product"], "a MIDI track" if meta["kind"] == "SYNTH" else "a track"))
+lines += [
+    "",
+    "### Install on Windows (10 or 11, 64-bit, VST3)",
+    "**No Windows warning:** close your DAW, open PowerShell (Windows key, type PowerShell, Enter), paste this and press Enter, "
+    "then click Yes when Windows asks to allow changes:",
+    "",
+    "```",
+    "& ([scriptblock]::Create((irm %sinstall.ps1))) %s" % (SITE_URL, meta["product"]),
+    "```",
+    "",
+    "Or download **%s-%s-Windows.exe** below and double-click it. It isn't code-signed yet, so Windows may say "
+    "\"Windows protected your PC\": click **More info**, then **Run anyway**." % (plugin, version),
+    "",
+    "Then in FL Studio: Options → Manage plugins → **Find more plugins**. %s appears under %s." % (meta["product"], where),
+    "",
+    "Or in " + ableton_win,
+    "",
+    "Prefer a zip? Unzip **%s-%s-Windows.zip** and double-click `Install.cmd` in it." % (plugin, version),
+]
+lines += ["", "### Install on Mac (macOS 11+, Apple Silicon + Intel, VST3 + AU)"]
 if notarized:
     lines += [
         "1. Download **%s-%s-macOS.pkg** below and double-click it." % (plugin, version),
@@ -54,7 +76,7 @@ lines += [
     "",
     "No admin password? Use the .zip: unzip it and run `bash ~/Downloads/%s-%s-macOS/Install.command` in Terminal." % (plugin, version),
     "",
-    "**Updating from an older version:** quit your DAW, run the new .pkg (it replaces the old version), then reopen. "
+    "**Updating from an older version:** quit your DAW, run the new installer (it replaces the old version), then reopen. "
     "Projects keep all their settings; FL Studio needs no rescan (in Ableton, click Rescan if it still shows the old version).",
     "",
 ]

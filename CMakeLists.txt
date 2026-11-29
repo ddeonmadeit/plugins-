@@ -9,6 +9,16 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set_property(GLOBAL PROPERTY USE_FOLDERS ON)
 
+if(WIN32)
+    # Windows builds use clang-cl (-DCMAKE_CXX_COMPILER=clang-cl, lld-link, llvm-lib; see the windows job in
+    # .github/workflows/build.yml): the DSP uses Clang vector extensions that MSVC's cl.exe doesn't have.
+    if(NOT CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
+        message(FATAL_ERROR "On Windows configure with -DCMAKE_C_COMPILER=clang-cl -DCMAKE_CXX_COMPILER=clang-cl")
+    endif()
+    # The C++ runtime is linked in, so the plug-ins load without the Visual C++ Redistributable.
+    set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+endif()
+
 option(DD_BUILD_HARNESS "Build the offline QA harness for every plugin" ON)
 
 # JUCE is pinned here for every plugin in the repo. To reuse a local checkout:
