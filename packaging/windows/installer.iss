@@ -9,8 +9,9 @@
 #ifndef Product
   #error Pass /DProduct=<name> (see the comment at the top)
 #endif
+; /D values are strings, and any non-empty string (even "0") counts as true in #if: compare with "1".
 #ifndef HasLibrary
-  #define HasLibrary 0
+  #define HasLibrary "0"
 #endif
 #ifndef Kind
   #define Kind "EFFECT"
@@ -62,19 +63,19 @@ FinishedLabelNoIcons={#Product} is installed. If your DAW is open, restart it.%n
 [InstallDelete]
 ; Replace the bundle (and library) as a whole, so nothing from an older version lingers.
 Type: filesandordirs; Name: "{app}"
-#if HasLibrary
+#if HasLibrary == "1"
 Type: filesandordirs; Name: "{commonappdata}\ddeonmadeit\{#Product}\Library"
 #endif
 
 [Files]
 Source: "{#Stage}\{#Product}.vst3\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
-#if HasLibrary
+#if HasLibrary == "1"
 Source: "{#Stage}\{#Product} Library\*"; DestDir: "{commonappdata}\ddeonmadeit\{#Product}\Library"; Flags: ignoreversion recursesubdirs createallsubdirs
 #endif
 Source: "{#Stage}\README.txt"; DestDir: "{commonappdata}\ddeonmadeit\{#Product}"; Flags: ignoreversion
 
 [UninstallDelete]
 Type: filesandordirs; Name: "{app}"
-#if HasLibrary
+#if HasLibrary == "1"
 Type: filesandordirs; Name: "{commonappdata}\ddeonmadeit\{#Product}\Library"
 #endif
