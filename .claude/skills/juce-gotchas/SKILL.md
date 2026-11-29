@@ -132,3 +132,14 @@ back up the responder chain, so the DAW still gets Space, its computer-keyboard 
 an `AlertWindow` (preset Save As) always works: it is its own window. Buttons and ComboBoxes want focus by
 default, so after a click they would eat Return / arrows: `dd::gui::giveKeysOnlyTo (root, canvas)` leaves
 focus to the one component that has shortcuts.
+
+## Windows (clang-cl)
+
+- Build with clang-cl + lld-link + llvm-lib (the standalone LLVM in `C:\Program Files\LLVM`, not the clang that
+  Visual Studio bundles); the root CMakeLists.txt refuses cl.exe (Orbit's `Float4` is a Clang vector extension).
+  JUCE's `-flto` for clang-cl needs lld-link / llvm-lib: link.exe and lib.exe can't read LLVM bitcode.
+- JUCE 9's WebP SSE4.1 / AVX2 kernels fail under clang-cl ("attribute 'target' multiversioning cannot be combined
+  with attribute 'always_inline'" in rtmintrin.h, while configuring: JUCE builds juceaide then). The root
+  CMakeLists.txt sets `JUCE_USE_WEBP=0` on Windows, also through `CFLAGS` / `CXXFLAGS` in the environment, which
+  is the only way into juceaide's nested configure (JUCE passes it no flags). Don't load WebP images.
+- `long` is 32-bit on Windows: sample counts and file offsets are `int64` / `size_t`, never `long`.

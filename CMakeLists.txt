@@ -17,6 +17,13 @@ if(WIN32)
     endif()
     # The C++ runtime is linked in, so the plug-ins load without the Visual C++ Redistributable.
     set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+    # JUCE 9's SSE4.1 / AVX2 WebP kernels don't compile with clang-cl: a "target" pragma over every function
+    # reaches <intrin.h>, which then clashes with clang's own _xend. Nothing here loads WebP images, so WebP is
+    # off: for the plug-ins, and (through the environment, which JUCE's nested configure inherits) for juceaide,
+    # the helper JUCE builds while configuring.
+    add_compile_definitions(JUCE_USE_WEBP=0)
+    set(ENV{CFLAGS} "$ENV{CFLAGS} -DJUCE_USE_WEBP=0")
+    set(ENV{CXXFLAGS} "$ENV{CXXFLAGS} -DJUCE_USE_WEBP=0")
 endif()
 
 option(DD_BUILD_HARNESS "Build the offline QA harness for every plugin" ON)
