@@ -104,7 +104,11 @@ has the sound swap combo, articulation rows with key learn, and per-piece knobs.
 - `package_macos.sh build dist libraries`: the .pkg gets a third component installing the library to
   `/Library/Application Support/ddeonmadeit/<Name>/Library`; the .zip carries `<Name> Library/`, which
   `Install.command` copies to `~/Library/Application Support/...`.
-- Plugin-specific install text: `plugins/<Name>/README-mac.txt` (appended to the zip README) and
+- `package_windows.sh build dist libraries`: the installer puts the library in
+  `C:\ProgramData\ddeonmadeit\<Name>\Library` and the zip's Install.ps1 copies `<Name> Library/` there. The
+  plug-in's lookup off macOS is `commonApplicationDataDirectory` (or `userApplicationDataDirectory`) +
+  `ddeonmadeit/<Name>/Library`: keep both platforms' paths in `findInstalled()`.
+- Plugin-specific install text: `plugins/<Name>/README.txt` (appended to both zips' README, so no Mac-only wording) and
   `site.json` `installTips` / `previewNote` (download page + release notes).
 
 ## 7. Guitars (worked example: plugins/Sunburst)
