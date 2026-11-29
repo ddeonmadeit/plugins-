@@ -107,7 +107,7 @@ __RELEASES__
                 Write-Host "The download of $($p.Name) failed: $($_.Exception.Message)" -ForegroundColor Red
                 $failed += $p.Name; continue
             }
-            if ($p.Sha -and (Get-FileHash -Algorithm SHA256 -LiteralPath $exe).Hash -ne $p.Sha.ToUpperInvariant()) {
+            if ($p.Sha -and (Get-DDSha256 $exe) -ne $p.Sha) {
                 Write-Host "The download of $($p.Name) didn't arrive intact (checksum mismatch). Run the command again." -ForegroundColor Red
                 $failed += $p.Name; continue
             }
@@ -134,6 +134,16 @@ __RELEASES__
     Write-Host '  FL Studio: new plug-ins appear after Options > Manage plugins > Find more plugins.'
     Write-Host '  Ableton Live: Settings (Ctrl+comma) > Plug-Ins: turn on Use VST3 Plug-In System Folders, click Rescan.'
     if ($Relaunched) { Read-Host 'Press Enter to close' | Out-Null }
+}
+
+function Get-DDSha256 ([string] $Path)
+{
+    # .NET rather than Get-FileHash: that one is a module function, which Windows PowerShell can't load when it
+    # was started from PowerShell 7 (PSModulePath then lists 7's modules first).
+    $sha = [Security.Cryptography.SHA256]::Create()
+    $stream = [IO.File]::OpenRead($Path)
+    try { return -join ($sha.ComputeHash($stream) | ForEach-Object { $_.ToString('x2') }) }
+    finally { $stream.Dispose(); $sha.Dispose() }
 }
 
 function Get-DDInstalledVersion ([string] $Name)

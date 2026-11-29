@@ -30,7 +30,8 @@ try {
         Write-Host "Installing $name into $vst3Dir"
         if (Test-Path -LiteralPath $dest) { Remove-Item -LiteralPath $dest -Recurse -Force }
         Copy-Item -LiteralPath $bundle.FullName -Destination $dest -Recurse
-        Get-ChildItem -LiteralPath $dest -Recurse -File | Unblock-File
+        # Drop the browser's download mark (where Unblock-File loads: not in every PowerShell environment).
+        if (Get-Command Unblock-File -ErrorAction SilentlyContinue) { Get-ChildItem -LiteralPath $dest -Recurse -File | Unblock-File }
 
         $lib = Join-Path $here "$name Library"
         if (Test-Path -LiteralPath $lib) {
