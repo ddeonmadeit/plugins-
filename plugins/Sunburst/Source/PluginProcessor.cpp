@@ -290,7 +290,7 @@ const juce::String SunburstProcessor::getProgramName (int index)
 {
     if (! juce::isPositiveAndBelow (index, presets.getNumFactoryPresets()))
         return "Init";
-    return presets.get (index).category + " - " + presets.get (index).name;
+    return presets.get (index).name; // FL Studio names the channel after the program
 }
 
 void SunburstProcessor::getStateInformation (juce::MemoryBlock& destData)

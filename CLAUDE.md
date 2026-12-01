@@ -128,6 +128,8 @@ libfreetype-dev, libfontconfig1-dev, xvfb; Python: numpy, scipy, soundfile, matp
   + `ddeonmadeit/<Name>/Library` off macOS, i.e. C:\ProgramData on Windows), never a hard-coded Mac path.
 - Use `DD_PLUGIN_NAME` / `DD_PLUGIN_VERSION` / `DD_PLUGIN_COMPANY`, not `JucePlugin_*`, so sources also
   compile into the harness.
+- Generators name their host programs with the bare preset name and keep a `dd::HostProgramFollower` (dd_core), so a preset picked
+  in the plugin reaches the host as a program change (FL Studio: preset box, and the channel name with Auto name channels).
 - `setStateInformation` must use `dd::replaceStateExactly()` (pluginval fails with plain `replaceState`).
 - Process audio in fixed internal chunks (SubGrit: 64) so oversamplers and smoothers see bounded sizes;
   never assume the host block size.

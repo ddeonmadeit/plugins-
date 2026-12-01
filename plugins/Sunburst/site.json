@@ -20,10 +20,10 @@
   ],
   "previewNote": "on the same 80 BPM part: strummed Em, C and G chords (down and up strokes), then a single-note riff.",
   "whatsNew": {
-    "version": "1.11.1",
+    "version": "1.11.2",
     "items": [
-      "Now on Windows: a 64-bit VST3 for FL Studio and Ableton Live on Windows 10 and 11, with an installer, a zip, and a one-line PowerShell command that installs or updates it.",
-      "On Mac nothing changes: this is the same plugin as 1.11.0, so there's no need to update."
+      "FL Studio: the channel can carry the preset's name instead of just \"Sunburst\". The plugin now tells FL every preset you pick (with its keys or FL's preset arrows), so FL's preset box shows its name; with Options > General settings > Auto name channels on, the Channel Rack button follows it.",
+      "The host's program list now shows plain preset names (the category is still shown in the plugin's own preset keys)."
     ]
   }
 }

@@ -39,6 +39,7 @@ public:
 
     juce::AudioProcessorValueTreeState apvts;
     dd::PresetManager presets;
+    dd::HostProgramFollower hostProgram { *this, presets };
     dd::ScopeBuffer scope;
 
     static const juce::StringArray& categoryOrder();

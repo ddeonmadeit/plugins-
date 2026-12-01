@@ -591,7 +591,7 @@ const juce::String AfterglowProcessor::getProgramName (int i)
 {
     if (! juce::isPositiveAndBelow (i, presets.getNumFactoryPresets()))
         return "Init";
-    return presets.get (i).category + " - " + presets.get (i).name;
+    return presets.get (i).name; // FL Studio names the channel after the program
 }
 
 void AfterglowProcessor::getStateInformation (juce::MemoryBlock& destData)

@@ -43,6 +43,7 @@ public:
 
     juce::AudioProcessorValueTreeState apvts;
     dd::PresetManager presets;
+    dd::HostProgramFollower hostProgram { *this, presets };
     dd::ScopeBuffer scope;
 
     // For the editor

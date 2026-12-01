@@ -24,3 +24,4 @@
 #include "core/dd_Host.h"
 #include "core/dd_PresetManager.h"
 #include "core/dd_ScopeBuffer.h"
+#include "core/dd_HostProgram.h"

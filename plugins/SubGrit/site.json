@@ -17,10 +17,10 @@
     "Notes play at real pitch: the classic 808 range is C2–C3 in FL Studio's piano roll, C0–C1 in Ableton's (or use the Octave knob)."
   ],
   "whatsNew": {
-    "version": "1.16.1",
+    "version": "1.16.2",
     "items": [
-      "Now on Windows: a 64-bit VST3 for FL Studio and Ableton Live on Windows 10 and 11, with an installer, a zip, and a one-line PowerShell command that installs or updates it.",
-      "On Mac nothing changes: this is the same plugin as 1.16.0, so there's no need to update."
+      "FL Studio: the channel can carry the preset's name instead of just \"SubGrit\". The plugin now tells FL every preset you pick (with its keys or FL's preset arrows), so FL's preset box shows its name; with Options > General settings > Auto name channels on, the Channel Rack button follows it.",
+      "The host's program list now shows plain preset names (the category is still shown in the plugin's own preset keys)."
     ]
   }
 }

@@ -400,7 +400,7 @@ const juce::String SubGritProcessor::getProgramName (int index)
     if (! juce::isPositiveAndBelow (index, presets.getNumFactoryPresets()))
         return "Init";
     const auto& p = presets.get (index);
-    return p.category + " - " + p.name;
+    return p.name; // FL Studio names the channel after the program
 }
 
 void SubGritProcessor::getStateInformation (juce::MemoryBlock& destData)
