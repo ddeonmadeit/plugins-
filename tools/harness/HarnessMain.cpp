@@ -768,7 +768,12 @@ int cmdRenderAll (juce::AudioProcessor& proc, const Args& a)
     {
         proc.setCurrentProgram (i);
         auto buf = renderPhrase (proc, phraseName, sr, 256, a.get ("--bpm", "0").getDoubleValue());
-        const auto name = proc.getProgramName (i);
+        auto name = proc.getProgramName (i);
+        // Generators give the host the bare preset name (FL Studio's channel name); renders, QA reports and
+        // the download page's previews still want "CATEGORY - Name".
+        if (auto* pm = dd::PresetManager::forProcessor (proc))
+            if (i < pm->getNumFactoryPresets() && pm->get (i).name == name)
+                name = pm->get (i).category + " - " + name;
         const auto file = dir.getChildFile (juce::String (i).paddedLeft ('0', 3) + "_" + safeName (name) + ".wav");
         if (! writeWav (file, buf, sr))
             return 1;
