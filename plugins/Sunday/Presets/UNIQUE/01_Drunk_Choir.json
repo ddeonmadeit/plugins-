@@ -1,0 +1,27 @@
+{
+  "name": "Drunk Choir",
+  "category": "UNIQUE",
+  "author": "DEON",
+  "description": "EXTREME: ten singers a note, all over the place: late, out of tune, wobbling.",
+  "params": {
+    "vowel": "AH",
+    "style": "Vibrato",
+    "group": "Mixed",
+    "size": 10,
+    "dynamics": 0.75,
+    "velSens": 0.5,
+    "attack": 25,
+    "release": 500,
+    "looseness": 1.0,
+    "vibrato": 0.6,
+    "breath": 0.2,
+    "diction": 0.6,
+    "legato": true,
+    "glide": 90,
+    "tone": 0.0,
+    "room": "Hall",
+    "roomMix": 0.4,
+    "width": 0.8,
+    "outGain": 2.3
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Bedroom Angels",
+  "category": "INTERNET GIRL",
+  "author": "DEON",
+  "description": "Four women, breathy and bright, washed in a big room. Slow chords.",
+  "params": {
+    "vowel": "OOH",
+    "style": "Straight",
+    "group": "Women",
+    "size": 4,
+    "dynamics": 0.35,
+    "velSens": 0.5,
+    "attack": 200,
+    "release": 1500,
+    "looseness": 0.35,
+    "vibrato": 0.0,
+    "breath": 0.7,
+    "diction": 0.6,
+    "legato": true,
+    "glide": 90,
+    "tone": 0.5,
+    "room": "Cathedral",
+    "roomMix": 0.55,
+    "width": 1.0,
+    "outGain": 9.0
+  }
+}

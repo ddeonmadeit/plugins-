@@ -1,0 +1,27 @@
+{
+  "name": "Abbey Trebles",
+  "category": "CHURCH",
+  "author": "DEON",
+  "description": "High, pure OOH with no vibrato, like trebles in an abbey.",
+  "params": {
+    "vowel": "OOH",
+    "style": "Straight",
+    "group": "Women",
+    "size": 5,
+    "dynamics": 0.45,
+    "velSens": 0.5,
+    "attack": 25,
+    "release": 500,
+    "looseness": 0.15,
+    "vibrato": 0.0,
+    "breath": 0.2,
+    "diction": 0.6,
+    "legato": true,
+    "glide": 90,
+    "tone": 0.3,
+    "room": "Cathedral",
+    "roomMix": 0.5,
+    "width": 0.8,
+    "outGain": 7.9
+  }
+}

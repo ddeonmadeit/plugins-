@@ -1,0 +1,30 @@
+{
+  "name": "Whisper Words",
+  "category": "INTERNET GIRL",
+  "author": "DEON",
+  "description": "Two women singing stay with me, breathy and soft. One syllable per note.",
+  "params": {
+    "vowel": "WORDS",
+    "style": "Straight",
+    "group": "Women",
+    "size": 2,
+    "dynamics": 0.35,
+    "velSens": 0.5,
+    "attack": 25,
+    "release": 500,
+    "looseness": 0.35,
+    "vibrato": 0.0,
+    "breath": 0.8,
+    "diction": 0.5,
+    "legato": true,
+    "glide": 90,
+    "tone": 0.0,
+    "room": "Studio",
+    "roomMix": 0.3,
+    "width": 0.8,
+    "outGain": 9.6
+  },
+  "extra": {
+    "lyrics": "stay with me"
+  }
+}

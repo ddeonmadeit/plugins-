@@ -1,0 +1,30 @@
+{
+  "name": "Stadium Chant",
+  "category": "UNIQUE",
+  "author": "DEON",
+  "description": "Ten men a note shouting hey: short, loud, loose. Play stabs.",
+  "params": {
+    "vowel": "WORDS",
+    "style": "Vibrato",
+    "group": "Men",
+    "size": 10,
+    "dynamics": 1.0,
+    "velSens": 0.5,
+    "attack": 1,
+    "release": 200,
+    "looseness": 0.6,
+    "vibrato": 0.0,
+    "breath": 0.2,
+    "diction": 0.9,
+    "legato": false,
+    "glide": 90,
+    "tone": 0.0,
+    "room": "Hall",
+    "roomMix": 0.5,
+    "width": 0.8,
+    "outGain": 0.0
+  },
+  "extra": {
+    "lyrics": "hey hey hey"
+  }
+}

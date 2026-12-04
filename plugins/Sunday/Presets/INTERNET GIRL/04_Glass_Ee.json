@@ -1,0 +1,27 @@
+{
+  "name": "Glass Ee",
+  "category": "INTERNET GIRL",
+  "author": "DEON",
+  "description": "A bright EE from ten women, loose and wide: a shimmering wall.",
+  "params": {
+    "vowel": "EE",
+    "style": "Straight",
+    "group": "Women",
+    "size": 10,
+    "dynamics": 0.6,
+    "velSens": 0.5,
+    "attack": 300,
+    "release": 2000,
+    "looseness": 0.7,
+    "vibrato": 0.0,
+    "breath": 0.2,
+    "diction": 0.6,
+    "legato": true,
+    "glide": 90,
+    "tone": 0.35,
+    "room": "Hall",
+    "roomMix": 0.55,
+    "width": 1.0,
+    "outGain": 5.2
+  }
+}

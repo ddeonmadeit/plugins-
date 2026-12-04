@@ -1,0 +1,30 @@
+{
+  "name": "Plainchant",
+  "category": "CHURCH",
+  "author": "DEON",
+  "description": "Monks in unison: men only, straight tone, Gloria in Latin. Play one line legato.",
+  "params": {
+    "vowel": "WORDS",
+    "style": "Straight",
+    "group": "Men",
+    "size": 6,
+    "dynamics": 0.5,
+    "velSens": 0.5,
+    "attack": 25,
+    "release": 500,
+    "looseness": 0.2,
+    "vibrato": 0.0,
+    "breath": 0.2,
+    "diction": 0.45,
+    "legato": true,
+    "glide": 120,
+    "tone": 0.0,
+    "room": "Cathedral",
+    "roomMix": 0.45,
+    "width": 0.8,
+    "outGain": 4.7
+  },
+  "extra": {
+    "lyrics": "Glo-ri-a in ex-cel-sis De-o"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Cathedral Ah",
+  "category": "CHURCH",
+  "author": "DEON",
+  "description": "Ten singers a note on AH under a stone vault. Hold chords and let them ring.",
+  "params": {
+    "vowel": "AH",
+    "style": "Vibrato",
+    "group": "Mixed",
+    "size": 10,
+    "dynamics": 0.6,
+    "velSens": 0.5,
+    "attack": 250,
+    "release": 2500,
+    "looseness": 0.35,
+    "vibrato": 0.0,
+    "breath": 0.2,
+    "diction": 0.6,
+    "legato": true,
+    "glide": 90,
+    "tone": 0.0,
+    "room": "Cathedral",
+    "roomMix": 0.55,
+    "width": 0.8,
+    "outGain": 3.0
+  }
+}

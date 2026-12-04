@@ -1,0 +1,30 @@
+{
+  "name": "Doo Doo Stabs",
+  "category": "SOUL",
+  "author": "DEON",
+  "description": "Short doo doo doo answers: play staccato notes between the lead's lines.",
+  "params": {
+    "vowel": "WORDS",
+    "style": "Vibrato",
+    "group": "Women",
+    "size": 3,
+    "dynamics": 0.7,
+    "velSens": 0.5,
+    "attack": 1,
+    "release": 120,
+    "looseness": 0.35,
+    "vibrato": 0.0,
+    "breath": 0.2,
+    "diction": 0.8,
+    "legato": false,
+    "glide": 90,
+    "tone": 0.0,
+    "room": "Studio",
+    "roomMix": 0.15,
+    "width": 0.8,
+    "outGain": 4.7
+  },
+  "extra": {
+    "lyrics": "doo doo doo"
+  }
+}

@@ -196,7 +196,12 @@ const juce::String __NAME__Processor::getProgramName (int i)
 {
     if (! juce::isPositiveAndBelow (i, presets.getNumFactoryPresets()))
         return "Init";
+//@SYNTH
+    return presets.get (i).name; // generators: FL Studio names the channel after the program
+//@END
+//@EFFECT
     return presets.get (i).category + " - " + presets.get (i).name;
+//@END
 }
 
 void __NAME__Processor::getStateInformation (juce::MemoryBlock& destData)

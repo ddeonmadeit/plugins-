@@ -1,0 +1,27 @@
+{
+  "name": "Warm Ah Bed",
+  "category": "PADS",
+  "author": "DEON",
+  "description": "A full, dark AH that swells in: hold chords under a song.",
+  "params": {
+    "vowel": "AH",
+    "style": "Straight",
+    "group": "Mixed",
+    "size": 10,
+    "dynamics": 0.55,
+    "velSens": 0.5,
+    "attack": 600,
+    "release": 2000,
+    "looseness": 0.35,
+    "vibrato": 0.0,
+    "breath": 0.2,
+    "diction": 0.6,
+    "legato": true,
+    "glide": 90,
+    "tone": -0.2,
+    "room": "Hall",
+    "roomMix": 0.4,
+    "width": 0.8,
+    "outGain": 5.5
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Choir Stand Oohs",
+  "category": "GOSPEL",
+  "author": "DEON",
+  "description": "The women's section on a warm OOH, backing a lead singer.",
+  "params": {
+    "vowel": "OOH",
+    "style": "Vibrato",
+    "group": "Women",
+    "size": 6,
+    "dynamics": 0.5,
+    "velSens": 0.5,
+    "attack": 150,
+    "release": 900,
+    "looseness": 0.35,
+    "vibrato": 0.0,
+    "breath": 0.2,
+    "diction": 0.6,
+    "legato": true,
+    "glide": 90,
+    "tone": 0.0,
+    "room": "Church",
+    "roomMix": 0.3,
+    "width": 0.8,
+    "outGain": 7.5
+  }
+}

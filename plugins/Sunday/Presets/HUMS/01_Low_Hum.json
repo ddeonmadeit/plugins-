@@ -1,0 +1,27 @@
+{
+  "name": "Low Hum",
+  "category": "HUMS",
+  "author": "DEON",
+  "description": "Men humming low and steady, a bed under everything.",
+  "params": {
+    "vowel": "MM",
+    "style": "Straight",
+    "group": "Men",
+    "size": 8,
+    "dynamics": 0.4,
+    "velSens": 0.5,
+    "attack": 300,
+    "release": 1200,
+    "looseness": 0.35,
+    "vibrato": 0.0,
+    "breath": 0.2,
+    "diction": 0.6,
+    "legato": true,
+    "glide": 90,
+    "tone": -0.3,
+    "room": "Chapel",
+    "roomMix": 0.25,
+    "width": 0.8,
+    "outGain": 5.6
+  }
+}

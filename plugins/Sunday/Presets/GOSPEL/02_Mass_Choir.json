@@ -1,0 +1,27 @@
+{
+  "name": "Mass Choir",
+  "category": "GOSPEL",
+  "author": "DEON",
+  "description": "A huge choir on AH: ten singers a note, singing out. Hold big chords.",
+  "params": {
+    "vowel": "AH",
+    "style": "Vibrato",
+    "group": "Mixed",
+    "size": 10,
+    "dynamics": 0.9,
+    "velSens": 0.5,
+    "attack": 10,
+    "release": 900,
+    "looseness": 0.45,
+    "vibrato": 0.0,
+    "breath": 0.2,
+    "diction": 0.6,
+    "legato": true,
+    "glide": 90,
+    "tone": 0.2,
+    "room": "Hall",
+    "roomMix": 0.35,
+    "width": 0.8,
+    "outGain": 1.1
+  }
+}

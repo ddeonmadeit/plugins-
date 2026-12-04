@@ -1,0 +1,27 @@
+{
+  "name": "Angel Pad",
+  "category": "PADS",
+  "author": "DEON",
+  "description": "Women on OOH fading in slowly, bright and wide in a cathedral.",
+  "params": {
+    "vowel": "OOH",
+    "style": "Straight",
+    "group": "Women",
+    "size": 10,
+    "dynamics": 0.4,
+    "velSens": 0.5,
+    "attack": 900,
+    "release": 3000,
+    "looseness": 0.35,
+    "vibrato": 0.0,
+    "breath": 0.4,
+    "diction": 0.6,
+    "legato": true,
+    "glide": 90,
+    "tone": 0.4,
+    "room": "Cathedral",
+    "roomMix": 0.6,
+    "width": 1.0,
+    "outGain": 8.0
+  }
+}

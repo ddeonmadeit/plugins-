@@ -1,0 +1,27 @@
+{
+  "name": "Velvet Hum",
+  "category": "NEO SOUL",
+  "author": "DEON",
+  "description": "A close, soft hum under keys: two singers a note.",
+  "params": {
+    "vowel": "MM",
+    "style": "Straight",
+    "group": "Mixed",
+    "size": 2,
+    "dynamics": 0.45,
+    "velSens": 0.5,
+    "attack": 25,
+    "release": 500,
+    "looseness": 0.35,
+    "vibrato": 0.0,
+    "breath": 0.35,
+    "diction": 0.6,
+    "legato": true,
+    "glide": 90,
+    "tone": 0.0,
+    "room": "Chapel",
+    "roomMix": 0.2,
+    "width": 0.8,
+    "outGain": 5.8
+  }
+}

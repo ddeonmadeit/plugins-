@@ -73,6 +73,11 @@ private:
     dd::Dirt dirt;
 //@END
     dd::Clipper clipper;
+//@SYNTH
+
+    // Tells the host when a preset is picked in the plug-in (FL Studio names the channel after it).
+    dd::HostProgramFollower hostProgram { *this, presets };
+//@END
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (__NAME__Processor)
 };

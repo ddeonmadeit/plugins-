@@ -1,0 +1,25 @@
+{
+  "publish": false,
+  "tagline": "A real choir that sings your words, any vowel, or a hum",
+  "description": "Twenty real singers, recorded note by note, stand in the loft: up to ten of them sing every key you play, each a little late, a little off and breathing on their own, so a chord sounds like a gospel choir, not a sample. Type a lyric and every new note sings the next syllable, or pick OOH, OH, AH, EH, EE or a closed-mouth hum.",
+  "accent": "#e0793f",
+  "highlights": [
+    "Words: type any lyric and the choir sings it, one syllable per note (a chord shares one). Consonants are sung, not pasted on: the S hisses, the M hums, the T taps. It starts from the top when the song plays",
+    "Vowels and hums: OOH, OH, AH, EH and EE from real recorded vowels, and MM, the same singers humming with closed mouths",
+    "A real section on every key: 1 to 10 singers a note, each with their own timing, tuning, drift and breath; Loose spreads them out from a tight studio stack to a church on Sunday",
+    "Mixed choir (men take the low notes, women the high ones), or women only, or men only",
+    "Straight tone or the singers' own vibrato; Dynamics fades from a soft hush to full voice (the mod wheel plays it too)",
+    "Legato: touching notes glide like one voice; sustain pedal, pitch bend and expression work as on any keyboard",
+    "Room: Studio, Chapel, Church, Cathedral or Hall, with early reflections and the tail; the low end stays mono",
+    "39 presets: GOSPEL, CHURCH (Kyrie, plainchant, Amen), HUMS, PADS, WORDS (Amazing Grace, Swing Low, Holy Holy), SOUL, NEO SOUL, INTERNET GIRL and UNIQUE",
+    "Favourites: star the presets you love and browse just those; your stars survive updates"
+  ],
+  "installTips": [
+    "The installer also installs the choir library (about 110 MB). With the .zip, its install script copies it for you.",
+    "Play between about A3 and A6 in FL Studio's piano roll (A1 to A4 in Ableton): the men sing below middle C (C5 in FL Studio, C3 in Ableton), the women above it. Notes outside move an octave.",
+    "Words: click EDIT under the lyric (or double-click it), type the words and press Sing it. Each new note sings the next syllable; notes that start together share one. Hyphens split a word your way (A-ma-zing) and a lone - holds a vowel over another note.",
+    "The lyric starts from the top every time you press play in FL Studio or Ableton; FROM THE TOP restarts it by hand.",
+    "Choirs breathe in before they sing: notes speak slightly after the key, like real singers. Play a hair early, or nudge the track back a few milliseconds."
+  ],
+  "previewNote": "on the same phrase: C, F/C, G/B and C chords, a legato line of eight sung notes, a low men's answer and a wide final chord ringing out."
+}

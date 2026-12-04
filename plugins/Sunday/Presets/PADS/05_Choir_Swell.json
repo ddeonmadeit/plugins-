@@ -1,0 +1,27 @@
+{
+  "name": "Choir Swell",
+  "category": "PADS",
+  "author": "DEON",
+  "description": "The vibrato choir swelling up over two seconds. Play harder for a fuller swell.",
+  "params": {
+    "vowel": "AH",
+    "style": "Vibrato",
+    "group": "Mixed",
+    "size": 8,
+    "dynamics": 0.85,
+    "velSens": 0.7,
+    "attack": 2000,
+    "release": 2500,
+    "looseness": 0.35,
+    "vibrato": 0.0,
+    "breath": 0.2,
+    "diction": 0.6,
+    "legato": true,
+    "glide": 90,
+    "tone": 0.0,
+    "room": "Hall",
+    "roomMix": 0.4,
+    "width": 0.8,
+    "outGain": 3.4
+  }
+}

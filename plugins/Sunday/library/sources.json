@@ -1,0 +1,2235 @@
+{
+ "vocalset": {
+  "url": "https://zenodo.org/api/records/1442513/files/VocalSet11.zip/content",
+  "bytes": 2077243579,
+  "doi": "10.5281/zenodo.1442513",
+  "license": "CC BY 4.0"
+ },
+ "dictionary": {
+  "url": "https://raw.githubusercontent.com/cmusphinx/cmudict/74790861f652b15e4ac49015a90074ad62a27690/{file}",
+  "md5": "5837aa6e49fd070d482b8ca0525f28ef",
+  "licenseMd5": "9461bd113012f497ef5a0987ab6db68c"
+ },
+ "processing": {
+  "sampleRate": 32000,
+  "highPassHz": 50,
+  "minNoteSeconds": 0.35,
+  "maxShift": 6.5,
+  "attackSeconds": 0.3,
+  "bodySeconds": 1.4,
+  "breathSeconds": 0.06,
+  "loopFromSeconds": 0.45,
+  "loopSeconds": [
+   0.6,
+   1.0
+  ],
+  "crossfadeMs": 200,
+  "targetLoudnessDb": -20.0
+ },
+ "layers": [
+  {
+   "name": "soft"
+  },
+  {
+   "name": "straight"
+  },
+  {
+   "name": "full"
+  }
+ ],
+ "singers": [
+  {
+   "id": "f1",
+   "folder": "female1",
+   "group": "women",
+   "lo": 57,
+   "hi": 81
+  },
+  {
+   "id": "f2",
+   "folder": "female2",
+   "group": "women",
+   "lo": 57,
+   "hi": 81
+  },
+  {
+   "id": "f3",
+   "folder": "female3",
+   "group": "women",
+   "lo": 57,
+   "hi": 81
+  },
+  {
+   "id": "f4",
+   "folder": "female4",
+   "group": "women",
+   "lo": 57,
+   "hi": 81
+  },
+  {
+   "id": "f5",
+   "folder": "female5",
+   "group": "women",
+   "lo": 57,
+   "hi": 81
+  },
+  {
+   "id": "f6",
+   "folder": "female6",
+   "group": "women",
+   "lo": 57,
+   "hi": 81
+  },
+  {
+   "id": "f7",
+   "folder": "female7",
+   "group": "women",
+   "lo": 57,
+   "hi": 81
+  },
+  {
+   "id": "f8",
+   "folder": "female8",
+   "group": "women",
+   "lo": 57,
+   "hi": 81
+  },
+  {
+   "id": "f9",
+   "folder": "female9",
+   "group": "women",
+   "lo": 57,
+   "hi": 81
+  },
+  {
+   "id": "m1",
+   "folder": "male1",
+   "group": "men",
+   "lo": 43,
+   "hi": 70
+  },
+  {
+   "id": "m2",
+   "folder": "male2",
+   "group": "men",
+   "lo": 43,
+   "hi": 70
+  },
+  {
+   "id": "m3",
+   "folder": "male3",
+   "group": "men",
+   "lo": 43,
+   "hi": 70
+  },
+  {
+   "id": "m4",
+   "folder": "male4",
+   "group": "men",
+   "lo": 43,
+   "hi": 70
+  },
+  {
+   "id": "m5",
+   "folder": "male5",
+   "group": "men",
+   "lo": 43,
+   "hi": 70
+  },
+  {
+   "id": "m6",
+   "folder": "male6",
+   "group": "men",
+   "lo": 43,
+   "hi": 70
+  },
+  {
+   "id": "m7",
+   "folder": "male7",
+   "group": "men",
+   "lo": 43,
+   "hi": 70
+  },
+  {
+   "id": "m8",
+   "folder": "male8",
+   "group": "men",
+   "lo": 43,
+   "hi": 70
+  },
+  {
+   "id": "m9",
+   "folder": "male9",
+   "group": "women",
+   "lo": 55,
+   "hi": 81,
+   "note": "countertenor: sings with the altos"
+  },
+  {
+   "id": "m10",
+   "folder": "male10",
+   "group": "men",
+   "lo": 43,
+   "hi": 70
+  },
+  {
+   "id": "m11",
+   "folder": "male11",
+   "group": "men",
+   "lo": 43,
+   "hi": 70
+  }
+ ],
+ "files": {
+  "f1": {
+   "soft": {
+    "a": [
+     "long_tones/pp/f1_long_pp_a.wav",
+     "arpeggios/slow_piano/f1_arpeggios_c_slow_piano_a.wav",
+     "arpeggios/slow_piano/f1_arpeggios_f_slow_piano_a.wav",
+     "scales/slow_piano/f1_scales_c_slow_piano_a.wav",
+     "scales/slow_piano/f1_scales_f_slow_piano_a.wav"
+    ],
+    "e": [
+     "long_tones/pp/f1_long_pp_e.wav",
+     "arpeggios/slow_piano/f1_arpeggios_c_slow_piano_e.wav",
+     "arpeggios/slow_piano/f1_arpeggios_f_slow_piano_e.wav",
+     "scales/slow_piano/f1_scales_c_slow_piano_e.wav",
+     "scales/slow_piano/f1_scales_f_slow_piano_e.wav"
+    ],
+    "i": [
+     "long_tones/pp/f1_long_pp_i.wav",
+     "arpeggios/slow_piano/f1_arpeggios_c_slow_piano_i.wav",
+     "arpeggios/slow_piano/f1_arpeggios_f_slow_piano_i.wav",
+     "scales/slow_piano/f1_scales_c_slow_piano_i.wav",
+     "scales/slow_piano/f1_scales_f_slow_piano_i.wav"
+    ],
+    "o": [
+     "long_tones/pp/f1_long_pp_o.wav",
+     "arpeggios/slow_piano/f1_arpeggios_c_slow_piano_o.wav",
+     "arpeggios/slow_piano/f1_arpeggios_f_slow_piano_o.wav",
+     "scales/slow_piano/f1_scales_c_slow_piano_o.wav",
+     "scales/slow_piano/f1_scales_f_slow_piano_o.wav"
+    ],
+    "u": [
+     "long_tones/pp/f1_long_pp_u.wav",
+     "arpeggios/slow_piano/f1_arpeggios_c_slow_piano_u.wav",
+     "arpeggios/slow_piano/f1_arpeggios_f_slow_piano_u.wav",
+     "scales/slow_piano/f1_scales_c_slow_piano_u.wav",
+     "scales/slow_piano/f1_scales_f_slow_piano_u.wav"
+    ]
+   },
+   "straight": {
+    "a": [
+     "long_tones/straight/f1_long_straight_a.wav",
+     "arpeggios/straight/f1_arpeggios_straight_a.wav",
+     "scales/straight/f1_scales_straight_a.wav"
+    ],
+    "e": [
+     "long_tones/straight/f1_long_straight_e.wav",
+     "arpeggios/straight/f1_arpeggios_straight_e.wav",
+     "scales/straight/f1_scales_straight_e.wav"
+    ],
+    "i": [
+     "long_tones/straight/f1_long_straight_i.wav",
+     "arpeggios/straight/f1_arpeggios_straight_i.wav",
+     "scales/straight/f1_scales_straight_i.wav"
+    ],
+    "o": [
+     "long_tones/straight/f1_long_straight_o.wav",
+     "arpeggios/straight/f1_arpeggios_straight_o.wav",
+     "scales/straight/f1_scales_straight_o.wav"
+    ],
+    "u": [
+     "long_tones/straight/f1_long_straight_u.wav",
+     "arpeggios/straight/f1_arpeggios_straight_u.wav",
+     "scales/straight/f1_scales_straight_u.wav"
+    ]
+   },
+   "full": {
+    "a": [
+     "long_tones/forte/f1_long_forte_a.wav",
+     "arpeggios/slow_forte/f1_arpeggios_c_slow_forte_a.wav",
+     "arpeggios/slow_forte/f1_arpeggios_f_slow_forte_a.wav",
+     "scales/slow_forte/f1_scales_c_slow_forte_a.wav",
+     "scales/slow_forte/f1_scales_f_slow_forte_a.wav"
+    ],
+    "e": [
+     "long_tones/forte/f1_long_forte_e.wav",
+     "arpeggios/slow_forte/f1_arpeggios_c_slow_forte_e.wav",
+     "arpeggios/slow_forte/f1_arpeggios_f_slow_forte_e.wav",
+     "scales/slow_forte/f1_scales_c_slow_forte_e.wav",
+     "scales/slow_forte/f1_scales_f_slow_forte_e.wav"
+    ],
+    "i": [
+     "long_tones/forte/f1_long_forte_i.wav",
+     "arpeggios/slow_forte/f1_arpeggios_c_slow_forte_i.wav",
+     "arpeggios/slow_forte/f1_arpeggios_f_slow_forte_i.wav",
+     "scales/slow_forte/f1_scales_c_slow_forte_i.wav",
+     "scales/slow_forte/f1_scales_f_slow_forte_i.wav"
+    ],
+    "o": [
+     "long_tones/forte/f1_long_forte_o.wav",
+     "arpeggios/slow_forte/f1_arpeggios_c_slow_forte_o.wav",
+     "arpeggios/slow_forte/f1_arpeggios_f_slow_forte_o.wav",
+     "scales/slow_forte/f1_scales_c_slow_forte_o.wav",
+     "scales/slow_forte/f1_scales_f_slow_forte_o.wav"
+    ],
+    "u": [
+     "long_tones/forte/f1_long_forte_u.wav",
+     "arpeggios/slow_forte/f1_arpeggios_c_slow_forte_u.wav",
+     "arpeggios/slow_forte/f1_arpeggios_f_slow_forte_u.wav",
+     "scales/slow_forte/f1_scales_c_slow_forte_u.wav",
+     "scales/slow_forte/f1_scales_f_slow_forte_u.wav"
+    ]
+   }
+  },
+  "f2": {
+   "soft": {
+    "a": [
+     "long_tones/pp/f2_long_pp_a.wav",
+     "arpeggios/slow_piano/f2_arpeggios_c_slow_piano_a.wav",
+     "arpeggios/slow_piano/f2_arpeggios_f_slow_piano_a.wav",
+     "scales/slow_piano/f2_scales_c_slow_piano_a.wav",
+     "scales/slow_piano/f2_scales_f_slow_piano_a.wav"
+    ],
+    "e": [
+     "long_tones/pp/f2_long_pp_e.wav",
+     "arpeggios/slow_piano/f2_arpeggios_c_slow_piano_e.wav",
+     "arpeggios/slow_piano/f2_arpeggios_f_slow_piano_e.wav",
+     "scales/slow_piano/f2_scales_c_slow_piano_e.wav",
+     "scales/slow_piano/f2_scales_f_slow_piano_e.wav"
+    ],
+    "i": [
+     "long_tones/pp/f2_long_pp_i.wav",
+     "arpeggios/slow_piano/f2_arpeggios_c_slow_piano_i.wav",
+     "arpeggios/slow_piano/f2_arpeggios_f_slow_piano_i.wav",
+     "scales/slow_piano/f2_scales_c_slow_piano_i.wav",
+     "scales/slow_piano/f2_scales_f_slow_piano_i.wav"
+    ],
+    "o": [
+     "long_tones/pp/f2_long_pp_o.wav",
+     "arpeggios/slow_piano/f2_arpeggios_c_slow_piano_o.wav",
+     "arpeggios/slow_piano/f2_arpeggios_f_slow_piano_o.wav",
+     "scales/slow_piano/f2_scales_c_slow_piano_o.wav",
+     "scales/slow_piano/f2_scales_f_slow_piano_o.wav"
+    ],
+    "u": [
+     "long_tones/pp/f2_long_pp_u.wav",
+     "arpeggios/slow_piano/f2_arpeggios_c_slow_piano_u.wav",
+     "arpeggios/slow_piano/f2_arpeggios_f_slow_piano_u.wav",
+     "scales/slow_piano/f2_scales_c_slow_piano_u.wav",
+     "scales/slow_piano/f2_scales_f_slow_piano_u.wav"
+    ]
+   },
+   "straight": {
+    "a": [
+     "long_tones/straight/f2_long_straight_a.wav",
+     "arpeggios/straight/f2_arpeggios_straight_a.wav",
+     "scales/straight/f2_scales_straight_a.wav"
+    ],
+    "e": [
+     "long_tones/straight/f2_long_straight_e.wav",
+     "arpeggios/straight/f2_arpeggios_straight_e.wav",
+     "scales/straight/f2_scales_straight_e.wav"
+    ],
+    "i": [
+     "long_tones/straight/f2_long_straight_i.wav",
+     "arpeggios/straight/f2_arpeggios_straight_i.wav",
+     "scales/straight/f2_scales_straight_i.wav"
+    ],
+    "o": [
+     "long_tones/straight/f2_long_straight_o.wav",
+     "arpeggios/straight/f2_arpeggios_straight_o.wav",
+     "scales/straight/f2_scales_straight_o.wav"
+    ],
+    "u": [
+     "long_tones/straight/f2_long_straight_u.wav",
+     "arpeggios/straight/f2_arpeggios_straight_u.wav",
+     "scales/straight/f2_scales_straight_u.wav"
+    ]
+   },
+   "full": {
+    "a": [
+     "long_tones/forte/f2_long_forte_a.wav",
+     "arpeggios/slow_forte/f2_arpeggios_c_slow_forte_a.wav",
+     "arpeggios/slow_forte/f2_arpeggios_f_slow_forte_a.wav",
+     "scales/slow_forte/f2_scales_c_slow_forte_a.wav",
+     "scales/slow_forte/f2_scales_f_slow_forte_a.wav"
+    ],
+    "e": [
+     "long_tones/forte/f2_long_forte_e.wav",
+     "arpeggios/slow_forte/f2_arpeggios_c_slow_forte_e.wav",
+     "arpeggios/slow_forte/f2_arpeggios_f_slow_forte_e.wav",
+     "scales/slow_forte/f2_scales_c_slow_forte_e.wav",
+     "scales/slow_forte/f2_scales_f_slow_forte_e.wav"
+    ],
+    "i": [
+     "long_tones/forte/f2_long_forte_i.wav",
+     "arpeggios/slow_forte/f2_arpeggios_c_slow_forte_i.wav",
+     "arpeggios/slow_forte/f2_arpeggios_f_slow_forte_i.wav",
+     "scales/slow_forte/f2_scales_c_slow_forte_i.wav",
+     "scales/slow_forte/f2_scales_f_slow_forte_i.wav"
+    ],
+    "o": [
+     "long_tones/forte/f2_long_forte_o.wav",
+     "arpeggios/slow_forte/f2_arpeggios_c_slow_forte_o.wav",
+     "arpeggios/slow_forte/f2_arpeggios_f_slow_forte_o.wav",
+     "scales/slow_forte/f2_scales_c_slow_forte_o.wav",
+     "scales/slow_forte/f2_scales_f_slow_forte_o.wav"
+    ],
+    "u": [
+     "long_tones/forte/f2_long_forte_u.wav",
+     "arpeggios/slow_forte/f2_arpeggios_c_slow_forte_u.wav",
+     "arpeggios/slow_forte/f2_arpeggios_f_slow_forte_u.wav",
+     "scales/slow_forte/f2_scales_c_slow_forte_u.wav",
+     "scales/slow_forte/f2_scales_f_slow_forte_u.wav"
+    ]
+   }
+  },
+  "f3": {
+   "soft": {
+    "a": [
+     "long_tones/pp/f3_long_pp_a.wav",
+     "arpeggios/slow_piano/f3_arpeggios_c_slow_piano_a.wav",
+     "arpeggios/slow_piano/f3_arpeggios_f_slow_piano_a.wav",
+     "scales/slow_piano/f3_scales_c_slow_piano_a.wav",
+     "scales/slow_piano/f3_scales_f_slow_piano_a.wav"
+    ],
+    "e": [
+     "long_tones/pp/f3_long_pp_e.wav",
+     "arpeggios/slow_piano/f3_arpeggios_c_slow_piano_e.wav",
+     "arpeggios/slow_piano/f3_arpeggios_f_slow_piano_e.wav",
+     "scales/slow_piano/f3_scales_c_slow_piano_e.wav",
+     "scales/slow_piano/f3_scales_f_slow_piano_e.wav"
+    ],
+    "i": [
+     "long_tones/pp/f3_long_pp_i.wav",
+     "arpeggios/slow_piano/f3_arpeggios_c_slow_piano_i.wav",
+     "arpeggios/slow_piano/f3_arpeggios_f_slow_piano_i.wav",
+     "scales/slow_piano/f3_scales_c_slow_piano_i.wav",
+     "scales/slow_piano/f3_scales_f_slow_piano_i.wav"
+    ],
+    "o": [
+     "long_tones/pp/f3_long_pp_o.wav",
+     "arpeggios/slow_piano/f3_arpeggios_c_slow_piano_o.wav",
+     "arpeggios/slow_piano/f3_arpeggios_f_slow_piano_o.wav",
+     "scales/slow_piano/f3_scales_c_slow_piano_o.wav",
+     "scales/slow_piano/f3_scales_f_slow_piano_o.wav"
+    ],
+    "u": [
+     "long_tones/pp/f3_long_pp_u.wav",
+     "arpeggios/slow_piano/f3_arpeggios_c_slow_piano_u.wav",
+     "arpeggios/slow_piano/f3_arpeggios_f_slow_piano_u.wav",
+     "scales/slow_piano/f3_scales_c_slow_piano_u.wav",
+     "scales/slow_piano/f3_scales_f_slow_piano_u.wav"
+    ]
+   },
+   "straight": {
+    "a": [
+     "long_tones/straight/f3_long_straight_a.wav",
+     "arpeggios/straight/f3_arpeggios_straight_a.wav",
+     "scales/straight/f3_scales_straight_a.wav"
+    ],
+    "e": [
+     "long_tones/straight/f3_long_straight_e.wav",
+     "arpeggios/straight/f3_arpeggios_straight_e.wav",
+     "scales/straight/f3_scales_straight_e.wav"
+    ],
+    "i": [
+     "long_tones/straight/f3_long_straight_i.wav",
+     "arpeggios/straight/f3_arpeggios_straight_i.wav",
+     "scales/straight/f3_scales_straight_i.wav"
+    ],
+    "o": [
+     "long_tones/straight/f3_long_straight_o.wav",
+     "arpeggios/straight/f3_arpeggios_straight_o.wav",
+     "scales/straight/f3_scales_straight_o.wav"
+    ],
+    "u": [
+     "long_tones/straight/f3_long_straight_u.wav",
+     "arpeggios/straight/f3_arpeggios_straight_u.wav",
+     "scales/straight/f3_scales_straight_u.wav"
+    ]
+   },
+   "full": {
+    "a": [
+     "long_tones/forte/f3_long_forte_a.wav",
+     "arpeggios/slow_forte/f3_arpeggios_c_slow_forte_a.wav",
+     "arpeggios/slow_forte/f3_arpeggios_f_slow_forte_a.wav",
+     "scales/slow_forte/f3_scales_c_slow_forte_a.wav",
+     "scales/slow_forte/f3_scales_f_slow_forte_a.wav"
+    ],
+    "e": [
+     "long_tones/forte/f3_long_forte_e.wav",
+     "arpeggios/slow_forte/f3_arpeggios_c_slow_forte_e.wav",
+     "arpeggios/slow_forte/f3_arpeggios_f_slow_forte_e.wav",
+     "scales/slow_forte/f3_scales_c_slow_forte_e.wav",
+     "scales/slow_forte/f3_scales_f_slow_forte_e.wav"
+    ],
+    "i": [
+     "long_tones/forte/f3_long_forte_i.wav",
+     "arpeggios/slow_forte/f3_arpeggios_c_slow_forte_i.wav",
+     "arpeggios/slow_forte/f3_arpeggios_f_slow_forte_i.wav",
+     "scales/slow_forte/f3_scales_c_slow_forte_i.wav",
+     "scales/slow_forte/f3_scales_f_slow_forte_i.wav"
+    ],
+    "o": [
+     "long_tones/forte/f3_long_forte_o.wav",
+     "arpeggios/slow_forte/f3_arpeggios_c_slow_forte_o.wav",
+     "arpeggios/slow_forte/f3_arpeggios_f_slow_forte_o.wav",
+     "scales/slow_forte/f3_scales_c_slow_forte_o.wav",
+     "scales/slow_forte/f3_scales_f_slow_forte_o.wav"
+    ],
+    "u": [
+     "long_tones/forte/f3_long_forte_u.wav",
+     "arpeggios/slow_forte/f3_arpeggios_c_slow_forte_u.wav",
+     "arpeggios/slow_forte/f3_arpeggios_f_slow_forte_u.wav",
+     "scales/slow_forte/f3_scales_c_slow_forte_u.wav",
+     "scales/slow_forte/f3_scales_f_slow_forte_u.wav"
+    ]
+   }
+  },
+  "f4": {
+   "soft": {
+    "a": [
+     "long_tones/pp/f4_long_pp_a.wav",
+     "arpeggios/slow_piano/f4_arpeggios_c_slow_piano_a.wav",
+     "arpeggios/slow_piano/f4_arpeggios_f_slow_piano_a.wav",
+     "scales/slow_piano/f4_scales_c_slow_piano_a.wav"
+    ],
+    "e": [
+     "long_tones/pp/f4_long_pp_e.wav",
+     "arpeggios/slow_piano/f4_arpeggios_c_slow_piano_e.wav",
+     "arpeggios/slow_piano/f4_arpeggios_f_slow_piano_e.wav",
+     "scales/slow_piano/f4_scales_c_slow_piano_e.wav"
+    ],
+    "i": [
+     "long_tones/pp/f4_long_pp_i.wav",
+     "arpeggios/slow_piano/f4_arpeggios_c_slow_piano_i.wav",
+     "arpeggios/slow_piano/f4_arpeggios_f_slow_piano_i.wav",
+     "scales/slow_piano/f4_scales_c_slow_piano_i.wav"
+    ],
+    "o": [
+     "long_tones/pp/f4_long_pp_o.wav",
+     "arpeggios/slow_piano/f4_arpeggios_c_slow_piano_o.wav",
+     "arpeggios/slow_piano/f4_arpeggios_f_slow_piano_o.wav",
+     "scales/slow_piano/f4_scales_c_slow_piano_o.wav"
+    ],
+    "u": [
+     "long_tones/pp/f4_long_pp_u.wav",
+     "arpeggios/slow_piano/f4_arpeggios_c_slow_piano_u.wav",
+     "arpeggios/slow_piano/f4_arpeggios_f_slow_piano_u.wav",
+     "scales/slow_piano/f4_scales_c_slow_piano_u.wav"
+    ]
+   },
+   "straight": {
+    "a": [
+     "long_tones/straight/f4_long_straight_a.wav",
+     "arpeggios/straight/arpeggios_straight_a.wav",
+     "scales/straight/scales_straight_a.wav"
+    ],
+    "e": [
+     "long_tones/straight/f4_long_straight_e.wav",
+     "arpeggios/straight/arpeggios_straight_e.wav",
+     "scales/straight/scales_straight_e.wav"
+    ],
+    "i": [
+     "long_tones/straight/f4_long_straight_i.wav",
+     "arpeggios/straight/arpeggios_straight_i.wav",
+     "scales/straight/scales_straight_i.wav"
+    ],
+    "o": [
+     "long_tones/straight/f4_long_straight_o.wav",
+     "arpeggios/straight/arpeggios_straight_o.wav",
+     "scales/straight/scales_straight_o.wav"
+    ],
+    "u": [
+     "long_tones/straight/f4_long_straight_u.wav",
+     "arpeggios/straight/arpeggios_straight_u.wav",
+     "scales/straight/scales_straight_u.wav"
+    ]
+   },
+   "full": {
+    "a": [
+     "long_tones/forte/f4_long_forte_a.wav",
+     "arpeggios/slow_forte/f4_arpeggios_c_slow_forte_a.wav",
+     "arpeggios/slow_forte/f4_arpeggios_f_slow_forte_a.wav",
+     "scales/slow_forte/f4_scales_c_slow_forte_a.wav"
+    ],
+    "e": [
+     "long_tones/forte/f4_long_forte_e.wav",
+     "arpeggios/slow_forte/f4_arpeggios_c_slow_forte_e.wav",
+     "arpeggios/slow_forte/f4_arpeggios_f_slow_forte_e.wav",
+     "scales/slow_forte/f4_scales_c_slow_forte_e.wav"
+    ],
+    "i": [
+     "long_tones/forte/f4_long_forte_i.wav",
+     "arpeggios/slow_forte/f4_arpeggios_c_slow_forte_i.wav",
+     "arpeggios/slow_forte/f4_arpeggios_f_slow_forte_i.wav",
+     "scales/slow_forte/f4_scales_c_slow_forte_i.wav"
+    ],
+    "o": [
+     "long_tones/forte/f4_long_forte_o.wav",
+     "arpeggios/slow_forte/f4_arpeggios_c_slow_forte_o.wav",
+     "arpeggios/slow_forte/f4_arpeggios_f_slow_forte_o.wav",
+     "scales/slow_forte/f4_scales_c_slow_forte_o.wav"
+    ],
+    "u": [
+     "long_tones/forte/f4_long_forte_u.wav",
+     "arpeggios/slow_forte/f4_arpeggios_c_slow_forte_u.wav",
+     "arpeggios/slow_forte/f4_arpeggios_f_slow_forte_u.wav",
+     "scales/slow_forte/f4_scales_c_slow_forte_u.wav"
+    ]
+   }
+  },
+  "f5": {
+   "soft": {
+    "a": [
+     "long_tones/pp/f5_long_pp_a.wav",
+     "arpeggios/slow_piano/f5_arpeggios_c_slow_piano_a.wav",
+     "arpeggios/slow_piano/f5_arpeggios_f_slow_piano_a.wav",
+     "scales/slow_piano/f5_scales_c_slow_piano_a.wav",
+     "scales/slow_piano/f5_scales_f_slow_piano_a.wav"
+    ],
+    "e": [
+     "long_tones/pp/f5_long_pp_e.wav",
+     "arpeggios/slow_piano/f5_arpeggios_c_slow_piano_e.wav",
+     "arpeggios/slow_piano/f5_arpeggios_f_slow_piano_e.wav",
+     "scales/slow_piano/f5_scales_c_slow_piano_e.wav",
+     "scales/slow_piano/f5_scales_f_slow_piano_e.wav"
+    ],
+    "i": [
+     "long_tones/pp/f5_long_pp_i.wav",
+     "arpeggios/slow_piano/f5_arpeggios_c_slow_piano_i.wav",
+     "arpeggios/slow_piano/f5_arpeggios_f_slow_piano_i.wav",
+     "scales/slow_piano/f5_scales_c_slow_piano_i.wav",
+     "scales/slow_piano/f5_scales_f_slow_piano_i.wav"
+    ],
+    "o": [
+     "long_tones/pp/f5_long_pp_o.wav",
+     "arpeggios/slow_piano/f5_arpeggios_c_slow_piano_o.wav",
+     "arpeggios/slow_piano/f5_arpeggios_f_slow_piano_o.wav",
+     "scales/slow_piano/f5_scales_c_slow_piano_o.wav",
+     "scales/slow_piano/f5_scales_f_slow_piano_o.wav"
+    ],
+    "u": [
+     "long_tones/pp/f5_long_pp_u.wav",
+     "arpeggios/slow_piano/f5_arpeggios_c_slow_piano_u.wav",
+     "arpeggios/slow_piano/f5_arpeggios_f_slow_piano_u.wav",
+     "scales/slow_piano/f5_scales_c_slow_piano_u.wav",
+     "scales/slow_piano/f5_scales_f_slow_piano_u.wav"
+    ]
+   },
+   "straight": {
+    "a": [
+     "long_tones/straight/f5_long_straight_a.wav",
+     "arpeggios/straight/f5_arpeggios_straight_a.wav",
+     "scales/straight/f5_scales_straight_a.wav"
+    ],
+    "e": [
+     "long_tones/straight/f5_long_straight_e.wav",
+     "arpeggios/straight/f5_arpeggios_straight_e.wav",
+     "scales/straight/f5_scales_straight_e.wav"
+    ],
+    "i": [
+     "long_tones/straight/f5_long_straight_i.wav",
+     "arpeggios/straight/f5_arpeggios_straight_i.wav",
+     "scales/straight/f5_scales_straight_i.wav"
+    ],
+    "o": [
+     "long_tones/straight/f5_long_straight_o.wav",
+     "arpeggios/straight/f5_arpeggios_straight_o.wav",
+     "scales/straight/f5_scales_straight_o.wav"
+    ],
+    "u": [
+     "long_tones/straight/f5_long_straight_u.wav",
+     "arpeggios/straight/f5_arpeggios_straight_u.wav",
+     "scales/straight/f5_scales_straight_u.wav"
+    ]
+   },
+   "full": {
+    "a": [
+     "long_tones/forte/f5_long_forte_a.wav",
+     "arpeggios/slow_forte/f5_arpeggios_c_slow_forte_a.wav",
+     "arpeggios/slow_forte/f5_arpeggios_f_slow_forte_a.wav",
+     "scales/slow_forte/f5_scales_c_slow_forte_a.wav",
+     "scales/slow_forte/f5_scales_f_slow_forte_a.wav"
+    ],
+    "e": [
+     "long_tones/forte/f5_long_forte_e.wav",
+     "arpeggios/slow_forte/f5_arpeggios_c_slow_forte_e.wav",
+     "arpeggios/slow_forte/f5_arpeggios_f_slow_forte_e.wav",
+     "scales/slow_forte/f5_scales_c_slow_forte_e.wav",
+     "scales/slow_forte/f5_scales_f_slow_forte_e.wav"
+    ],
+    "i": [
+     "long_tones/forte/f5_long_forte_i.wav",
+     "arpeggios/slow_forte/f5_arpeggios_c_slow_forte_i.wav",
+     "arpeggios/slow_forte/f5_arpeggios_f_slow_forte_i.wav",
+     "scales/slow_forte/f5_scales_c_slow_forte_i.wav",
+     "scales/slow_forte/f5_scales_f_slow_forte_i.wav"
+    ],
+    "o": [
+     "long_tones/forte/f5_long_forte_o.wav",
+     "arpeggios/slow_forte/f5_arpeggios_c_slow_forte_o.wav",
+     "arpeggios/slow_forte/f5_arpeggios_f_slow_forte_o.wav",
+     "scales/slow_forte/f5_scales_c_slow_forte_o.wav",
+     "scales/slow_forte/f5_scales_f_slow_forte_o.wav"
+    ],
+    "u": [
+     "long_tones/forte/f5_long_forte_u.wav",
+     "arpeggios/slow_forte/f5_arpeggios_c_slow_forte_u.wav",
+     "arpeggios/slow_forte/f5_arpeggios_f_slow_forte_u.wav",
+     "scales/slow_forte/f5_scales_c_slow_forte_u.wav",
+     "scales/slow_forte/f5_scales_f_slow_forte_u.wav"
+    ]
+   }
+  },
+  "f6": {
+   "soft": {
+    "a": [
+     "long_tones/pp/f6_long_pp_a.wav",
+     "arpeggios/slow_piano/f6_arpeggios_c_slow_piano_a.wav",
+     "arpeggios/slow_piano/f6_arpeggios_f_slow_piano_a.wav",
+     "scales/slow_piano/f6_scales_c_slow_piano_a.wav",
+     "scales/slow_piano/f6_scales_f_slow_piano_a.wav"
+    ],
+    "e": [
+     "long_tones/pp/f6_long_pp_e.wav",
+     "arpeggios/slow_piano/f6_arpeggios_c_slow_piano_e.wav",
+     "arpeggios/slow_piano/f6_arpeggios_f_slow_piano_e.wav",
+     "scales/slow_piano/f6_scales_c_slow_piano_e.wav",
+     "scales/slow_piano/f6_scales_f_slow_piano_e.wav"
+    ],
+    "i": [
+     "long_tones/pp/f6_long_pp_i.wav",
+     "arpeggios/slow_piano/f6_arpeggios_c_slow_piano_i.wav",
+     "arpeggios/slow_piano/f6_arpeggios_f_slow_piano_i.wav",
+     "scales/slow_piano/f6_scales_c_slow_piano_i.wav",
+     "scales/slow_piano/f6_scales_f_slow_piano_i.wav"
+    ],
+    "o": [
+     "long_tones/pp/f6_long_pp_o.wav",
+     "arpeggios/slow_piano/f6_arpeggios_c_slow_piano_o.wav",
+     "arpeggios/slow_piano/f6_arpeggios_f_slow_piano_o.wav",
+     "scales/slow_piano/f6_scales_c_slow_piano_o.wav",
+     "scales/slow_piano/f6_scales_f_slow_piano_o.wav"
+    ],
+    "u": [
+     "long_tones/pp/f6_long_pp_u.wav",
+     "arpeggios/slow_piano/f6_arpeggios_c_slow_piano_u.wav",
+     "arpeggios/slow_piano/f6_arpeggios_f_slow_piano_u.wav",
+     "scales/slow_piano/f6_scales_c_slow_piano_u.wav",
+     "scales/slow_piano/f6_scales_f_slow_piano_u.wav"
+    ]
+   },
+   "straight": {
+    "a": [
+     "long_tones/straight/f6_long_straight_a.wav",
+     "arpeggios/straight/f6_arpeggios_straight_a.wav",
+     "scales/straight/f6_scales_straight_a.wav"
+    ],
+    "e": [
+     "long_tones/straight/f6_long_straight_e.wav",
+     "arpeggios/straight/f6_arpeggios_straight_e.wav",
+     "scales/straight/f6_scales_straight_e.wav"
+    ],
+    "i": [
+     "long_tones/straight/f6_long_straight_i.wav",
+     "arpeggios/straight/f6_arpeggios_straight_i.wav",
+     "scales/straight/f6_scales_straight_i.wav"
+    ],
+    "o": [
+     "long_tones/straight/f6_long_straight_o.wav",
+     "arpeggios/straight/f6_arpeggios_straight_o.wav",
+     "scales/straight/f6_scales_straight_o.wav"
+    ],
+    "u": [
+     "long_tones/straight/f6_long_straight_u.wav",
+     "arpeggios/straight/f6_arpeggios_straight_u.wav",
+     "scales/straight/f6_scales_straight_u.wav"
+    ]
+   },
+   "full": {
+    "a": [
+     "long_tones/forte/f6_long_forte_a.wav",
+     "arpeggios/slow_forte/f6_arpeggios_c_slow_forte_a.wav",
+     "arpeggios/slow_forte/f6_arpeggios_f_slow_forte_a.wav",
+     "scales/slow_forte/f6_scales_c_slow_forte_a.wav",
+     "scales/slow_forte/f6_scales_f_slow_forte_a.wav"
+    ],
+    "e": [
+     "long_tones/forte/f6_long_forte_e.wav",
+     "arpeggios/slow_forte/f6_arpeggios_c_slow_forte_e.wav",
+     "arpeggios/slow_forte/f6_arpeggios_f_slow_forte_e.wav",
+     "scales/slow_forte/f6_scales_c_slow_forte_e.wav",
+     "scales/slow_forte/f6_scales_f_slow_forte_e.wav"
+    ],
+    "i": [
+     "long_tones/forte/f6_long_forte_i.wav",
+     "arpeggios/slow_forte/f6_arpeggios_c_slow_forte_i.wav",
+     "arpeggios/slow_forte/f6_arpeggios_f_slow_forte_i.wav",
+     "scales/slow_forte/f6_scales_c_slow_forte_i.wav",
+     "scales/slow_forte/f6_scales_f_slow_forte_i.wav"
+    ],
+    "o": [
+     "long_tones/forte/f6_long_forte_o.wav",
+     "arpeggios/slow_forte/f6_arpeggios_c_slow_forte_o.wav",
+     "arpeggios/slow_forte/f6_arpeggios_f_slow_forte_o.wav",
+     "scales/slow_forte/f6_scales_c_slow_forte_o.wav",
+     "scales/slow_forte/f6_scales_f_slow_forte_o.wav"
+    ],
+    "u": [
+     "long_tones/forte/f6_long_forte_u.wav",
+     "arpeggios/slow_forte/f6_arpeggios_c_slow_forte_u.wav",
+     "arpeggios/slow_forte/f6_arpeggios_f_slow_forte_u.wav",
+     "scales/slow_forte/f6_scales_c_slow_forte_u.wav",
+     "scales/slow_forte/f6_scales_f_slow_forte_u.wav"
+    ]
+   }
+  },
+  "f7": {
+   "soft": {
+    "a": [
+     "long_tones/pp/f7_long_pp_a.wav",
+     "arpeggios/slow_piano/f7_arpeggios_c_slow_piano_a.wav",
+     "arpeggios/slow_piano/f7_arpeggios_f_slow_piano_a.wav",
+     "scales/slow_piano/f7_scales_c_slow_piano_a.wav",
+     "scales/slow_piano/f7_scales_f_slow_piano_a.wav"
+    ],
+    "e": [
+     "long_tones/pp/f7_long_pp_e.wav",
+     "arpeggios/slow_piano/f7_arpeggios_c_slow_piano_e.wav",
+     "arpeggios/slow_piano/f7_arpeggios_f_slow_piano_e.wav",
+     "scales/slow_piano/f7_scales_c_slow_piano_e.wav",
+     "scales/slow_piano/f7_scales_f_slow_piano_e.wav"
+    ],
+    "i": [
+     "long_tones/pp/f7_long_pp_i.wav",
+     "arpeggios/slow_piano/f7_arpeggios_c_slow_piano_i.wav",
+     "arpeggios/slow_piano/f7_arpeggios_f_slow_piano_i.wav",
+     "scales/slow_piano/f7_scales_c_slow_piano_i.wav",
+     "scales/slow_piano/f7_scales_f_slow_piano_i.wav"
+    ],
+    "o": [
+     "long_tones/pp/f7_long_pp_o.wav",
+     "arpeggios/slow_piano/f7_arpeggios_c_slow_piano_o.wav",
+     "arpeggios/slow_piano/f7_arpeggios_f_slow_piano_o.wav",
+     "scales/slow_piano/f7_scales_c_slow_piano_o.wav",
+     "scales/slow_piano/f7_scales_f_slow_piano_o.wav"
+    ],
+    "u": [
+     "long_tones/pp/f7_long_pp_u.wav",
+     "arpeggios/slow_piano/f7_arpeggios_c_slow_piano_u.wav",
+     "arpeggios/slow_piano/f7_arpeggios_f_slow_piano_u.wav",
+     "scales/slow_piano/f7_scales_c_slow_piano_u.wav",
+     "scales/slow_piano/f7_scales_f_slow_piano_u.wav"
+    ]
+   },
+   "straight": {
+    "a": [
+     "long_tones/straight/f7_long_straight_a.wav",
+     "arpeggios/straight/f7_arpeggios_straight_a.wav",
+     "scales/straight/f7_scales_straight_a.wav"
+    ],
+    "e": [
+     "long_tones/straight/f7_long_straight_e.wav",
+     "arpeggios/straight/f7_arpeggios_straight_e.wav",
+     "scales/straight/f7_scales_straight_e.wav"
+    ],
+    "i": [
+     "long_tones/straight/f7_long_straight_i.wav",
+     "arpeggios/straight/f7_arpeggios_straight_i.wav",
+     "scales/straight/f7_scales_straight_i.wav"
+    ],
+    "o": [
+     "long_tones/straight/f7_long_straight_o.wav",
+     "arpeggios/straight/f7_arpeggios_straight_o.wav",
+     "scales/straight/f7_scales_straight_o.wav"
+    ],
+    "u": [
+     "long_tones/straight/f7_long_straight_u.wav",
+     "arpeggios/straight/f7_arpeggios_straight_u.wav",
+     "scales/straight/f7_scales_straight_u.wav"
+    ]
+   },
+   "full": {
+    "a": [
+     "long_tones/forte/f7_long_forte_a.wav",
+     "arpeggios/slow_forte/f7_arpeggios_c_slow_forte_a.wav",
+     "arpeggios/slow_forte/f7_arpeggios_f_slow_forte_a.wav",
+     "scales/slow_forte/f7_scales_c_slow_forte_a.wav",
+     "scales/slow_forte/f7_scales_f_slow_forte_a.wav"
+    ],
+    "e": [
+     "long_tones/forte/f7_long_forte_e.wav",
+     "arpeggios/slow_forte/f7_arpeggios_c_slow_forte_e.wav",
+     "arpeggios/slow_forte/f7_arpeggios_f_slow_forte_e.wav",
+     "scales/slow_forte/f7_scales_c_slow_forte_e.wav",
+     "scales/slow_forte/f7_scales_f_slow_forte_e.wav"
+    ],
+    "i": [
+     "long_tones/forte/f7_long_forte_i.wav",
+     "arpeggios/slow_forte/f7_arpeggios_c_slow_forte_i.wav",
+     "arpeggios/slow_forte/f7_arpeggios_f_slow_forte_i.wav",
+     "scales/slow_forte/f7_scales_c_slow_forte_i.wav",
+     "scales/slow_forte/f7_scales_f_slow_forte_i.wav"
+    ],
+    "o": [
+     "long_tones/forte/f7_long_forte_o.wav",
+     "arpeggios/slow_forte/f7_arpeggios_c_slow_forte_o.wav",
+     "arpeggios/slow_forte/f7_arpeggios_f_slow_forte_o.wav",
+     "scales/slow_forte/f7_scales_c_slow_forte_o.wav",
+     "scales/slow_forte/f7_scales_f_slow_forte_o.wav"
+    ],
+    "u": [
+     "long_tones/forte/f7_long_forte_u.wav",
+     "arpeggios/slow_forte/f7_arpeggios_c_slow_forte_u.wav",
+     "arpeggios/slow_forte/f7_arpeggios_f_slow_forte_u.wav",
+     "scales/slow_forte/f7_scales_c_slow_forte_u.wav",
+     "scales/slow_forte/f7_scales_f_slow_forte_u.wav"
+    ]
+   }
+  },
+  "f8": {
+   "soft": {
+    "a": [
+     "long_tones/pp/f8_long_pp_a.wav",
+     "arpeggios/slow_piano/f8_arpeggios_c_slow_piano_a.wav",
+     "arpeggios/slow_piano/f8_arpeggios_f_slow_piano_a.wav",
+     "scales/slow_piano/f8_scales_c_slow_piano_a.wav",
+     "scales/slow_piano/f8_scales_f_slow_piano_a.wav"
+    ],
+    "e": [
+     "long_tones/pp/f8_long_pp_e.wav",
+     "arpeggios/slow_piano/f8_arpeggios_c_slow_piano_e.wav",
+     "arpeggios/slow_piano/f8_arpeggios_f_slow_piano_e.wav",
+     "scales/slow_piano/f8_scales_c_slow_piano_e.wav",
+     "scales/slow_piano/f8_scales_f_slow_piano_e.wav"
+    ],
+    "i": [
+     "long_tones/pp/f8_long_pp_i.wav",
+     "arpeggios/slow_piano/f8_arpeggios_c_slow_piano_i.wav",
+     "arpeggios/slow_piano/f8_arpeggios_f_slow_piano_i.wav",
+     "scales/slow_piano/f8_scales_c_slow_piano_i.wav",
+     "scales/slow_piano/f8_scales_f_slow_piano_i.wav"
+    ],
+    "o": [
+     "long_tones/pp/f8_long_pp_o.wav",
+     "arpeggios/slow_piano/f8_arpeggios_c_slow_piano_o.wav",
+     "arpeggios/slow_piano/f8_arpeggios_f_slow_piano_o.wav",
+     "scales/slow_piano/f8_scales_c_slow_piano_o.wav",
+     "scales/slow_piano/f8_scales_f_slow_piano_o.wav"
+    ],
+    "u": [
+     "long_tones/pp/f8_long_pp_u.wav",
+     "arpeggios/slow_piano/f8_arpeggios_c_slow_piano_u.wav",
+     "arpeggios/slow_piano/f8_arpeggios_f_slow_piano_u.wav",
+     "scales/slow_piano/f8_scales_c_slow_piano_u.wav",
+     "scales/slow_piano/f8_scales_f_slow_piano_u.wav"
+    ]
+   },
+   "straight": {
+    "a": [
+     "long_tones/straight/f8_long_straight_a.wav",
+     "arpeggios/straight/f8_arpeggios_straight_a.wav",
+     "scales/straight/f8_scales_straight_a.wav"
+    ],
+    "e": [
+     "long_tones/straight/f8_long_straight_e.wav",
+     "arpeggios/straight/f8_arpeggios_straight_e.wav",
+     "scales/straight/f8_scales_straight_e.wav"
+    ],
+    "i": [
+     "long_tones/straight/f8_long_straight_i.wav",
+     "arpeggios/straight/f8_arpeggios_straight_i.wav",
+     "scales/straight/f8_scales_straight_i.wav"
+    ],
+    "o": [
+     "long_tones/straight/f8_long_straight_o.wav",
+     "arpeggios/straight/f8_arpeggios_straight_o.wav",
+     "scales/straight/f8_scales_straight_o.wav"
+    ],
+    "u": [
+     "long_tones/straight/f8_long_straight_u.wav",
+     "arpeggios/straight/f8_arpeggios_straight_u.wav",
+     "scales/straight/f8_scales_straight_u.wav"
+    ]
+   },
+   "full": {
+    "a": [
+     "long_tones/forte/f8_long_forte_a.wav",
+     "arpeggios/slow_forte/f8_arpeggios_c_slow_forte_a.wav",
+     "arpeggios/slow_forte/f8_arpeggios_f_slow_forte_a.wav",
+     "scales/slow_forte/f8_scales_c_slow_forte_a.wav",
+     "scales/slow_forte/f8_scales_f_slow_forte_a.wav"
+    ],
+    "e": [
+     "long_tones/forte/f8_long_forte_e.wav",
+     "arpeggios/slow_forte/f8_arpeggios_c_slow_forte_e.wav",
+     "arpeggios/slow_forte/f8_arpeggios_f_slow_forte_e.wav",
+     "scales/slow_forte/f8_scales_c_slow_forte_e.wav",
+     "scales/slow_forte/f8_scales_f_slow_forte_e.wav"
+    ],
+    "i": [
+     "long_tones/forte/f8_long_forte_i.wav",
+     "arpeggios/slow_forte/f8_arpeggios_c_slow_forte_i.wav",
+     "arpeggios/slow_forte/f8_arpeggios_f_slow_forte_i.wav",
+     "scales/slow_forte/f8_scales_c_slow_forte_i.wav",
+     "scales/slow_forte/f8_scales_f_slow_forte_i.wav"
+    ],
+    "o": [
+     "long_tones/forte/f8_long_forte_o.wav",
+     "arpeggios/slow_forte/f8_arpeggios_c_slow_forte_o.wav",
+     "arpeggios/slow_forte/f8_arpeggios_f_slow_forte_o.wav",
+     "scales/slow_forte/f8_scales_c_slow_forte_o.wav",
+     "scales/slow_forte/f8_scales_f_slow_forte_o.wav"
+    ],
+    "u": [
+     "long_tones/forte/f8_long_forte_u.wav",
+     "arpeggios/slow_forte/f8_arpeggios_c_slow_forte_u.wav",
+     "arpeggios/slow_forte/f8_arpeggios_f_slow_forte_u.wav",
+     "scales/slow_forte/f8_scales_c_slow_forte_u.wav",
+     "scales/slow_forte/f8_scales_f_slow_forte_u.wav"
+    ]
+   }
+  },
+  "f9": {
+   "soft": {
+    "a": [
+     "long_tones/pp/f9_long_pp_a.wav",
+     "arpeggios/slow_piano/f9_arpeggios_c_slow_piano_a.wav",
+     "arpeggios/slow_piano/f9_arpeggios_f_slow_piano_a.wav",
+     "scales/slow_piano/f9_scales_c_slow_piano_a.wav",
+     "scales/slow_piano/f9_scales_f_slow_piano_a.wav"
+    ],
+    "e": [
+     "long_tones/pp/f9_long_pp_e.wav",
+     "arpeggios/slow_piano/f9_arpeggios_c_slow_piano_e.wav",
+     "arpeggios/slow_piano/f9_arpeggios_f_slow_piano_e.wav",
+     "scales/slow_piano/f9_scales_c_slow_piano_e.wav",
+     "scales/slow_piano/f9_scales_f_slow_piano_e.wav"
+    ],
+    "i": [
+     "long_tones/pp/f9_long_pp_i.wav",
+     "arpeggios/slow_piano/f9_arpeggios_c_slow_piano_i.wav",
+     "arpeggios/slow_piano/f9_arpeggios_f_slow_piano_i.wav",
+     "scales/slow_piano/f9_scales_c_slow_piano_i.wav",
+     "scales/slow_piano/f9_scales_f_slow_piano_i.wav"
+    ],
+    "o": [
+     "long_tones/pp/f9_long_pp_o.wav",
+     "arpeggios/slow_piano/f9_arpeggios_c_slow_piano_o.wav",
+     "arpeggios/slow_piano/f9_arpeggios_f_slow_piano_o.wav",
+     "scales/slow_piano/f9_scales_c_slow_piano_o.wav",
+     "scales/slow_piano/f9_scales_f_slow_piano_o.wav"
+    ],
+    "u": [
+     "long_tones/pp/f9_long_pp_u.wav",
+     "arpeggios/slow_piano/f9_arpeggios_c_slow_piano_u.wav",
+     "arpeggios/slow_piano/f9_arpeggios_f_slow_piano_u.wav",
+     "scales/slow_piano/f9_scales_c_slow_piano_u.wav",
+     "scales/slow_piano/f9_scales_f_slow_piano_u.wav"
+    ]
+   },
+   "straight": {
+    "a": [
+     "long_tones/straight/f9_long_straight_a.wav",
+     "arpeggios/straight/f9_arpeggios_straight_a.wav",
+     "scales/straight/f9_scales_straight_a.wav"
+    ],
+    "e": [
+     "long_tones/straight/f9_long_straight_e.wav",
+     "arpeggios/straight/f9_arpeggios_straight_e.wav",
+     "scales/straight/f9_scales_straight_e.wav"
+    ],
+    "i": [
+     "long_tones/straight/f9_long_straight_i.wav",
+     "arpeggios/straight/f9_arpeggios_straight_i.wav",
+     "scales/straight/f9_scales_straight_i.wav"
+    ],
+    "o": [
+     "long_tones/straight/f9_long_straight_o.wav",
+     "arpeggios/straight/f9_arpeggios_straight_o.wav",
+     "scales/straight/f9_scales_straight_o.wav"
+    ],
+    "u": [
+     "long_tones/straight/f9_long_straight_u.wav",
+     "arpeggios/straight/f9_arpeggios_straight_u.wav",
+     "scales/straight/f9_scales_straight_u.wav"
+    ]
+   },
+   "full": {
+    "a": [
+     "long_tones/forte/f9_long_forte_a.wav",
+     "arpeggios/slow_forte/f9_arpeggios_c_slow_forte_a.wav",
+     "arpeggios/slow_forte/f9_arpeggios_f_slow_forte_a.wav",
+     "scales/slow_forte/f9_scales_c_slow_forte_a.wav",
+     "scales/slow_forte/f9_scales_f_slow_forte_a.wav"
+    ],
+    "e": [
+     "long_tones/forte/f9_long_forte_e.wav",
+     "arpeggios/slow_forte/f9_arpeggios_c_slow_forte_e.wav",
+     "arpeggios/slow_forte/f9_arpeggios_f_slow_forte_e.wav",
+     "scales/slow_forte/f9_scales_c_slow_forte_e.wav",
+     "scales/slow_forte/f9_scales_f_slow_forte_e.wav"
+    ],
+    "i": [
+     "long_tones/forte/f9_long_forte_i.wav",
+     "arpeggios/slow_forte/f9_arpeggios_c_slow_forte_i.wav",
+     "arpeggios/slow_forte/f9_arpeggios_f_slow_forte_i.wav",
+     "scales/slow_forte/f9_scales_c_slow_forte_i.wav",
+     "scales/slow_forte/f9_scales_f_slow_forte_i.wav"
+    ],
+    "o": [
+     "long_tones/forte/f9_long_forte_o.wav",
+     "arpeggios/slow_forte/f9_arpeggios_c_slow_forte_o.wav",
+     "arpeggios/slow_forte/f9_arpeggios_f_slow_forte_o.wav",
+     "scales/slow_forte/f9_scales_c_slow_forte_o.wav",
+     "scales/slow_forte/f9_scales_f_slow_forte_o.wav"
+    ],
+    "u": [
+     "long_tones/forte/f9_long_forte_u.wav",
+     "arpeggios/slow_forte/f9_arpeggios_c_slow_forte_u.wav",
+     "arpeggios/slow_forte/f9_arpeggios_f_slow_forte_u.wav",
+     "scales/slow_forte/f9_scales_c_slow_forte_u.wav",
+     "scales/slow_forte/f9_scales_f_slow_forte_u.wav"
+    ]
+   }
+  },
+  "m1": {
+   "soft": {
+    "a": [
+     "long_tones/pp/m1_long_pp_a.wav",
+     "arpeggios/slow_piano/m1_arpeggios_c_slow_piano_a.wav",
+     "arpeggios/slow_piano/m1_arpeggios_f_slow_piano_a.wav",
+     "scales/slow_piano/m1_scales_c_slow_piano_a.wav",
+     "scales/slow_piano/m1_scales_f_slow_piano_a.wav"
+    ],
+    "e": [
+     "long_tones/pp/m1_long_pp_e.wav",
+     "arpeggios/slow_piano/m1_arpeggios_c_slow_piano_e.wav",
+     "arpeggios/slow_piano/m1_arpeggios_f_slow_piano_e.wav",
+     "scales/slow_piano/m1_scales_c_slow_piano_e.wav",
+     "scales/slow_piano/m1_scales_f_slow_piano_e.wav"
+    ],
+    "i": [
+     "long_tones/pp/m1_long_pp_i.wav",
+     "arpeggios/slow_piano/m1_arpeggios_c_slow_piano_i.wav",
+     "arpeggios/slow_piano/m1_arpeggios_f_slow_piano_i.wav",
+     "scales/slow_piano/m1_scales_c_slow_piano_i.wav",
+     "scales/slow_piano/m1_scales_f_slow_piano_i.wav"
+    ],
+    "o": [
+     "long_tones/pp/m1_long_pp_o.wav",
+     "arpeggios/slow_piano/m1_arpeggios_c_slow_piano_o.wav",
+     "arpeggios/slow_piano/m1_arpeggios_f_slow_piano_o.wav",
+     "scales/slow_piano/m1_scales_c_slow_piano_o.wav",
+     "scales/slow_piano/m1_scales_f_slow_piano_o.wav"
+    ],
+    "u": [
+     "long_tones/pp/m1_long_pp_u.wav",
+     "arpeggios/slow_piano/m1_arpeggios_c_slow_piano_u.wav",
+     "arpeggios/slow_piano/m1_arpeggios_f_slow_piano_u.wav",
+     "scales/slow_piano/m1_scales_c_slow_piano_u.wav",
+     "scales/slow_piano/m1_scales_f_slow_piano_u.wav"
+    ]
+   },
+   "straight": {
+    "a": [
+     "long_tones/straight/m1_long_straight_a.wav",
+     "arpeggios/straight/m1_arpeggios_straight_a.wav",
+     "scales/straight/m1_scales_straight_a.wav"
+    ],
+    "e": [
+     "long_tones/straight/m1_long_straight_e.wav",
+     "arpeggios/straight/m1_arpeggios_straight_e.wav",
+     "scales/straight/m1_scales_straight_e.wav"
+    ],
+    "i": [
+     "long_tones/straight/m1_long_straight_i.wav",
+     "arpeggios/straight/m1_arpeggios_straight_i.wav",
+     "scales/straight/m1_scales_straight_i.wav"
+    ],
+    "o": [
+     "long_tones/straight/m1_long_straight_o.wav",
+     "arpeggios/straight/m1_arpeggios_straight_o.wav",
+     "scales/straight/m1_scales_straight_o.wav"
+    ],
+    "u": [
+     "long_tones/straight/m1_long_straight_u.wav",
+     "arpeggios/straight/m1_arpeggios_straight_u.wav",
+     "scales/straight/m1_straight_tone_scales_u.wav"
+    ]
+   },
+   "full": {
+    "a": [
+     "long_tones/forte/m1_long_forte_a.wav",
+     "arpeggios/slow_forte/m1_arpeggios_c_slow_forte_a.wav",
+     "arpeggios/slow_forte/m1_arpeggios_f_slow_forte_a.wav",
+     "scales/slow_forte/m1_scales_c_slow_forte_a.wav",
+     "scales/slow_forte/m1_scales_f_slow_forte_a.wav"
+    ],
+    "e": [
+     "long_tones/forte/m1_long_forte_e.wav",
+     "arpeggios/slow_forte/m1_arpeggios_c_slow_forte_e.wav",
+     "arpeggios/slow_forte/m1_arpeggios_f_slow_forte_e.wav",
+     "scales/slow_forte/m1_scales_c_slow_forte_e.wav",
+     "scales/slow_forte/m1_scales_f_slow_forte_e.wav"
+    ],
+    "i": [
+     "long_tones/forte/m1_long_forte_i.wav",
+     "arpeggios/slow_forte/m1_arpeggios_c_slow_forte_i.wav",
+     "arpeggios/slow_forte/m1_arpeggios_f_slow_forte_i.wav",
+     "scales/slow_forte/m1_scales_c_slow_forte_i.wav",
+     "scales/slow_forte/m1_scales_f_slow_forte_i.wav"
+    ],
+    "o": [
+     "long_tones/forte/m1_long_forte_o.wav",
+     "arpeggios/slow_forte/m1_arpeggios_c_slow_forte_o.wav",
+     "arpeggios/slow_forte/m1_arpeggios_f_slow_forte_o.wav",
+     "scales/slow_forte/m1_scales_c_slow_forte_o.wav",
+     "scales/slow_forte/m1_scales_f_slow_forte_o.wav"
+    ],
+    "u": [
+     "long_tones/forte/m1_long_forte_u.wav",
+     "arpeggios/slow_forte/m1_arpeggios_c_slow_forte_u.wav",
+     "arpeggios/slow_forte/m1_arpeggios_f_slow_forte_u.wav",
+     "scales/slow_forte/m1_scales_c_slow_forte_u.wav",
+     "scales/slow_forte/m1_scales_f_slow_forte_u.wav"
+    ]
+   }
+  },
+  "m2": {
+   "soft": {
+    "a": [
+     "long_tones/pp/m2_long_pp_a.wav",
+     "arpeggios/slow_piano/m2_arpeggios_c_slow_piano_a.wav",
+     "arpeggios/slow_piano/m2_arpeggios_f_slow_piano_a.wav",
+     "scales/slow_piano/m2_scales_c_slow_piano_a.wav",
+     "scales/slow_piano/m2_scales_f_slow_piano_a.wav"
+    ],
+    "e": [
+     "long_tones/pp/m2_long_pp_e.wav",
+     "arpeggios/slow_piano/m2_arpeggios_c_slow_piano_e.wav",
+     "arpeggios/slow_piano/m2_arpeggios_f_slow_piano_e.wav",
+     "scales/slow_piano/m2_scales_c_slow_piano_e.wav",
+     "scales/slow_piano/m2_scales_f_slow_piano_e.wav"
+    ],
+    "i": [
+     "long_tones/pp/m2_long_pp_i.wav",
+     "arpeggios/slow_piano/m2_arpeggios_c_slow_piano_i.wav",
+     "arpeggios/slow_piano/m2_arpeggios_f_slow_piano_i.wav",
+     "scales/slow_piano/m2_scales_c_slow_piano_i.wav",
+     "scales/slow_piano/m2_scales_f_slow_piano_i.wav"
+    ],
+    "o": [
+     "long_tones/pp/m2_long_pp_o.wav",
+     "arpeggios/slow_piano/m2_arpeggios_c_slow_piano_o.wav",
+     "arpeggios/slow_piano/m2_arpeggios_f_slow_piano_o.wav",
+     "scales/slow_piano/m2_scales_c_slow_piano_o.wav",
+     "scales/slow_piano/m2_scales_f_slow_piano_o.wav"
+    ],
+    "u": [
+     "long_tones/pp/m2_long_pp_u.wav",
+     "arpeggios/slow_piano/m2_arpeggios_c_slow_piano_u.wav",
+     "arpeggios/slow_piano/m2_arpeggios_f_slow_piano_u.wav",
+     "scales/slow_piano/m2_scales_c_slow_piano_u.wav",
+     "scales/slow_piano/m2_scales_f_slow_piano_u.wav"
+    ]
+   },
+   "straight": {
+    "a": [
+     "long_tones/straight/m2_long_straight_a.wav",
+     "arpeggios/straight/m2_arpeggios_straight_a.wav",
+     "scales/straight/m2_scales_straight_a.wav"
+    ],
+    "e": [
+     "long_tones/straight/m2_long_straight_e.wav",
+     "arpeggios/straight/m2_arpeggios_straight_e.wav",
+     "scales/straight/m2_scales_straight_e.wav"
+    ],
+    "i": [
+     "long_tones/straight/m2_long_straight_i.wav",
+     "arpeggios/straight/m2_arpeggios_straight_i.wav",
+     "scales/straight/m2_scales_straight_i.wav"
+    ],
+    "o": [
+     "long_tones/straight/m2_long_straight_o.wav",
+     "arpeggios/straight/m2_arpeggios_straight_o.wav",
+     "scales/straight/m2_scales_straight_o.wav"
+    ],
+    "u": [
+     "long_tones/straight/m2_long_straight_u.wav",
+     "arpeggios/straight/m2_arpeggios_straight_u.wav",
+     "scales/straight/m2_scales_straight_u.wav"
+    ]
+   },
+   "full": {
+    "a": [
+     "long_tones/forte/m2_long_forte_a.wav",
+     "arpeggios/slow_forte/m2_arpeggios_c_slow_forte_a.wav",
+     "arpeggios/slow_forte/m2_arpeggios_f_slow_forte_a.wav",
+     "scales/slow_forte/m2_scales_c_slow_forte_a.wav",
+     "scales/slow_forte/m2_scales_f_slow_forte_a.wav"
+    ],
+    "e": [
+     "long_tones/forte/m2_long_forte_e.wav",
+     "arpeggios/slow_forte/m2_arpeggios_c_slow_forte_e.wav",
+     "arpeggios/slow_forte/m2_arpeggios_f_slow_forte_e.wav",
+     "scales/slow_forte/m2_scales_c_slow_forte_e.wav",
+     "scales/slow_forte/m2_scales_f_slow_forte_e.wav"
+    ],
+    "i": [
+     "long_tones/forte/m2_long_forte_i.wav",
+     "arpeggios/slow_forte/m2_arpeggios_c_slow_forte_i.wav",
+     "arpeggios/slow_forte/m2_arpeggios_f_slow_forte_i.wav",
+     "scales/slow_forte/m2_scales_c_slow_forte_i.wav",
+     "scales/slow_forte/m2_scales_f_slow_forte_i.wav"
+    ],
+    "o": [
+     "long_tones/forte/m2_long_forte_o.wav",
+     "arpeggios/slow_forte/m2_arpeggios_c_slow_forte_o.wav",
+     "arpeggios/slow_forte/m2_arpeggios_f_slow_forte_o.wav",
+     "scales/slow_forte/m2_scales_c_slow_forte_o.wav",
+     "scales/slow_forte/m2_scales_f_slow_forte_o.wav"
+    ],
+    "u": [
+     "long_tones/forte/m2_long_forte_u.wav",
+     "arpeggios/slow_forte/m2_arpeggios_c_slow_forte_u.wav",
+     "arpeggios/slow_forte/m2_arpeggios_f_slow_forte_u.wav",
+     "scales/slow_forte/m2_scales_c_slow_forte_u.wav",
+     "scales/slow_forte/m2_scales_f_slow_forte_u.wav"
+    ]
+   }
+  },
+  "m3": {
+   "soft": {
+    "a": [
+     "long_tones/pp/m3_long_pp_a.wav",
+     "arpeggios/slow_piano/m3_arpeggios_c_slow_piano_a.wav",
+     "arpeggios/slow_piano/m3_arpeggios_f_slow_piano_a.wav",
+     "scales/slow_piano/m3_scales_c_slow_piano_a.wav",
+     "scales/slow_piano/m3_scales_f_slow_piano_a.wav"
+    ],
+    "e": [
+     "long_tones/pp/m3_long_pp_e.wav",
+     "arpeggios/slow_piano/m3_arpeggios_c_slow_piano_e.wav",
+     "arpeggios/slow_piano/m3_arpeggios_f_slow_piano_e.wav",
+     "scales/slow_piano/m3_scales_c_slow_piano_e.wav",
+     "scales/slow_piano/m3_scales_f_slow_piano_e.wav"
+    ],
+    "i": [
+     "long_tones/pp/m3_long_pp_i.wav",
+     "arpeggios/slow_piano/m3_arpeggios_c_slow_piano_i.wav",
+     "arpeggios/slow_piano/m3_arpeggios_f_slow_piano_i.wav",
+     "scales/slow_piano/m3_scales_c_slow_piano_i.wav",
+     "scales/slow_piano/m3_scales_f_slow_piano_i.wav"
+    ],
+    "o": [
+     "long_tones/pp/m3_long_pp_o.wav",
+     "arpeggios/slow_piano/m3_arpeggios_c_slow_piano_o.wav",
+     "arpeggios/slow_piano/m3_arpeggios_f_slow_piano_o.wav",
+     "scales/slow_piano/m3_scales_c_slow_piano_o.wav",
+     "scales/slow_piano/m3_scales_f_slow_piano_o.wav"
+    ],
+    "u": [
+     "long_tones/pp/m3_long_pp_u.wav",
+     "arpeggios/slow_piano/m3_arpeggios_c_slow_piano_u.wav",
+     "arpeggios/slow_piano/m3_arpeggios_f_slow_piano_u.wav",
+     "scales/slow_piano/m3_scales_c_slow_piano_u.wav",
+     "scales/slow_piano/m3_scales_f_slow_piano_u.wav"
+    ]
+   },
+   "straight": {
+    "a": [
+     "long_tones/straight/m3_long_straight_a.wav",
+     "arpeggios/straight/m3_arpeggios_straight_a.wav",
+     "scales/straight/m3_scales_straight_a.wav"
+    ],
+    "e": [
+     "long_tones/straight/m3_long_straight_e.wav",
+     "arpeggios/straight/m3_arpeggios_straight_e.wav",
+     "scales/straight/m3_scales_straight_e.wav"
+    ],
+    "i": [
+     "long_tones/straight/m3_long_straight_i.wav",
+     "arpeggios/straight/m3_arpeggios_straight_i.wav",
+     "scales/straight/m3_scales_straight_i.wav"
+    ],
+    "o": [
+     "long_tones/straight/m3_long_straight_o.wav",
+     "arpeggios/straight/m3_arpeggios_straight_o.wav",
+     "scales/straight/m3_scales_straight_o.wav"
+    ],
+    "u": [
+     "long_tones/straight/m3_long_straight_u.wav",
+     "arpeggios/straight/m3_arpeggios_straight_u.wav",
+     "scales/straight/m3_scales_straight_u.wav"
+    ]
+   },
+   "full": {
+    "a": [
+     "long_tones/forte/m3_long_forte_a.wav",
+     "arpeggios/slow_forte/m3_arpeggios_c_slow_forte_a.wav",
+     "arpeggios/slow_forte/m3_arpeggios_f_slow_forte_a.wav",
+     "scales/slow_forte/m3_scales_c_slow_forte_a.wav",
+     "scales/slow_forte/m3_scales_f_slow_forte_a.wav"
+    ],
+    "e": [
+     "long_tones/forte/m3_long_forte_e.wav",
+     "arpeggios/slow_forte/m3_arpeggios_c_slow_forte_e.wav",
+     "arpeggios/slow_forte/m3_arpeggios_f_slow_forte_e.wav",
+     "scales/slow_forte/m3_scales_c_slow_forte_e.wav",
+     "scales/slow_forte/m3_scales_f_slow_forte_e.wav"
+    ],
+    "i": [
+     "long_tones/forte/m3_long_forte_i.wav",
+     "arpeggios/slow_forte/m3_arpeggios_c_slow_forte_i.wav",
+     "arpeggios/slow_forte/m3_arpeggios_f_slow_forte_i.wav",
+     "scales/slow_forte/m3_scales_c_slow_forte_i.wav",
+     "scales/slow_forte/m3_scales_f_slow_forte_i.wav"
+    ],
+    "o": [
+     "long_tones/forte/m3_long_forte_o.wav",
+     "arpeggios/slow_forte/m3_arpeggios_c_slow_forte_o.wav",
+     "arpeggios/slow_forte/m3_arpeggios_f_slow_forte_o.wav",
+     "scales/slow_forte/m3_scales_c_slow_forte_o.wav",
+     "scales/slow_forte/m3_scales_f_slow_forte_o.wav"
+    ],
+    "u": [
+     "long_tones/forte/m3_long_forte_u.wav",
+     "arpeggios/slow_forte/m3_arpeggios_c_slow_forte_u.wav",
+     "arpeggios/slow_forte/m3_arpeggios_f_slow_forte_u.wav",
+     "scales/slow_forte/m3_scales_c_slow_forte_u.wav",
+     "scales/slow_forte/m3_scales_f_slow_forte_u.wav"
+    ]
+   }
+  },
+  "m4": {
+   "soft": {
+    "a": [
+     "long_tones/pp/m4_long_pp_a.wav",
+     "arpeggios/slow_piano/m4_arpeggios_c_slow_piano_a.wav",
+     "arpeggios/slow_piano/m4_arpeggios_f_slow_piano_a.wav",
+     "scales/slow_piano/m4_scales_c_slow_piano_a.wav",
+     "scales/slow_piano/m4_scales_f_slow_piano_a.wav"
+    ],
+    "e": [
+     "long_tones/pp/m4_long_pp_e.wav",
+     "arpeggios/slow_piano/m4_arpeggios_c_slow_piano_e.wav",
+     "arpeggios/slow_piano/m4_arpeggios_f_slow_piano_e.wav",
+     "scales/slow_piano/m4_scales_c_slow_piano_e.wav",
+     "scales/slow_piano/m4_scales_f_slow_piano_e.wav"
+    ],
+    "i": [
+     "long_tones/pp/m4_long_pp_i.wav",
+     "arpeggios/slow_piano/m4_arpeggios_c_slow_piano_i.wav",
+     "arpeggios/slow_piano/m4_arpeggios_f_slow_piano_i.wav",
+     "scales/slow_piano/m4_scales_c_slow_piano_i.wav",
+     "scales/slow_piano/m4_scales_f_slow_piano_i.wav"
+    ],
+    "o": [
+     "long_tones/pp/m4_long_pp_o.wav",
+     "arpeggios/slow_piano/m4_arpeggios_c_slow_piano_o.wav",
+     "arpeggios/slow_piano/m4_arpeggios_f_slow_piano_o.wav",
+     "scales/slow_piano/m4_scales_c_slow_piano_o.wav",
+     "scales/slow_piano/m4_scales_f_slow_piano_o.wav"
+    ],
+    "u": [
+     "long_tones/pp/m4_long_pp_u.wav",
+     "arpeggios/slow_piano/m4_arpeggios_c_slow_piano_u.wav",
+     "arpeggios/slow_piano/m4_arpeggios_f_slow_piano_u.wav",
+     "scales/slow_piano/m4_scales_c_slow_piano_u.wav",
+     "scales/slow_piano/m4_scales_f_slow_piano_u.wav"
+    ]
+   },
+   "straight": {
+    "a": [
+     "long_tones/straight/m4_long_straight_a.wav",
+     "arpeggios/straight/m4_arpeggios_straight_a.wav",
+     "scales/straight/m4_scales_straight_a.wav"
+    ],
+    "e": [
+     "long_tones/straight/m4_long_straight_e.wav",
+     "arpeggios/straight/m4_arpeggios_straight_e.wav",
+     "scales/straight/m4_scales_straight_e.wav"
+    ],
+    "i": [
+     "long_tones/straight/m4_long_straight_i.wav",
+     "arpeggios/straight/m4_arpeggios_straight_i.wav",
+     "scales/straight/m4_scales_straight_i.wav"
+    ],
+    "o": [
+     "long_tones/straight/m4_long_straight_o.wav",
+     "arpeggios/straight/m4_arpeggios_straight_o.wav",
+     "scales/straight/m4_scales_straight_o.wav"
+    ],
+    "u": [
+     "long_tones/straight/m4_long_straight_u.wav",
+     "arpeggios/straight/m4_arpeggios_straight_u.wav",
+     "scales/straight/m4_scales_straight_u.wav"
+    ]
+   },
+   "full": {
+    "a": [
+     "long_tones/forte/m4_long_forte_a.wav",
+     "arpeggios/slow_forte/m4_arpeggios_c_slow_forte_a.wav",
+     "arpeggios/slow_forte/m4_arpeggios_f_slow_forte_a.wav",
+     "scales/slow_forte/m4_scales_c_slow_forte_a.wav",
+     "scales/slow_forte/m4_scales_f_slow_forte_a.wav"
+    ],
+    "e": [
+     "long_tones/forte/m4_long_forte_e.wav",
+     "arpeggios/slow_forte/m4_arpeggios_c_slow_forte_e.wav",
+     "arpeggios/slow_forte/m4_arpeggios_f_slow_forte_e.wav",
+     "scales/slow_forte/m4_scales_c_slow_forte_e.wav",
+     "scales/slow_forte/m4_scales_f_slow_forte_e.wav"
+    ],
+    "i": [
+     "long_tones/forte/m4_long_forte_i.wav",
+     "arpeggios/slow_forte/m4_arpeggios_c_slow_forte_i.wav",
+     "arpeggios/slow_forte/m4_arpeggios_f_slow_forte_i.wav",
+     "scales/slow_forte/m4_scales_c_slow_forte_i.wav",
+     "scales/slow_forte/m4_scales_f_slow_forte_i.wav"
+    ],
+    "o": [
+     "long_tones/forte/m4_long_forte_o.wav",
+     "arpeggios/slow_forte/m4_arpeggios_c_slow_forte_o.wav",
+     "arpeggios/slow_forte/m4_arpeggios_f_slow_forte_o.wav",
+     "scales/slow_forte/m4_scales_c_slow_forte_o.wav",
+     "scales/slow_forte/m4_scales_f_slow_forte_o.wav"
+    ],
+    "u": [
+     "long_tones/forte/m4_long_forte_u.wav",
+     "arpeggios/slow_forte/m4_arpeggios_c_slow_forte_u.wav",
+     "arpeggios/slow_forte/m4_arpeggios_f_slow_forte_u.wav",
+     "scales/slow_forte/m4_scales_c_slow_forte_u.wav",
+     "scales/slow_forte/m4_scales_f_slow_forte_u.wav"
+    ]
+   }
+  },
+  "m5": {
+   "soft": {
+    "a": [
+     "long_tones/pp/m5_long_pp_a.wav",
+     "arpeggios/slow_piano/m5_arpeggios_c_slow_piano_a.wav",
+     "arpeggios/slow_piano/m5_arpeggios_f_slow_piano_a.wav",
+     "scales/slow_piano/m5_scales_c_slow_piano_a.wav",
+     "scales/slow_piano/m5_scales_f_slow_piano_a.wav"
+    ],
+    "e": [
+     "long_tones/pp/m5_long_pp_e.wav",
+     "arpeggios/slow_piano/m5_arpeggios_c_slow_piano_e.wav",
+     "arpeggios/slow_piano/m5_arpeggios_f_slow_piano_e.wav",
+     "scales/slow_piano/m5_scales_c_slow_piano_e.wav",
+     "scales/slow_piano/m5_scales_f_slow_piano_e.wav"
+    ],
+    "i": [
+     "long_tones/pp/m5_long_pp_i.wav",
+     "arpeggios/slow_piano/m5_arpeggios_c_slow_piano_i.wav",
+     "arpeggios/slow_piano/m5_arpeggios_f_slow_piano_i.wav",
+     "scales/slow_piano/m5_scales_c_slow_piano_i.wav",
+     "scales/slow_piano/m5_scales_f_slow_piano_i.wav"
+    ],
+    "o": [
+     "long_tones/pp/m5_long_pp_o.wav",
+     "arpeggios/slow_piano/m5_arpeggios_c_slow_piano_o.wav",
+     "arpeggios/slow_piano/m5_arpeggios_f_slow_piano_o.wav",
+     "scales/slow_piano/m5_scales_c_slow_piano_o.wav",
+     "scales/slow_piano/m5_scales_f_slow_piano_o.wav"
+    ],
+    "u": [
+     "long_tones/pp/m5_long_pp_u.wav",
+     "arpeggios/slow_piano/m5_arpeggios_c_slow_piano_u.wav",
+     "arpeggios/slow_piano/m5_arpeggios_f_slow_piano_u.wav",
+     "scales/slow_piano/m5_scales_c_slow_piano_u.wav",
+     "scales/slow_piano/m5_scales_f_slow_piano_u.wav"
+    ]
+   },
+   "straight": {
+    "a": [
+     "long_tones/straight/m5_long_straight_a.wav",
+     "arpeggios/straight/m5_arpeggios_straight_a.wav",
+     "scales/straight/m5_scales_straight_a.wav"
+    ],
+    "e": [
+     "long_tones/straight/m5_long_straight_e.wav",
+     "arpeggios/straight/m5_arpeggios_straight_e.wav",
+     "scales/straight/m5_scales_straight_e.wav"
+    ],
+    "i": [
+     "long_tones/straight/m5_long_straight_i.wav",
+     "arpeggios/straight/m5_arpeggios_straight_i.wav",
+     "scales/straight/m5_scales_straight_i.wav"
+    ],
+    "o": [
+     "long_tones/straight/m5_long_straight_o.wav",
+     "arpeggios/straight/m5_arpeggios_straight_o.wav",
+     "scales/straight/m5_scales_straight_o.wav"
+    ],
+    "u": [
+     "long_tones/straight/m5_long_straight_u.wav",
+     "arpeggios/straight/m5_arpeggios_straight_u.wav",
+     "scales/straight/m5_scales_straight_u.wav"
+    ]
+   },
+   "full": {
+    "a": [
+     "long_tones/forte/m5_long_forte_a.wav",
+     "arpeggios/slow_forte/m5_arpeggios_c_slow_forte_a.wav",
+     "arpeggios/slow_forte/m5_arpeggios_f_slow_forte_a.wav",
+     "scales/slow_forte/m5_scales_c_slow_forte_a.wav",
+     "scales/slow_forte/m5_scales_f_slow_forte_a.wav"
+    ],
+    "e": [
+     "long_tones/forte/m5_long_forte_e.wav",
+     "arpeggios/slow_forte/m5_arpeggios_c_slow_forte_e.wav",
+     "arpeggios/slow_forte/m5_arpeggios_f_slow_forte_e.wav",
+     "scales/slow_forte/m5_scales_c_slow_forte_e.wav",
+     "scales/slow_forte/m5_scales_f_slow_forte_e.wav"
+    ],
+    "i": [
+     "long_tones/forte/m5_long_forte_i.wav",
+     "arpeggios/slow_forte/m5_arpeggios_c_slow_forte_i.wav",
+     "arpeggios/slow_forte/m5_arpeggios_f_slow_forte_i.wav",
+     "scales/slow_forte/m5_scales_c_slow_forte_i.wav",
+     "scales/slow_forte/m5_scales_f_slow_forte_i.wav"
+    ],
+    "o": [
+     "long_tones/forte/m5_long_forte_o.wav",
+     "arpeggios/slow_forte/m5_arpeggios_c_slow_forte_o.wav",
+     "arpeggios/slow_forte/m5_arpeggios_f_slow_forte_o.wav",
+     "scales/slow_forte/m5_scales_c_slow_forte_o.wav",
+     "scales/slow_forte/m5_scales_f_slow_forte_o.wav"
+    ],
+    "u": [
+     "long_tones/forte/m5_long_forte_u.wav",
+     "arpeggios/slow_forte/m5_arpeggios_c_slow_forte_u.wav",
+     "arpeggios/slow_forte/m5_arpeggios_f_slow_forte_u.wav",
+     "scales/slow_forte/m5_scales_c_slow_forte_u.wav",
+     "scales/slow_forte/m5_scales_f_slow_forte_u.wav"
+    ]
+   }
+  },
+  "m6": {
+   "soft": {
+    "a": [
+     "long_tones/pp/m6_long_pp_a.wav",
+     "arpeggios/slow_piano/m6_arpeggios_c_slow_piano_a.wav",
+     "arpeggios/slow_piano/m6_arpeggios_f_slow_piano_a.wav",
+     "scales/slow_piano/m6_scales_c_slow_piano_a.wav",
+     "scales/slow_piano/m6_scales_f_slow_piano_a.wav"
+    ],
+    "e": [
+     "long_tones/pp/m6_long_pp_e.wav",
+     "arpeggios/slow_piano/m6_arpeggios_c_slow_piano_e.wav",
+     "arpeggios/slow_piano/m6_arpeggios_f_slow_piano_e.wav",
+     "scales/slow_piano/m6_scales_c_slow_piano_e.wav",
+     "scales/slow_piano/m6_scales_f_slow_piano_e.wav"
+    ],
+    "i": [
+     "long_tones/pp/m6_long_pp_i.wav",
+     "arpeggios/slow_piano/m6_arpeggios_c_slow_piano_i.wav",
+     "arpeggios/slow_piano/m6_arpeggios_f_slow_piano_i.wav",
+     "scales/slow_piano/m6_scales_c_slow_piano_i.wav",
+     "scales/slow_piano/m6_scales_f_slow_piano_i.wav"
+    ],
+    "o": [
+     "long_tones/pp/m6_long_pp_o.wav",
+     "arpeggios/slow_piano/m6_arpeggios_c_slow_piano_o.wav",
+     "arpeggios/slow_piano/m6_arpeggios_f_slow_piano_o.wav",
+     "scales/slow_piano/m6_scales_c_slow_piano_o.wav",
+     "scales/slow_piano/m6_scales_f_slow_piano_o.wav"
+    ],
+    "u": [
+     "long_tones/pp/m6_long_pp_u.wav",
+     "arpeggios/slow_piano/m6_arpeggios_c_slow_piano_u.wav",
+     "arpeggios/slow_piano/m6_arpeggios_f_slow_piano_u.wav",
+     "scales/slow_piano/m6_scales_c_slow_piano_u.wav",
+     "scales/slow_piano/m6_scales_f_slow_piano_u.wav"
+    ]
+   },
+   "straight": {
+    "a": [
+     "long_tones/straight/m6_long_straight_a.wav",
+     "arpeggios/straight/m6_arpeggios_straight_a.wav",
+     "scales/straight/m6_scales_straight_a.wav"
+    ],
+    "e": [
+     "long_tones/straight/m6_long_straight_e.wav",
+     "arpeggios/straight/m6_arpeggios_straight_e.wav",
+     "scales/straight/m6_scales_straight_e.wav"
+    ],
+    "i": [
+     "long_tones/straight/m6_long_straight_i.wav",
+     "arpeggios/straight/m6_arpeggios_straight_i.wav",
+     "scales/straight/m6_scales_straight_i.wav"
+    ],
+    "o": [
+     "long_tones/straight/m6_long_straight_o.wav",
+     "arpeggios/straight/m6_arpeggios_straight_o.wav",
+     "scales/straight/m6_scales_straight_o.wav"
+    ],
+    "u": [
+     "long_tones/straight/m6_long_straight_u.wav",
+     "arpeggios/straight/m6_arpeggios_straight_u.wav",
+     "scales/straight/m6_scales_straight_u.wav"
+    ]
+   },
+   "full": {
+    "a": [
+     "long_tones/forte/m6_long_forte_a.wav",
+     "arpeggios/slow_forte/m6_arpeggios_c_slow_forte_a.wav",
+     "arpeggios/slow_forte/m6_arpeggios_f_slow_forte_a.wav",
+     "scales/slow_forte/m6_scales_c_slow_forte_a.wav",
+     "scales/slow_forte/m6_scales_f_slow_forte_a.wav"
+    ],
+    "e": [
+     "long_tones/forte/m6_long_forte_e.wav",
+     "arpeggios/slow_forte/m6_arpeggios_c_slow_forte_e.wav",
+     "arpeggios/slow_forte/m6_arpeggios_f_slow_forte_e.wav",
+     "scales/slow_forte/m6_scales_c_slow_forte_e.wav",
+     "scales/slow_forte/m6_scales_f_slow_forte_e.wav"
+    ],
+    "i": [
+     "long_tones/forte/m6_long_forte_i.wav",
+     "arpeggios/slow_forte/m6_arpeggios_c_slow_forte_i.wav",
+     "arpeggios/slow_forte/m6_arpeggios_f_slow_forte_i.wav",
+     "scales/slow_forte/m6_scales_c_slow_forte_i.wav",
+     "scales/slow_forte/m6_scales_f_slow_forte_i.wav"
+    ],
+    "o": [
+     "long_tones/forte/m6_long_forte_o.wav",
+     "arpeggios/slow_forte/m6_arpeggios_c_slow_forte_o.wav",
+     "arpeggios/slow_forte/m6_arpeggios_f_slow_forte_o.wav",
+     "scales/slow_forte/m6_scales_c_slow_forte_o.wav",
+     "scales/slow_forte/m6_scales_f_slow_forte_o.wav"
+    ],
+    "u": [
+     "long_tones/forte/m6_long_forte_u.wav",
+     "arpeggios/slow_forte/m6_arpeggios_c_slow_forte_u.wav",
+     "arpeggios/slow_forte/m6_arpeggios_f_slow_forte_u.wav",
+     "scales/slow_forte/m6_scales_c_slow_forte_u.wav",
+     "scales/slow_forte/m6_scales_f_slow_forte_u.wav"
+    ]
+   }
+  },
+  "m7": {
+   "soft": {
+    "a": [
+     "long_tones/pp/m7_long_pp_a.wav",
+     "arpeggios/slow_piano/m7_arpeggios_c_slow_piano_a.wav",
+     "arpeggios/slow_piano/m7_arpeggios_f_slow_piano_a.wav",
+     "scales/slow_piano/m7_scales_c_slow_piano_a.wav",
+     "scales/slow_piano/m7_scales_f_slow_piano_a.wav"
+    ],
+    "e": [
+     "long_tones/pp/m7_long_pp_e.wav",
+     "arpeggios/slow_piano/m7_arpeggios_c_slow_piano_e.wav",
+     "arpeggios/slow_piano/m7_arpeggios_f_slow_piano_e.wav",
+     "scales/slow_piano/m7_scales_c_slow_piano_e.wav",
+     "scales/slow_piano/m7_scales_f_slow_piano_e.wav"
+    ],
+    "i": [
+     "long_tones/pp/m7_long_pp_i.wav",
+     "arpeggios/slow_piano/m7_arpeggios_c_slow_piano_i.wav",
+     "arpeggios/slow_piano/m7_arpeggios_f_slow_piano_i.wav",
+     "scales/slow_piano/m7_scales_c_slow_piano_i.wav",
+     "scales/slow_piano/m7_scales_f_slow_piano_i.wav"
+    ],
+    "o": [
+     "long_tones/pp/m7_long_pp_o.wav",
+     "arpeggios/slow_piano/m7_arpeggios_c_slow_piano_o.wav",
+     "arpeggios/slow_piano/m7_arpeggios_f_slow_piano_o.wav",
+     "scales/slow_piano/m7_scales_c_slow_piano_o.wav",
+     "scales/slow_piano/m7_scales_f_slow_piano_o.wav"
+    ],
+    "u": [
+     "long_tones/pp/m7_long_pp_u.wav",
+     "arpeggios/slow_piano/m7_arpeggios_c_slow_piano_u.wav",
+     "arpeggios/slow_piano/m7_arpeggios_f_slow_piano_u.wav",
+     "scales/slow_piano/m7_scales_c_slow_piano_u.wav",
+     "scales/slow_piano/m7_scales_f_slow_piano_u.wav"
+    ]
+   },
+   "straight": {
+    "a": [
+     "long_tones/straight/m7_long_straight_a.wav",
+     "arpeggios/straight/m7_arpeggios_straight_a.wav",
+     "scales/straight/m7_scales_straight_a.wav"
+    ],
+    "e": [
+     "long_tones/straight/m7_long_straight_e.wav",
+     "arpeggios/straight/m7_arpeggios_straight_e.wav",
+     "scales/straight/m7_scales_straight_e.wav"
+    ],
+    "i": [
+     "long_tones/straight/m7_long_straight_i.wav",
+     "arpeggios/straight/m7_arpeggios_straight_i.wav",
+     "scales/straight/m7_scales_straight_i.wav"
+    ],
+    "o": [
+     "long_tones/straight/m7_long_straight_o.wav",
+     "arpeggios/straight/m7_arpeggios_straight_o.wav",
+     "scales/straight/m7_scales_straight_o.wav"
+    ],
+    "u": [
+     "long_tones/straight/m7_long_straight_u.wav",
+     "arpeggios/straight/m7_arpeggios_straight_u.wav",
+     "scales/straight/m7_scales_straight_u.wav"
+    ]
+   },
+   "full": {
+    "a": [
+     "long_tones/forte/m7_long_forte_a.wav",
+     "arpeggios/slow_forte/m7_arpeggios_c_slow_forte_a.wav",
+     "arpeggios/slow_forte/m7_arpeggios_f_slow_forte_a.wav",
+     "scales/slow_forte/m7_scales_c_slow_forte_a.wav",
+     "scales/slow_forte/m7_scales_f_slow_forte_a.wav"
+    ],
+    "e": [
+     "long_tones/forte/m7_long_forte_e.wav",
+     "arpeggios/slow_forte/m7_arpeggios_c_slow_forte_e.wav",
+     "arpeggios/slow_forte/m7_arpeggios_f_slow_forte_e.wav",
+     "scales/slow_forte/m7_scales_c_slow_forte_e.wav",
+     "scales/slow_forte/m7_scales_f_slow_forte_e.wav"
+    ],
+    "i": [
+     "long_tones/forte/m7_long_forte_i.wav",
+     "arpeggios/slow_forte/m7_arpeggios_c_slow_forte_i.wav",
+     "arpeggios/slow_forte/m7_arpeggios_f_slow_forte_i.wav",
+     "scales/slow_forte/m7_scales_c_slow_forte_i.wav",
+     "scales/slow_forte/m7_scales_f_slow_forte_i.wav"
+    ],
+    "o": [
+     "long_tones/forte/m7_long_forte_o.wav",
+     "arpeggios/slow_forte/m7_arpeggios_c_slow_forte_o.wav",
+     "arpeggios/slow_forte/m7_arpeggios_f_slow_forte_o.wav",
+     "scales/slow_forte/m7_scales_c_slow_forte_o.wav",
+     "scales/slow_forte/m7_scales_f_slow_forte_o.wav"
+    ],
+    "u": [
+     "long_tones/forte/m7_long_forte_u.wav",
+     "arpeggios/slow_forte/m7_arpeggios_c_slow_forte_u.wav",
+     "arpeggios/slow_forte/m7_arpeggios_f_slow_forte_u.wav",
+     "scales/slow_forte/m7_scales_c_slow_forte_u.wav",
+     "scales/slow_forte/m7_scales_f_slow_forte_u.wav"
+    ]
+   }
+  },
+  "m8": {
+   "soft": {
+    "a": [
+     "long_tones/pp/m8_long_pp_a.wav",
+     "arpeggios/slow_piano/m8_arpeggios_c_slow_piano_a.wav",
+     "arpeggios/slow_piano/m8_arpeggios_f_slow_piano_a.wav",
+     "scales/slow_piano/m8_scales_c_slow_piano_a.wav",
+     "scales/slow_piano/m8_scales_f_slow_piano_a.wav"
+    ],
+    "e": [
+     "long_tones/pp/m8_long_pp_e.wav",
+     "arpeggios/slow_piano/m8_arpeggios_c_slow_piano_e.wav",
+     "arpeggios/slow_piano/m8_arpeggios_f_slow_piano_e.wav",
+     "scales/slow_piano/m8_scales_c_slow_piano_e.wav",
+     "scales/slow_piano/m8_scales_f_slow_piano_e.wav"
+    ],
+    "i": [
+     "long_tones/pp/m8_long_pp_i.wav",
+     "arpeggios/slow_piano/m8_arpeggios_c_slow_piano_i.wav",
+     "arpeggios/slow_piano/m8_arpeggios_f_slow_piano_i.wav",
+     "scales/slow_piano/m8_scales_c_slow_piano_i.wav",
+     "scales/slow_piano/m8_scales_f_slow_piano_i.wav"
+    ],
+    "o": [
+     "long_tones/pp/m8_long_pp_o.wav",
+     "arpeggios/slow_piano/m8_arpeggios_c_slow_piano_o.wav",
+     "arpeggios/slow_piano/m8_arpeggios_f_slow_piano_o.wav",
+     "scales/slow_piano/m8_scales_c_slow_piano_o.wav",
+     "scales/slow_piano/m8_scales_f_slow_piano_o.wav"
+    ],
+    "u": [
+     "long_tones/pp/m8_long_pp_u.wav",
+     "arpeggios/slow_piano/m8_arpeggios_c_slow_piano_u.wav",
+     "arpeggios/slow_piano/m8_arpeggios_f_slow_piano_u.wav",
+     "scales/slow_piano/m8_scales_c_slow_piano_u.wav",
+     "scales/slow_piano/m8_scales_f_slow_piano_u.wav"
+    ]
+   },
+   "straight": {
+    "a": [
+     "long_tones/straight/m8_long_straight_a.wav",
+     "arpeggios/straight/m8_arpeggios_straight_a.wav",
+     "scales/straight/m8_scales_straight_a.wav"
+    ],
+    "e": [
+     "long_tones/straight/m8_long_straight_e.wav",
+     "arpeggios/straight/m8_arpeggios_straight_e.wav",
+     "scales/straight/m8_scales_straight_e.wav"
+    ],
+    "i": [
+     "long_tones/straight/m8_long_straight_i.wav",
+     "arpeggios/straight/m8_arpeggios_straight_i.wav",
+     "scales/straight/m8_scales_straight_i.wav"
+    ],
+    "o": [
+     "long_tones/straight/m8_long_straight_o.wav",
+     "arpeggios/straight/m8_arpeggios_straight_o.wav",
+     "scales/straight/m8_scales_straight_o.wav"
+    ],
+    "u": [
+     "long_tones/straight/m8_long_straight_u.wav",
+     "arpeggios/straight/m8_arpeggios_straight_u.wav",
+     "scales/straight/m8_scales_straight_u.wav"
+    ]
+   },
+   "full": {
+    "a": [
+     "long_tones/forte/m8_long_forte_a.wav",
+     "arpeggios/slow_forte/m8_arpeggios_c_slow_forte_a.wav",
+     "arpeggios/slow_forte/m8_arpeggios_f_slow_forte_a.wav",
+     "scales/slow_forte/m8_scales_c_sow_forte_a.wav",
+     "scales/slow_forte/m8_scales_f_sow_forte_a.wav"
+    ],
+    "e": [
+     "long_tones/forte/m8_long_forte_e.wav",
+     "arpeggios/slow_forte/m8_arpeggios_c_slow_forte_e.wav",
+     "arpeggios/slow_forte/m8_arpeggios_f_slow_forte_e.wav",
+     "scales/slow_forte/m8_scales_c_sow_forte_e.wav",
+     "scales/slow_forte/m8_scales_f_sow_forte_e.wav"
+    ],
+    "i": [
+     "long_tones/forte/m8_long_forte_i.wav",
+     "arpeggios/slow_forte/m8_arpeggios_c_slow_forte_i.wav",
+     "arpeggios/slow_forte/m8_arpeggios_f_slow_forte_i.wav",
+     "scales/slow_forte/m8_scales_c_sow_forte_i.wav",
+     "scales/slow_forte/m8_scales_f_sow_forte_i.wav"
+    ],
+    "o": [
+     "long_tones/forte/m8_long_forte_o.wav",
+     "arpeggios/slow_forte/m8_arpeggios_c_slow_forte_o.wav",
+     "arpeggios/slow_forte/m8_arpeggios_f_slow_forte_o.wav",
+     "scales/slow_forte/m8_scales_c_sow_forte_o.wav",
+     "scales/slow_forte/m8_scales_f_sow_forte_o.wav"
+    ],
+    "u": [
+     "long_tones/forte/m8_long_forte_u.wav",
+     "arpeggios/slow_forte/m8_arpeggios_c_slow_forte_u.wav",
+     "arpeggios/slow_forte/m8_arpeggios_f_slow_forte_u.wav",
+     "scales/slow_forte/m8_scales_c_sow_forte_u.wav",
+     "scales/slow_forte/m8_scales_f_sow_forte_u.wav"
+    ]
+   }
+  },
+  "m9": {
+   "soft": {
+    "a": [
+     "long_tones/pp/m9_long_pp_a.wav",
+     "arpeggios/slow_piano/m9_arpeggios_c_slow_piano_a.wav",
+     "arpeggios/slow_piano/m9_arpeggios_f_slow_piano_a.wav",
+     "scales/slow_piano/m9_scales_c_slow_piano_a.wav",
+     "scales/slow_piano/m9_scales_f_slow_piano_a.wav"
+    ],
+    "e": [
+     "long_tones/pp/m9_long_pp_e.wav",
+     "arpeggios/slow_piano/m9_arpeggios_c_slow_piano_e.wav",
+     "arpeggios/slow_piano/m9_arpeggios_f_slow_piano_e.wav",
+     "scales/slow_piano/m9_scales_c_slow_piano_e.wav",
+     "scales/slow_piano/m9_scales_f_slow_piano_e.wav"
+    ],
+    "i": [
+     "long_tones/pp/m9_long_pp_i.wav",
+     "arpeggios/slow_piano/m9_arpeggios_c_slow_piano_i.wav",
+     "arpeggios/slow_piano/m9_arpeggios_f_slow_piano_i.wav",
+     "scales/slow_piano/m9_scales_c_slow_piano_i.wav",
+     "scales/slow_piano/m9_scales_f_slow_piano_i.wav"
+    ],
+    "o": [
+     "long_tones/pp/m9_long_pp_o.wav",
+     "arpeggios/slow_piano/m9_arpeggios_c_slow_piano_o.wav",
+     "arpeggios/slow_piano/m9_arpeggios_f_slow_piano_o.wav",
+     "scales/slow_piano/m9_scales_c_slow_piano_o.wav",
+     "scales/slow_piano/m9_scales_f_slow_piano_o.wav"
+    ],
+    "u": [
+     "long_tones/pp/m9_long_pp_u.wav",
+     "arpeggios/slow_piano/m9_arpeggios_c_slow_piano_u.wav",
+     "arpeggios/slow_piano/m9_arpeggios_f_slow_piano_u.wav",
+     "scales/slow_piano/m9_scales_c_slow_piano_u.wav",
+     "scales/slow_piano/m9_scales_f_slow_piano_u.wav"
+    ]
+   },
+   "straight": {
+    "a": [
+     "long_tones/straight/m9_long_straight_a.wav",
+     "arpeggios/straight/m9_arpeggios_straight_a.wav",
+     "scales/straight/m9_scales_straight_a.wav"
+    ],
+    "e": [
+     "long_tones/straight/m9_long_straight_e.wav",
+     "arpeggios/straight/m9_arpeggios_straight_e.wav",
+     "scales/straight/m9_scales_straight_e.wav"
+    ],
+    "i": [
+     "long_tones/straight/m9_long_straight_i.wav",
+     "arpeggios/straight/m9_arpeggios_straight_i.wav",
+     "scales/straight/m9_scales_straight_i.wav"
+    ],
+    "o": [
+     "long_tones/straight/m9_long_straight_o.wav",
+     "arpeggios/straight/m9_arpeggios_straight_o.wav",
+     "scales/straight/m9_scales_straight_o.wav"
+    ],
+    "u": [
+     "long_tones/straight/m9_long_straight_u.wav",
+     "arpeggios/straight/m9_arpeggios_straight_u.wav",
+     "scales/straight/m9_scales_straight_u.wav"
+    ]
+   },
+   "full": {
+    "a": [
+     "long_tones/forte/m9_long_forte_a.wav",
+     "arpeggios/slow_forte/m9_arpeggios_c_slow_forte_a.wav",
+     "arpeggios/slow_forte/m9_arpeggios_f_slow_forte_a.wav",
+     "scales/slow_forte/m9_scales_c_slow_forte_a.wav",
+     "scales/slow_forte/m9_scales_f_slow_forte_a.wav"
+    ],
+    "e": [
+     "long_tones/forte/m9_long_forte_e.wav",
+     "arpeggios/slow_forte/m9_arpeggios_c_slow_forte_e.wav",
+     "arpeggios/slow_forte/m9_arpeggios_f_slow_forte_e.wav",
+     "scales/slow_forte/m9_scales_c_slow_forte_e.wav",
+     "scales/slow_forte/m9_scales_f_slow_forte_e.wav"
+    ],
+    "i": [
+     "long_tones/forte/m9_long_forte_i.wav",
+     "arpeggios/slow_forte/m9_arpeggios_c_slow_forte_i.wav",
+     "arpeggios/slow_forte/m9_arpeggios_f_slow_forte_i.wav",
+     "scales/slow_forte/m9_scales_c_slow_forte_i.wav",
+     "scales/slow_forte/m9_scales_f_slow_forte_i.wav"
+    ],
+    "o": [
+     "long_tones/forte/m9_long_forte_o.wav",
+     "arpeggios/slow_forte/m9_arpeggios_c_slow_forte_o.wav",
+     "arpeggios/slow_forte/m9_arpeggios_f_slow_forte_o.wav",
+     "scales/slow_forte/m9_scales_c_slow_forte_o.wav",
+     "scales/slow_forte/m9_scales_f_slow_forte_o.wav"
+    ],
+    "u": [
+     "long_tones/forte/m9_long_forte_u.wav",
+     "arpeggios/slow_forte/m9_arpeggios_c_slow_forte_u.wav",
+     "arpeggios/slow_forte/m9_arpeggios_f_slow_forte_u.wav",
+     "scales/slow_forte/m9_scales_c_slow_forte_u.wav",
+     "scales/slow_forte/m9_scales_f_slow_forte_u.wav"
+    ]
+   }
+  },
+  "m10": {
+   "soft": {
+    "a": [
+     "long_tones/pp/m10_long_pp_a.wav",
+     "arpeggios/slow_piano/m10_arpeggios_c_slow_piano_a.wav",
+     "arpeggios/slow_piano/m10_arpeggios_f_slow_piano_a.wav",
+     "scales/slow_piano/m10_scales_c_slow_piano_a.wav",
+     "scales/slow_piano/m10_scales_f_slow_piano_a.wav"
+    ],
+    "e": [
+     "long_tones/pp/m10_long_pp_e.wav",
+     "arpeggios/slow_piano/m10_arpeggios_c_slow_piano_e.wav",
+     "arpeggios/slow_piano/m10_arpeggios_f_slow_piano_e.wav",
+     "scales/slow_piano/m10_scales_c_slow_piano_e.wav",
+     "scales/slow_piano/m10_scales_f_slow_piano_e.wav"
+    ],
+    "i": [
+     "long_tones/pp/m10_long_pp_i.wav",
+     "arpeggios/slow_piano/m10_arpeggios_c_slow_piano_i.wav",
+     "arpeggios/slow_piano/m10_arpeggios_f_slow_piano_i.wav",
+     "scales/slow_piano/m10_scales_c_slow_piano_i.wav",
+     "scales/slow_piano/m10_scales_f_slow_piano_i.wav"
+    ],
+    "o": [
+     "long_tones/pp/m10_long_pp_o.wav",
+     "arpeggios/slow_piano/m10_arpeggios_c_slow_piano_o.wav",
+     "arpeggios/slow_piano/m10_arpeggios_f_slow_piano_o.wav",
+     "scales/slow_piano/m10_scales_c_slow_piano_o.wav",
+     "scales/slow_piano/m10_scales_f_slow_piano_o.wav"
+    ],
+    "u": [
+     "long_tones/pp/m10_long_pp_u.wav",
+     "arpeggios/slow_piano/m10_arpeggios_c_slow_piano_u.wav",
+     "arpeggios/slow_piano/m10_arpeggios_f_slow_piano_u.wav",
+     "scales/slow_piano/m10_scales_c_slow_piano_u.wav",
+     "scales/slow_piano/m10_scales_f_slow_piano_u.wav"
+    ]
+   },
+   "straight": {
+    "a": [
+     "long_tones/straight/m10_long_straight_a.wav",
+     "arpeggios/straight/m10_arpeggios_straight_a.wav",
+     "scales/straight/m10_scales_straight_a.wav"
+    ],
+    "e": [
+     "long_tones/straight/m10_long_straight_e.wav",
+     "arpeggios/straight/m10_arpeggios_straight_e.wav",
+     "scales/straight/m10_scales_straight_e.wav"
+    ],
+    "i": [
+     "long_tones/straight/m10_long_straight_i.wav",
+     "arpeggios/straight/m10_arpeggios_straight_i.wav",
+     "scales/straight/m10_scales_straight_i.wav"
+    ],
+    "o": [
+     "long_tones/straight/m10_long_straight_o.wav",
+     "arpeggios/straight/m10_arpeggios_straight_o.wav",
+     "scales/straight/m10_scales_straight_o.wav"
+    ],
+    "u": [
+     "long_tones/straight/m10_long_straight_u.wav",
+     "arpeggios/straight/m10_arpeggios_straight_u.wav",
+     "scales/straight/m10_scales_straight_u.wav"
+    ]
+   },
+   "full": {
+    "a": [
+     "long_tones/forte/m10_long_forte_a.wav",
+     "arpeggios/slow_forte/m10_arpeggios_c_slow_forte_a.wav",
+     "arpeggios/slow_forte/m10_arpeggios_f_slow_forte_a.wav",
+     "scales/slow_forte/m10_scales_c_slow_forte_a.wav",
+     "scales/slow_forte/m10_scales_f_slow_forte_a.wav"
+    ],
+    "e": [
+     "long_tones/forte/m10_long_forte_e.wav",
+     "arpeggios/slow_forte/m10_arpeggios_c_slow_forte_e.wav",
+     "arpeggios/slow_forte/m10_arpeggios_f_slow_forte_e.wav",
+     "scales/slow_forte/m10_scales_c_slow_forte_e.wav",
+     "scales/slow_forte/m10_scales_f_slow_forte_e.wav"
+    ],
+    "i": [
+     "long_tones/forte/m10_long_forte_i.wav",
+     "arpeggios/slow_forte/m10_arpeggios_c_slow_forte_i.wav",
+     "arpeggios/slow_forte/m10_arpeggios_f_slow_forte_i.wav",
+     "scales/slow_forte/m10_scales_c_slow_forte_i.wav",
+     "scales/slow_forte/m10_scales_f_slow_forte_i.wav"
+    ],
+    "o": [
+     "long_tones/forte/m10_long_forte_o.wav",
+     "arpeggios/slow_forte/m10_arpeggios_c_slow_forte_o.wav",
+     "arpeggios/slow_forte/m10_arpeggios_f_slow_forte_o.wav",
+     "scales/slow_forte/m10_scales_c_slow_forte_o.wav",
+     "scales/slow_forte/m10_scales_f_slow_forte_o.wav"
+    ],
+    "u": [
+     "long_tones/forte/m10_long_forte_u.wav",
+     "arpeggios/slow_forte/m10_arpeggios_c_slow_forte_u.wav",
+     "arpeggios/slow_forte/m10_arpeggios_f_slow_forte_u.wav",
+     "scales/slow_forte/m10_scales_c_slow_forte_u.wav",
+     "scales/slow_forte/m10_scales_f_slow_forte_u.wav"
+    ]
+   }
+  },
+  "m11": {
+   "soft": {
+    "a": [
+     "long_tones/pp/m11_long_pp_a.wav",
+     "arpeggios/slow_piano/m11_arpeggios_c_slow_piano_a.wav",
+     "arpeggios/slow_piano/m11_arpeggios_f_slow_piano_a.wav",
+     "scales/slow_piano/m11_scales_c_slow_piano_a.wav",
+     "scales/slow_piano/m11_scales_f_slow_piano_a.wav"
+    ],
+    "e": [
+     "long_tones/pp/m11_long_pp_e.wav",
+     "arpeggios/slow_piano/m11_arpeggios_c_slow_piano_e.wav",
+     "arpeggios/slow_piano/m11_arpeggios_f_slow_piano_e.wav",
+     "scales/slow_piano/m11_scales_c_slow_piano_e.wav",
+     "scales/slow_piano/m11_scales_f_slow_piano_e.wav"
+    ],
+    "i": [
+     "long_tones/pp/m11_long_pp_i.wav",
+     "arpeggios/slow_piano/m11_arpeggios_c_slow_piano_i.wav",
+     "arpeggios/slow_piano/m11_arpeggios_f_slow_piano_i.wav",
+     "scales/slow_piano/m11_scales_c_slow_piano_i.wav",
+     "scales/slow_piano/m11_scales_f_slow_piano_i.wav"
+    ],
+    "o": [
+     "long_tones/pp/m11_long_pp_o.wav",
+     "arpeggios/slow_piano/m11_arpeggios_c_slow_piano_o.wav",
+     "arpeggios/slow_piano/m11_arpeggios_f_slow_piano_o.wav",
+     "scales/slow_piano/m11_scales_c_slow_piano_o.wav",
+     "scales/slow_piano/m11_scales_f_slow_piano_o.wav"
+    ],
+    "u": [
+     "long_tones/pp/m11_long_pp_u.wav",
+     "arpeggios/slow_piano/m11_arpeggios_c_slow_piano_u.wav",
+     "arpeggios/slow_piano/m11_arpeggios_f_slow_piano_u.wav",
+     "scales/slow_piano/m11_scales_c_slow_piano_u.wav",
+     "scales/slow_piano/m11_scales_f_slow_piano_u.wav"
+    ]
+   },
+   "straight": {
+    "a": [
+     "long_tones/straight/m11_long_straight_a.wav",
+     "arpeggios/straight/m11_arpeggios_straight_a.wav",
+     "scales/straight/m11_scales_straight_a.wav"
+    ],
+    "e": [
+     "long_tones/straight/m11_long_straight_e.wav",
+     "arpeggios/straight/m11_arpeggios_straight_e.wav",
+     "scales/straight/m11_scales_straight_e.wav"
+    ],
+    "i": [
+     "long_tones/straight/m11_long_straight_i.wav",
+     "arpeggios/straight/m11_arpeggios_straight_i.wav",
+     "scales/straight/m11_scales_straight_i.wav"
+    ],
+    "o": [
+     "long_tones/straight/m11_long_straight_o.wav",
+     "arpeggios/straight/m11_arpeggios_straight_o.wav",
+     "scales/straight/m11_scales_straight_o.wav"
+    ],
+    "u": [
+     "long_tones/straight/m11_long_straight_u.wav",
+     "arpeggios/straight/m11_arpeggios_straight_u.wav",
+     "scales/straight/m11_scales_straight_u.wav"
+    ]
+   },
+   "full": {
+    "a": [
+     "long_tones/forte/m11_long_forte_a.wav",
+     "arpeggios/slow_forte/m11_arpeggios_c_slow_forte_a.wav",
+     "arpeggios/slow_forte/m11_arpeggios_f_slow_forte_a.wav",
+     "scales/slow_forte/m11_scales_c_slow_forte_a.wav",
+     "scales/slow_forte/m11_scales_f_slow_forte_a.wav"
+    ],
+    "e": [
+     "long_tones/forte/m11_long_forte_e.wav",
+     "arpeggios/slow_forte/m11_arpeggios_c_slow_forte_e.wav",
+     "arpeggios/slow_forte/m11_arpeggios_f_slow_forte_e.wav",
+     "scales/slow_forte/m11_scales_c_slow_forte_e.wav",
+     "scales/slow_forte/m11_scales_f_slow_forte_e.wav"
+    ],
+    "i": [
+     "long_tones/forte/m11_long_forte_i.wav",
+     "arpeggios/slow_forte/m11_arpeggios_c_slow_forte_i.wav",
+     "arpeggios/slow_forte/m11_arpeggios_f_slow_forte_i.wav",
+     "scales/slow_forte/m11_scales_c_slow_forte_i.wav",
+     "scales/slow_forte/m11_scales_f_slow_forte_i.wav"
+    ],
+    "o": [
+     "long_tones/forte/m11_long_forte_o.wav",
+     "arpeggios/slow_forte/m11_arpeggios_c_slow_forte_o.wav",
+     "arpeggios/slow_forte/m11_arpeggios_f_slow_forte_o.wav",
+     "scales/slow_forte/m11_scales_c_slow_forte_o.wav",
+     "scales/slow_forte/m11_scales_f_slow_forte_o.wav"
+    ],
+    "u": [
+     "long_tones/forte/m11_long_forte_u.wav",
+     "arpeggios/slow_forte/m11_arpeggios_c_slow_forte_u.wav",
+     "arpeggios/slow_forte/m11_arpeggios_f_slow_forte_u.wav",
+     "scales/slow_forte/m11_scales_c_slow_forte_u.wav",
+     "scales/slow_forte/m11_scales_f_slow_forte_u.wav"
+    ]
+   }
+  }
+ }
+}

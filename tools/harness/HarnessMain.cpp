@@ -168,6 +168,36 @@ std::vector<Note> phrase (const juce::String& name, double& totalSeconds)
         totalSeconds = 16 * beat + 3.0;
         return out;
     }
+    if (name == "held")
+    {
+        // Long single notes across a choir's range (loops, drift, vibrato), one after another.
+        std::vector<Note> out;
+        const int notes[6] = { 43, 50, 57, 64, 71, 78 };
+        for (int i = 0; i < 6; ++i)
+            out.push_back ({ notes[i], 6.0 * i, 5.5, 96 });
+        totalSeconds = 37.0;
+        return out;
+    }
+    if (name == "choir")
+    {
+        // A choir: four held chords (SATB-ish, men below middle C), a legato line of eight touching notes
+        // (one syllable each), a low men's answer, then a wide final chord with its tail.
+        const std::vector<std::vector<int>> chords { { 48, 55, 64, 67, 72 }, { 48, 57, 65, 69, 72 },
+                                                     { 47, 55, 62, 67, 74 }, { 48, 55, 64, 67, 72 } };
+        std::vector<Note> out;
+        for (size_t c = 0; c < chords.size(); ++c)
+            for (int note : chords[c])
+                out.push_back ({ note, 1.6 * (double) c, 1.55, 92 });
+        const int line[8] = { 64, 67, 69, 67, 64, 62, 60, 62 };
+        for (int i = 0; i < 8; ++i)
+            out.push_back ({ line[i], 6.6 + 0.5 * i, i == 7 ? 1.4 : 0.5, 96 });
+        out.push_back ({ 43, 11.2, 0.9, 100 });
+        out.push_back ({ 48, 12.1, 1.2, 100 });
+        for (int note : { 36, 48, 55, 64, 67, 72, 76 })
+            out.push_back ({ note, 13.6, 2.6, 108 });
+        totalSeconds = 19.5;
+        return out;
+    }
     if (name == "mixed")
     {
         // Everything a pad / keys / pluck patch gets played with, 120 BPM: a held Dm9, an eighth-note

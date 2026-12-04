@@ -1,0 +1,27 @@
+{
+  "name": "Lullaby Hum",
+  "category": "HUMS",
+  "author": "DEON",
+  "description": "Three women humming softly and close, with breath.",
+  "params": {
+    "vowel": "MM",
+    "style": "Straight",
+    "group": "Women",
+    "size": 3,
+    "dynamics": 0.3,
+    "velSens": 0.5,
+    "attack": 25,
+    "release": 800,
+    "looseness": 0.3,
+    "vibrato": 0.0,
+    "breath": 0.5,
+    "diction": 0.6,
+    "legato": true,
+    "glide": 90,
+    "tone": 0.0,
+    "room": "Studio",
+    "roomMix": 0.2,
+    "width": 0.8,
+    "outGain": 7.9
+  }
+}

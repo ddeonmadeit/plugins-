@@ -1,0 +1,27 @@
+{
+  "name": "Frozen Ee",
+  "category": "PADS",
+  "author": "DEON",
+  "description": "A still, high EE that never moves, in a long cathedral tail.",
+  "params": {
+    "vowel": "EE",
+    "style": "Straight",
+    "group": "Women",
+    "size": 8,
+    "dynamics": 0.45,
+    "velSens": 0.5,
+    "attack": 1500,
+    "release": 4000,
+    "looseness": 0.1,
+    "vibrato": 0.0,
+    "breath": 0.2,
+    "diction": 0.6,
+    "legato": true,
+    "glide": 90,
+    "tone": 0.5,
+    "room": "Cathedral",
+    "roomMix": 0.7,
+    "width": 0.8,
+    "outGain": 7.0
+  }
+}

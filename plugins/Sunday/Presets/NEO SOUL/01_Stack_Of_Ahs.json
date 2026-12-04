@@ -1,0 +1,27 @@
+{
+  "name": "Stack Of Ahs",
+  "category": "NEO SOUL",
+  "author": "DEON",
+  "description": "Two singers a note, straight and breathy: voice extended chords.",
+  "params": {
+    "vowel": "AH",
+    "style": "Straight",
+    "group": "Mixed",
+    "size": 2,
+    "dynamics": 0.5,
+    "velSens": 0.5,
+    "attack": 60,
+    "release": 500,
+    "looseness": 0.2,
+    "vibrato": 0.0,
+    "breath": 0.45,
+    "diction": 0.6,
+    "legato": true,
+    "glide": 90,
+    "tone": 0.1,
+    "room": "Studio",
+    "roomMix": 0.2,
+    "width": 0.8,
+    "outGain": 6.2
+  }
+}

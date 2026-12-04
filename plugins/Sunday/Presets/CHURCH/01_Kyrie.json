@@ -1,0 +1,30 @@
+{
+  "name": "Kyrie",
+  "category": "CHURCH",
+  "author": "DEON",
+  "description": "Kyrie eleison, sung slowly in a cathedral. One syllable per note, the room carries it.",
+  "params": {
+    "vowel": "WORDS",
+    "style": "Vibrato",
+    "group": "Mixed",
+    "size": 10,
+    "dynamics": 0.55,
+    "velSens": 0.5,
+    "attack": 120,
+    "release": 1800,
+    "looseness": 0.25,
+    "vibrato": 0.0,
+    "breath": 0.2,
+    "diction": 0.5,
+    "legato": true,
+    "glide": 90,
+    "tone": 0.0,
+    "room": "Cathedral",
+    "roomMix": 0.5,
+    "width": 0.8,
+    "outGain": 4.8
+  },
+  "extra": {
+    "lyrics": "Ky-ri-e e-lei-son"
+  }
+}

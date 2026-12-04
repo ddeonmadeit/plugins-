@@ -1,0 +1,27 @@
+{
+  "name": "Backing Oohs",
+  "category": "SOUL",
+  "author": "DEON",
+  "description": "Three women on OOH, close and warm, like soul backing singers.",
+  "params": {
+    "vowel": "OOH",
+    "style": "Vibrato",
+    "group": "Women",
+    "size": 3,
+    "dynamics": 0.55,
+    "velSens": 0.5,
+    "attack": 40,
+    "release": 350,
+    "looseness": 0.2,
+    "vibrato": 0.0,
+    "breath": 0.2,
+    "diction": 0.6,
+    "legato": true,
+    "glide": 90,
+    "tone": 0.0,
+    "room": "Studio",
+    "roomMix": 0.25,
+    "width": 0.8,
+    "outGain": 6.8
+  }
+}

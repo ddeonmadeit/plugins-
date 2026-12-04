@@ -131,7 +131,9 @@ What it taught (Aircheck 1.8):
   (dry VocalSet -14 dB; bright leads -10, smooth styles -11.5).
 - A resonance suppressor comparing bins with their own average treats every harmonic as a resonance and dulls
   the whole voice: trace the envelope through the harmonic peaks first.
-- Never ship the VocalSet takes; publish listening pages only with the CC BY credit.
+- These QA takes stay out of every plugin and installer; publish listening pages only with the CC BY credit.
+  (Sunday's choir library is a different thing: notes cut from VocalSet, reworked and shipped under CC BY 4.0
+  with ATTRIBUTION.txt and the credit in its README; see the sample-plugin skill, section 9.)
 
 ## Drums and other sample players
 

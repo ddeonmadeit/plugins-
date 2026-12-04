@@ -1,0 +1,27 @@
+{
+  "name": "Studio Ahs",
+  "category": "SOUL",
+  "author": "DEON",
+  "description": "A small mixed group on AH: men low, women high, tight and dry.",
+  "params": {
+    "vowel": "AH",
+    "style": "Vibrato",
+    "group": "Mixed",
+    "size": 4,
+    "dynamics": 0.65,
+    "velSens": 0.5,
+    "attack": 25,
+    "release": 300,
+    "looseness": 0.25,
+    "vibrato": 0.0,
+    "breath": 0.2,
+    "diction": 0.6,
+    "legato": true,
+    "glide": 90,
+    "tone": 0.0,
+    "room": "Studio",
+    "roomMix": 0.2,
+    "width": 0.8,
+    "outGain": 3.6
+  }
+}

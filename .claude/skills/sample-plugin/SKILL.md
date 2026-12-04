@@ -153,3 +153,29 @@ has the sound swap combo, articulation rows with key learn, and per-piece knobs.
   polls on its own thread, retires replaced instruments for 30 s. The voice picks the nearest recorded note in
   the dynamic layer the velocity asks for on its first block and plays it at hz / rootHz (glide, bend and
   vibrato stay smooth); offline renders wait for loading in processBlock.
+
+## 9. Choir (worked example: plugins/Sunday)
+
+- Source: VocalSet (Zenodo 1442513, CC BY 4.0): 20 trained singers, every one singing a e i o u scales
+  straight, with vibrato and at pp / f. The builder (`library/build_library.py --download`) reads only the
+  takes it uses out of the 2 GB Zenodo zip by HTTP range requests, finds every stable sung note (YIN), makes
+  one sample per vowel and layer every 3 semitones from the note that needs the least change (TD-PSOLA keeps
+  the formants; the plugin transposes at most 1.5 st), loops it (whole periods, 200 ms baked crossfade;
+  `loopMatch` < 0.5 is dropped by the plugin) and writes 32 kHz FLAC (112 MB for all 20 singers).
+  m9 is a countertenor: he sings with the women. Credit: ATTRIBUTION.txt + the README line.
+- Three layers: soft (pp, vibrato), straight, full (f, vibrato). Singers' forte takes sit up to 10 dB above
+  their straight ones, so the plugin levels each layer to its own target (-29 / -24 / -21 dB) per singer and
+  keeps a quarter of each zone's deviation from that singer's median: single-singer notes within +-2 dB.
+- One `ChoirShared` (SharedResourcePointer) per process owns the library, the CMU dictionary (shipped as
+  dict.txt) and one bank per style (straight / vibrato); instances retain the style they play through atomics,
+  a bank nobody wanted for 30 s is unloaded, then kept 30 s in a retire pool before it is freed.
+- Engine (`Choir.cpp`): each key is a group of 1-10 singers, each with a seat (pan), a start delay, detune,
+  drift, breath and a release sag; a singer's syllable is a list of segments (consonant noise bands, voice
+  gain, mouth low-pass, vowel crossfades between recorded vowels). It renders in fixed 16-sample steps
+  whatever block size the host sends (FL splits blocks to single samples: per-step work dominates).
+- Words: `Lyrics.cpp` splits the text into syllables (dictionary, then letter rules), one per new note, chords
+  share one; resets on transport start or a backward jump. Lyric changes reach the audio thread through a
+  triple buffer.
+- QA: phrase `choir` (chords, a legato line, a men's answer, a final chord); voices panned across the stage
+  need a side high-pass (200 Hz) for the sub-mono check, and a DC blocker (lopsided glottal waveforms under
+  gain envelopes leave DC). Loudness target -17 LUFS: a choir's crest factor is ~17-20 dB.

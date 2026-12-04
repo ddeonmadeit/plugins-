@@ -1,0 +1,27 @@
+{
+  "name": "Men In The Fog",
+  "category": "PADS",
+  "author": "DEON",
+  "description": "Men on a dark OH with breath, rising out of a huge room.",
+  "params": {
+    "vowel": "OH",
+    "style": "Straight",
+    "group": "Men",
+    "size": 10,
+    "dynamics": 0.5,
+    "velSens": 0.5,
+    "attack": 1200,
+    "release": 3500,
+    "looseness": 0.35,
+    "vibrato": 0.0,
+    "breath": 0.5,
+    "diction": 0.6,
+    "legato": true,
+    "glide": 90,
+    "tone": -0.5,
+    "room": "Cathedral",
+    "roomMix": 0.65,
+    "width": 0.8,
+    "outGain": 4.1
+  }
+}

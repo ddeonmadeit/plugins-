@@ -1,0 +1,27 @@
+{
+  "name": "Smoky Men",
+  "category": "NEO SOUL",
+  "author": "DEON",
+  "description": "Three men on a dark OOH, close to the mic.",
+  "params": {
+    "vowel": "OOH",
+    "style": "Straight",
+    "group": "Men",
+    "size": 3,
+    "dynamics": 0.45,
+    "velSens": 0.5,
+    "attack": 25,
+    "release": 500,
+    "looseness": 0.35,
+    "vibrato": 0.0,
+    "breath": 0.2,
+    "diction": 0.6,
+    "legato": true,
+    "glide": 90,
+    "tone": -0.25,
+    "room": "Studio",
+    "roomMix": 0.2,
+    "width": 0.8,
+    "outGain": 7.2
+  }
+}

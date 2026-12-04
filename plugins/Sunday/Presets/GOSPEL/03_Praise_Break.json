@@ -1,0 +1,30 @@
+{
+  "name": "Praise Break",
+  "category": "GOSPEL",
+  "author": "DEON",
+  "description": "Short, hard shouts: play chord stabs and each one sings the next word.",
+  "params": {
+    "vowel": "WORDS",
+    "style": "Vibrato",
+    "group": "Mixed",
+    "size": 8,
+    "dynamics": 1.0,
+    "velSens": 0.7,
+    "attack": 1,
+    "release": 160,
+    "looseness": 0.35,
+    "vibrato": 0.0,
+    "breath": 0.2,
+    "diction": 0.9,
+    "legato": false,
+    "glide": 90,
+    "tone": 0.0,
+    "room": "Studio",
+    "roomMix": 0.15,
+    "width": 0.8,
+    "outGain": 1.8
+  },
+  "extra": {
+    "lyrics": "Oh yeah oh yeah glo-ry"
+  }
+}

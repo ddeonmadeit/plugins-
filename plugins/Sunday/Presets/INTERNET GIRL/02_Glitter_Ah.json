@@ -1,0 +1,27 @@
+{
+  "name": "Glitter Ah",
+  "category": "INTERNET GIRL",
+  "author": "DEON",
+  "description": "A shiny AH from six women with a little vibrato, in a hall.",
+  "params": {
+    "vowel": "AH",
+    "style": "Straight",
+    "group": "Women",
+    "size": 6,
+    "dynamics": 0.5,
+    "velSens": 0.5,
+    "attack": 25,
+    "release": 500,
+    "looseness": 0.35,
+    "vibrato": 0.1,
+    "breath": 0.2,
+    "diction": 0.6,
+    "legato": true,
+    "glide": 90,
+    "tone": 0.6,
+    "room": "Hall",
+    "roomMix": 0.5,
+    "width": 0.8,
+    "outGain": 5.0
+  }
+}

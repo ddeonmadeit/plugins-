@@ -1,0 +1,27 @@
+{
+  "name": "Basso Profondo",
+  "category": "UNIQUE",
+  "author": "DEON",
+  "description": "Six deep men on OH with their vibrato, darkened. Play low.",
+  "params": {
+    "vowel": "OH",
+    "style": "Vibrato",
+    "group": "Men",
+    "size": 6,
+    "dynamics": 0.8,
+    "velSens": 0.5,
+    "attack": 25,
+    "release": 500,
+    "looseness": 0.35,
+    "vibrato": 0.0,
+    "breath": 0.2,
+    "diction": 0.6,
+    "legato": true,
+    "glide": 90,
+    "tone": -0.5,
+    "room": "Church",
+    "roomMix": 0.35,
+    "width": 0.8,
+    "outGain": 1.3
+  }
+}

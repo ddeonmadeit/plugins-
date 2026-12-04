@@ -1,0 +1,27 @@
+{
+  "name": "Night Hum",
+  "category": "HUMS",
+  "author": "DEON",
+  "description": "Two singers a note, loose and drifting, in a big hall. For quiet intros.",
+  "params": {
+    "vowel": "MM",
+    "style": "Straight",
+    "group": "Mixed",
+    "size": 2,
+    "dynamics": 0.4,
+    "velSens": 0.5,
+    "attack": 25,
+    "release": 1400,
+    "looseness": 0.6,
+    "vibrato": 0.25,
+    "breath": 0.2,
+    "diction": 0.6,
+    "legato": true,
+    "glide": 90,
+    "tone": 0.0,
+    "room": "Hall",
+    "roomMix": 0.4,
+    "width": 0.8,
+    "outGain": 6.7
+  }
+}
