@@ -114,10 +114,14 @@ def yin_hz(x, sr, fmin=25.0, fmax=2500.0):
     return float(np.median(est))
 
 
-def measure_cents(mono, sr, note):
-    """Tuning error in cents against the file's note; 0 when the estimate is not trustworthy."""
+def measure_cents(mono, sr, note, window=(0.05, 0.6)):
+    """Tuning error in cents against the file's note; 0 when the estimate is not trustworthy. Plucked strings
+    start sharp and settle (a hard pluck stretches the string: the dan tranh's ff notes begin up to a semitone
+    high), so their instruments set a later "tuneWindow"; a note too short for it falls back to the start."""
     pk = int(np.argmax(np.abs(mono)))
-    seg = mono[pk + int(0.05 * sr): pk + int(0.6 * sr)]
+    seg = mono[pk + int(window[0] * sr): pk + int(window[1] * sr)]
+    if len(seg) < 4096:
+        seg = mono[pk + int(0.05 * sr): pk + int(0.6 * sr)]
     if len(seg) < 4096:
         return 0.0
     from scipy.signal import resample_poly
@@ -209,7 +213,7 @@ def build_instrument(job):
             x = np.repeat(x, 2, axis=1)
         x = mono_lows(resample(x[:, :2], fsr, sr), sr)
         x = trim_start(x, pre_roll)
-        cents = measure_cents(x.mean(axis=1), sr, f["note"])
+        cents = measure_cents(x.mean(axis=1), sr, f["note"], inst.get("tuneWindow", (0.05, 0.6)))
         if inst["loop"]:
             y, loop = make_loop(x, sr, f["note"], cents, proc)
         else:

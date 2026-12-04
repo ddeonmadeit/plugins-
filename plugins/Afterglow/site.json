@@ -1,22 +1,23 @@
 {
   "publish": true,
   "tagline": "Pads, keys, arps, real instruments and soundscapes",
-  "description": "A two-layer synth for pads, keys, plucks, leads, bells and soundscapes, now with real recorded instruments (string section, pizzicato and tremolo strings, solo violin, grand and upright piano, harp, flute, clarinet, tenor sax, harmonica, french horn, trumpet, trombone, pipe organ, vibraphone, marimba, glockenspiel, tubular bells) and an arpeggiator that follows your DAW's tempo. Played from a sunset horizon instead of a wall of knobs: drag the sun for motion and tone, shape the rest with six macros. 179 presets inspired by Tame Impala, Massive Attack, Brent Faiyaz, Mike Dean, Travis Scott, Yeezus, moshc0re, SAFE and trip hop, plus live instruments, pads, arps and a modelled electric guitar.",
+  "description": "A two-layer synth for pads, keys, plucks, leads, bells and soundscapes, with real recorded instruments (string section, pizzicato and tremolo strings, solo violin, grand and upright piano, concert and folk harp, kalimba, mbira, dan tranh zither, strumstick, psaltery, hand chimes, flute, clarinet, tenor sax, harmonica, french horn, trumpet, trombone, pipe organ, vibraphone, marimba, glockenspiel, tubular bells) and an arpeggiator that follows your DAW's tempo. Played from a sunset horizon instead of a wall of knobs: drag the sun for motion and tone, shape the rest with six macros. 217 presets inspired by Tame Impala, Massive Attack, Brent Faiyaz, Mike Dean, Travis Scott, Yeezus, moshc0re, SAFE and trip hop, plus live instruments, pads, arps, ethereal plucks and a modelled electric guitar.",
   "accent": "#ec7d2e",
   "highlights": [
-    "Real instruments: 19 recorded instruments (strings, piano, harp, woodwinds, brass, organ, mallets) with their dynamics, looped so held notes sustain forever; layer them with the synth or each other",
+    "Real instruments: 26 recorded instruments (strings, piano, harps, kalimba, mbira, zither, woodwinds, brass, organ, mallets, chimes) with their dynamics, looped so held notes sustain forever; layer them with the synth or each other",
+    "PLUCKS: 16 ethereal, wet plucks played by real hands, not oscillators: a Tanzanian kalimba, a Zimbabwean mbira, a Vietnamese dan tranh zither, a folk harp, a strumstick, a psaltery, hand chimes and pizzicato strings, drifting through shimmer, tape and echo",
     "Arpeggiator in time with the song: up, down, up-down, random, as played or chord stabs, 1/4 to 1/32 with triplets, 1-4 octaves, gate and swing",
     "Twelve sources per layer: Juno-style analog, string machine, formant choir, FM glass, electric piano, pitched air, sine, plucked string, drawbar organ, mallets (marimba, vibes, kalimba, glock, steel), hard sync and a modelled electric guitar",
     "Electric guitar: a picked string heard through a magnetic pickup (neck to bridge), into the Dirt amp and a CAB speaker (1x12 combo or 4x12 stack); chords strum low to high",
     "Dirt (8 distortion types), tape wow and saturation, lo-fi, Juno / Solina ensemble, phaser, dub delay, shimmer reverb, tempo pump and gate",
     "Drag the sun to set Motion and Tone; Swell, Tail, Blend, Grit, Echo and Space reshape any preset",
     "POLY switch: play chords with any preset, even the mono leads",
-    "201 presets: TAME IMPALA, MASSIVE ATTACK, BRENT FAIYAZ, MIKE DEAN, TRAVIS SCOTT, YEEZUS, MOSHC0RE, GUITAR, TRIP HOP, 80S, 2000S, SOFT, UNIQUE, LIVE (real instruments), PADS, ARPS, INTERNET GIRL, NEO SOUL (Rhodes, Wurli, organ, vibes), SOUL (Memphis organ, Philly strings, Stax horns), SAFE",
+    "217 presets: TAME IMPALA, MASSIVE ATTACK, BRENT FAIYAZ, MIKE DEAN, TRAVIS SCOTT, YEEZUS, MOSHC0RE, GUITAR, TRIP HOP, 80S, 2000S, SOFT, UNIQUE, LIVE (real instruments), PADS, ARPS, INTERNET GIRL, NEO SOUL (Rhodes, Wurli, organ, vibes), SOUL (Memphis organ, Philly strings, Stax horns), SAFE, PLUCKS (ethereal real plucks)",
     "TAPE STOP: slow everything to a halt like a tape machine powering down, then automate it at the end of a beat",
     "Favourites: star the presets you love and browse just those; your stars survive updates"
   ],
   "installTips": [
-    "The installer also installs the live-instrument library (about 100 MB). With the .zip, its install script copies it for you.",
+    "The installer also installs the live-instrument library (about 120 MB). With the .zip, its install script copies it for you.",
     "Every macro's centre position is the preset as designed: double-click a knob, or the sun, to go back to it.",
     "ARP (bottom right) arpeggiates whatever you hold; the menu beside it sets the speed. The ARPS presets have it on.",
     "Pump, gate, delay and synced LFOs follow the DAW's tempo (FL Studio, Ableton, ...).",
@@ -25,10 +26,11 @@
   ],
   "previewNote": "on the same 120 BPM phrase: a held Dm9, an arpeggio over Bb, Fmaj7 stabs, then a legato melody. GUITAR presets play strummed Em, C and G chords at 80 BPM and a riff.",
   "whatsNew": {
-    "version": "1.15.2",
+    "version": "1.16.0",
     "items": [
-      "FL Studio: the channel can carry the preset's name instead of just \"Afterglow\". The plugin now tells FL every preset you pick (with its keys or FL's preset arrows), so FL's preset box shows its name; with Options > General settings > Auto name channels on, the Channel Rack button follows it.",
-      "The host's program list now shows plain preset names (the category is still shown in the plugin's own preset keys)."
+      "PLUCKS: a new category of 16 ethereal, wet, organic plucks, every one a real recorded instrument: kalimba, mbira, dan tranh zither, folk harp, strumstick, psaltery, hand chimes and pizzicato strings, through shimmer, tape and echo.",
+      "Seven new recorded instruments for the Live source (Kalimba, Mbira, Dan Tranh Zither, Folk Harp, Strumstick, Psaltery, Hand Chimes): pick them in any preset's A or B instrument.",
+      "Run the new installer (or the install command) to get them: the instrument library grows to about 120 MB. Your projects and presets are unchanged."
     ]
   }
 }

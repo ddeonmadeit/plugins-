@@ -148,7 +148,14 @@ has the sound swap combo, articulation rows with key learn, and per-piece knobs.
   160 ms equal-gain crossfade baked into the samples before loopEnd and a 64-frame guard after it (the start of
   the loop) for interpolation. Measured wrap step: ~0.4x a typical sample step, no clicks. Measure a sustain's
   loudness on its loop, not its first 250 ms (slow organ / bowed attacks read 3+ dB low otherwise).
-- 19 instruments, 609 samples = 97 MB of FLAC (one-shots capped at 2.5-5.5 s).
+- 26 instruments, 827 samples = 122 MB of FLAC (one-shots capped at 2.5-6 s).
+- Plucked additions (1.16): VCSL's plucked idiophones and zithers are named an octave low too. Kalimba / mbira tines
+  are inharmonic and ring sympathetically, so YIN alone misleads: check each file's spectrum at name + 12 (it
+  dominates for every confirmed tine; drop files where it doesn't, as with five high kalimba tines). Traditional
+  tunings sit up to 55 cents off; `cents` retunes them. Plucked strings start sharp (a hard dan tranh pluck: +1
+  st, settling over ~1.5 s), so their instruments measure tuning over a later `tuneWindow` ([0.6, 1.6] s).
+  One gain per instrument is peak-limited: drop a take whose transient peaks far above the rest (one mbira key
+  held the whole mbira 7 dB down).
 - Plugin: `LiveLoader` takes the wanted instrument per layer through atomics (the audio thread never locks),
   polls on its own thread, retires replaced instruments for 30 s. The voice picks the nearest recorded note in
   the dynamic layer the velocity asks for on its first block and plays it at hz / rootHz (glide, bend and

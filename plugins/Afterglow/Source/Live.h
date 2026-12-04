@@ -9,15 +9,18 @@ namespace ag
 {
 /** The live instruments, in the order of the aInstr / bInstr choices (permanent: presets and sessions use it). */
 struct LiveInstrumentDef { const char* id; const char* name; };
-inline const std::array<LiveInstrumentDef, 19>& liveInstruments()
+inline const std::array<LiveInstrumentDef, 26>& liveInstruments()
 {
-    static const std::array<LiveInstrumentDef, 19> defs {{
+    static const std::array<LiveInstrumentDef, 26> defs {{
         { "strings", "String Section" }, { "pizz", "Pizzicato Strings" }, { "trem", "Tremolo Strings" }, { "violin", "Solo Violin" },
         { "grand", "Grand Piano" }, { "upright", "Upright Piano" }, { "harp", "Harp" },
         { "flute", "Flute" }, { "clarinet", "Clarinet" }, { "sax", "Tenor Sax" }, { "harmonica", "Harmonica" },
         { "horn", "French Horn" }, { "trumpet", "Trumpet" }, { "trombone", "Trombone" },
         { "organ", "Pipe Organ" }, { "vibes", "Vibraphone" }, { "marimba", "Marimba" }, { "glock", "Glockenspiel" },
         { "bells", "Tubular Bells" },
+        // 1.16: plucked instruments for the ethereal plucks (appended: the choice indices above are permanent)
+        { "kalimba", "Kalimba" }, { "mbira", "Mbira" }, { "dantranh", "Dan Tranh Zither" }, { "folkharp", "Folk Harp" },
+        { "strumstick", "Strumstick" }, { "psaltery", "Psaltery" }, { "chimes", "Hand Chimes" },
     }};
     return defs;
 }

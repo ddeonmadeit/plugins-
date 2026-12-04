@@ -171,8 +171,8 @@ const std::array<ParamSpec, (size_t) kNumParams>& table()
         { P::perfTapeStop, "perfTapeStop", "Tape Stop",      K::Bool,   0, 1, 0, 0, U::None, nullptr },
         { P::perfTapeTime, "perfTapeTime", "Tape Stop Time", K::Choice, 0, 8, 3, 0, U::None, &dd::TapeStop::timeNames() },
 
-        { P::aInstr,     "aInstr",     "A Instrument",   K::Choice, 0, 18, 0, 0, U::None, &choices::liveInstruments() },
-        { P::bInstr,     "bInstr",     "B Instrument",   K::Choice, 0, 18, 4, 0, U::None, &choices::liveInstruments() },
+        { P::aInstr,     "aInstr",     "A Instrument",   K::Choice, 0, 25, 0, 0, U::None, &choices::liveInstruments() },
+        { P::bInstr,     "bInstr",     "B Instrument",   K::Choice, 0, 25, 4, 0, U::None, &choices::liveInstruments() },
         { P::arpOn,      "arpOn",      "Arp",            K::Bool,   0, 1, 0, 0, U::None, nullptr },
         { P::arpMode,    "arpMode",    "Arp Mode",       K::Choice, 0, 5, 0, 0, U::None, &choices::arpModes() },
         { P::arpRate,    "arpRate",    "Arp Rate",       K::Choice, 0, 5, 3, 0, U::None, &choices::arpRates() },

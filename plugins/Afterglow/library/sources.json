@@ -5053,6 +5053,1829 @@
      "md5": "7ce09bd277054a5e11fba23454e06221"
     }
    ]
+  },
+  {
+   "id": "kalimba",
+   "name": "Kalimba",
+   "family": "plucked",
+   "loop": false,
+   "maxSeconds": 4.0,
+   "files": [
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_G1_k12_50_100_rr2.wav",
+     "note": 43,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "0b25b143b706095ed7abc42a00657c3b"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_G#1_k11_50_100_rr2.wav",
+     "note": 44,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "495351a2820e1b14455c912e8aacf77b"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_B1_k13_50_100_rr2.wav",
+     "note": 47,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "5c871a654cbd3a7df4f16cc1f78a89e4"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_C#2_k10_50_100_rr2.wav",
+     "note": 49,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "afc634e294dc94777db3b463a42f3e4c"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_D#2_k14_50_100_rr2.wav",
+     "note": 51,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "aa9dcbcc699a21f7e8dd2576bf37b955"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_F2_k9alt_50_100_rr2.wav",
+     "note": 53,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "d44ad9e6c9791d2fb0aa7e271932633d"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_G2_k15_50_100_rr2.wav",
+     "note": 55,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "7af201d3a6aad6a17ed8615492a661dc"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_A#2_k8_50_100_rr2.wav",
+     "note": 58,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "02e606053b45daa9c52871c8549eef53"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_C#3_k16_50_100_rr2.wav",
+     "note": 61,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "198376efb7b239ae00665150708b6bd0"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_D#3_k7_50_100_rr2.wav",
+     "note": 63,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "b45bea3382f8fafdc1fa1dfc01f050a2"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_F3_k17_50_100_rr2.wav",
+     "note": 65,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "80fff3096b141095cbe3920ce518eedc"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_G3_k6_50_100_rr2.wav",
+     "note": 67,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "10ce38c9dfa0d7b3f993ff0b0302dd9f"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_A#3_k18_50_100_rr2.wav",
+     "note": 70,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "f67d054e65eba359db8048a3e1ae4f59"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_C#4_k5_50_100_rr2.wav",
+     "note": 73,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "1abb7f5a7590f382443cec74263aba66"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_D4_k19_50_100_rr2.wav",
+     "note": 74,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "3dd1f722a763d827b43570c3ae5f1b12"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_D#4_k20_50_100_rr2.wav",
+     "note": 75,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "aa69cdb6221b44c7dfd6ef2ca98f8417"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_D#4_k4_50_100_rr2.wav",
+     "note": 75,
+     "dyn": 1,
+     "rr": 2,
+     "md5": "744b5a9485c099afb27c1ba2128ae282"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_F4_k21_50_100_rr2.wav",
+     "note": 77,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "0cd82226cdf2c08a5e1b6ddb4d4cd200"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_F4_k3_50_100_rr2.wav",
+     "note": 77,
+     "dyn": 1,
+     "rr": 2,
+     "md5": "24eb5dc225599449ae1cac79e7ac84ef"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_G4_k22_50_100_rr2.wav",
+     "note": 79,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "25703b274a878388069955cd12e34aa8"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_A#4_k2_50_100_rr2.wav",
+     "note": 82,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "cdd317a21bdafbf3da693c2e1da9aa9b"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_B4_k23_50_100_rr2.wav",
+     "note": 83,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "aece9cd3ab0a2d4822777eb2290e17b2"
+    }
+   ]
+  },
+  {
+   "id": "mbira",
+   "name": "Mbira",
+   "family": "plucked",
+   "loop": false,
+   "maxSeconds": 4.0,
+   "files": [
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_D#2_12_50_100_rr2.wav",
+     "note": 51,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "e9b902c3b5a085d2fccc930927100f30"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_E2_10_50_100_rr3.wav",
+     "note": 52,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "38603ef562d0adf7eef0d4a26561e10b"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_F#2_8_50_100_rr2.wav",
+     "note": 54,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "b58eae7bab447180dc14bc883300b33f"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_G#2_6_50_100_rr1.wav",
+     "note": 56,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "4684ee899605e662b98ea527e72dd9ff"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_A2_4_50_100_rr2.wav",
+     "note": 57,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "2be1dc64024f6becaa3e16196b1c783a"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_B2_13_50_100_rr3.wav",
+     "note": 59,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "f6044a0c798c0a74bed1e9e4a28606be"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_C#3_2_50_100_rr5.wav",
+     "note": 61,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "46c983155b30bef8fc3cfb240b1d53d6"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_D#3_15_50_100_rr1.wav",
+     "note": 63,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "9bfe6530a76364d01e64444de9d0f183"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_E3_9_50_100_rr4.wav",
+     "note": 64,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "f7484ea078b4ce71438950b5868d5672"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_F#3_11_50_100_rr2.wav",
+     "note": 66,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "7ab8123d7982c80b4f0c9fe49f1ee0b2"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_G#3_7_50_100_rr2.wav",
+     "note": 68,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "8e97bed266f6bdc4b961c4997e97e6a1"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_A3_5_50_100_rr1.wav",
+     "note": 69,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "4102d7c9c726c736e163a8f698d399d9"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_B3_16_50_100_rr2.wav",
+     "note": 71,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "b519a3fcd8651a046aaa2fd31d0f3583"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_B3_3_50_100_rr2.wav",
+     "note": 71,
+     "dyn": 1,
+     "rr": 2,
+     "md5": "0cd616931fb82424f61594c527b5ab0c"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_C#4_17_50_100_rr1.wav",
+     "note": 73,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "7c783b35b3cf97989543970922227bec"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_D#4_18_50_100_rr5.wav",
+     "note": 75,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "7acb1c09f6ab78a62383b1fc320a4a9f"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_E4_19_50_100_rr2.wav",
+     "note": 76,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "bd216860730bfe84f8fc47074e736987"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_F#4_20_50_100_rr3.wav",
+     "note": 78,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "d4c4491065602951a45a472afa388c01"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_G#4_21_50_100_rr3.wav",
+     "note": 80,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "dbef9f48928c19463b6d29323d6294e4"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_A4_22_50_100_rr3.wav",
+     "note": 81,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "f4147573f245b98d4afdcb9500334bd9"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_B4_23_50_100_rr3.wav",
+     "note": 83,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "1f7d9ff674ee510c1b040ab753917278"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_C#5_24_50_100_rr5.wav",
+     "note": 85,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "b9d5b3f649729a7a10d547374fd46e6d"
+    }
+   ]
+  },
+  {
+   "id": "dantranh",
+   "name": "Dan Tranh Zither",
+   "family": "plucked",
+   "loop": false,
+   "maxSeconds": 4.5,
+   "tuneWindow": [
+    0.6,
+    1.6
+   ],
+   "files": [
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Dan Tranh/Normal/B1_mf_1.wav",
+     "note": 47,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "427715e12d1a710f73890d95aa8dfa28"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Dan Tranh/Normal/B1_f_1.wav",
+     "note": 47,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "449caedc50a3523d572520ad3d2c86ae"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Dan Tranh/Normal/B1_ff_1.wav",
+     "note": 47,
+     "dyn": 3,
+     "rr": 1,
+     "md5": "69ce8dfa6892a8d900ba23585e57b678"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Dan Tranh/Normal/C#2_mf_1.wav",
+     "note": 49,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "c189f356f8acb3381c9599c30de963d7"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Dan Tranh/Normal/C#2_f_1.wav",
+     "note": 49,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "2825b6f551b348e297fa289ec6c7ae5f"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Dan Tranh/Normal/C#2_ff_1.wav",
+     "note": 49,
+     "dyn": 3,
+     "rr": 1,
+     "md5": "a8efc9c86a09e5f1cba083d74fb4e84e"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Dan Tranh/Normal/D#2_mf_1.wav",
+     "note": 51,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "51ed533d91ae58eb1d80db331c39a913"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Dan Tranh/Normal/D#2_f_1.wav",
+     "note": 51,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "28ea22a6c5113a56ac9a25e1093325a5"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Dan Tranh/Normal/D#2_ff_1.wav",
+     "note": 51,
+     "dyn": 3,
+     "rr": 1,
+     "md5": "65703d8b7a66b5c715129dc218af18f4"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Dan Tranh/Normal/F#2_mf_1.wav",
+     "note": 54,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "31289485aa9a6aec4d8ac51b91d95efe"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Dan Tranh/Normal/F#2_f_1.wav",
+     "note": 54,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "04da02f95cc70fa17f5b75b9f2335e87"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Dan Tranh/Normal/F#2_ff_1.wav",
+     "note": 54,
+     "dyn": 3,
+     "rr": 1,
+     "md5": "ab9c4a39bd580010727128537c9deef0"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Dan Tranh/Normal/G#2_mf_1.wav",
+     "note": 56,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "040ba99f996c84c5d44609fb2ddf2ccc"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Dan Tranh/Normal/G#2_f_1.wav",
+     "note": 56,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "67aa3a7cd38b9bcf27dd39a16a4c695a"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Dan Tranh/Normal/G#2_ff_1.wav",
+     "note": 56,
+     "dyn": 3,
+     "rr": 1,
+     "md5": "0f7acfcc12cf1d5afdccf4bd718fdfa2"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Dan Tranh/Normal/b2_mf_1.wav",
+     "note": 59,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "c3c7923ac6b9a79476fa49abb4b3fe84"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Dan Tranh/Normal/B2_f_1.wav",
+     "note": 59,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "21481677f32176a9697f58ce7f6e1cce"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Dan Tranh/Normal/B2_ff_1.wav",
+     "note": 59,
+     "dyn": 3,
+     "rr": 1,
+     "md5": "1226e01d949030d5bccfe8b36378b567"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Dan Tranh/Normal/C#3_mf_1.wav",
+     "note": 61,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "aa50346ddc6fc7ce765dc46df3d4376d"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Dan Tranh/Normal/C#3_f_1.wav",
+     "note": 61,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "02d3eb521027368d6fcb6aed6864523f"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Dan Tranh/Normal/C#3_ff_1.wav",
+     "note": 61,
+     "dyn": 3,
+     "rr": 1,
+     "md5": "7d8877a54f65cd213942f9b4f0f4f2af"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Dan Tranh/Normal/D#3_mf_1.wav",
+     "note": 63,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "c1b56391fe886423fbb45d732d970b20"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Dan Tranh/Normal/D#3_f_1.wav",
+     "note": 63,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "5f875a805aa678c7db8698f1a20485e6"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Dan Tranh/Normal/D#3_ff_1.wav",
+     "note": 63,
+     "dyn": 3,
+     "rr": 1,
+     "md5": "992334ed1bb24011814b536a38be5e9c"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Dan Tranh/Normal/F#3_mf_1.wav",
+     "note": 66,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "87bbafed28b120feb90c7ebd29cd2920"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Dan Tranh/Normal/F#3_f_1.wav",
+     "note": 66,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "12548d5f907b1ac923a26953cafc0317"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Dan Tranh/Normal/F#3_ff_1.wav",
+     "note": 66,
+     "dyn": 3,
+     "rr": 1,
+     "md5": "acfc9cd3d2dc64ad17ba05f774d8e8aa"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Dan Tranh/Normal/G#3_mf_1.wav",
+     "note": 68,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "de662b979f6adf16f4a41e4fee0f302b"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Dan Tranh/Normal/G#3_f_1.wav",
+     "note": 68,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "73c6f2d0869fbce37b04385dc5c135b6"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Dan Tranh/Normal/G#3_ff_1.wav",
+     "note": 68,
+     "dyn": 3,
+     "rr": 1,
+     "md5": "895cf4a79f46dcd0a0883d59d5c05d91"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Dan Tranh/Normal/B3_mf_1.wav",
+     "note": 71,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "36579aaca65ece038d5a358dd584f097"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Dan Tranh/Normal/B3_f_1.wav",
+     "note": 71,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "f13d58deb473ce5468edc25d528da9ca"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Dan Tranh/Normal/B3_ff_1.wav",
+     "note": 71,
+     "dyn": 3,
+     "rr": 1,
+     "md5": "cac7c6e7dc086c75f2695db252c48c9f"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Dan Tranh/Normal/C#4_mf_1.wav",
+     "note": 73,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "426e3699f9c96018508b2053291262b8"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Dan Tranh/Normal/C#4_f_1.wav",
+     "note": 73,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "e5689754b1d6d78d586541e0dcba897e"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Dan Tranh/Normal/C#4_ff_1.wav",
+     "note": 73,
+     "dyn": 3,
+     "rr": 1,
+     "md5": "fd137a24e8bb41f72a98ccd4b658247f"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Dan Tranh/Normal/D#4_mf_1.wav",
+     "note": 75,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "7d65ea7a9b3a8d358da0e021b64c8096"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Dan Tranh/Normal/D#4_f_1.wav",
+     "note": 75,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "bf43603f7a0863c6fda31700fdf82a2f"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Dan Tranh/Normal/D#4_ff_1.wav",
+     "note": 75,
+     "dyn": 3,
+     "rr": 1,
+     "md5": "579d1e7989161b9b94ec3673d45f9481"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Dan Tranh/Normal/F#4_mf_1.wav",
+     "note": 78,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "3d055ee11e99a7e02745ebd7a59bd1af"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Dan Tranh/Normal/F#4_f_1.wav",
+     "note": 78,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "eec6fdf0e4b4465cde1c88b13864b269"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Dan Tranh/Normal/F#4_ff_1.wav",
+     "note": 78,
+     "dyn": 3,
+     "rr": 1,
+     "md5": "b851ec0ca63b1c1308f9376e7fe60843"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Dan Tranh/Normal/G#4_mf_1.wav",
+     "note": 80,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "7fb9bc7f7461feea765f1daaa842979f"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Dan Tranh/Normal/G#4_f_1.wav",
+     "note": 80,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "59dbd0923dedab3783a2a77a524f7ee4"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Dan Tranh/Normal/G#4_ff_1.wav",
+     "note": 80,
+     "dyn": 3,
+     "rr": 1,
+     "md5": "a2550b051206f89d4c5ed503df742fc9"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Dan Tranh/Normal/B4_mf_1.wav",
+     "note": 83,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "79edf51206b2b5145d0bc95b7ca9e9c7"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Dan Tranh/Normal/B4_f_1.wav",
+     "note": 83,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "8ddebfe85b7552da1b40e1d66cd2a47d"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Dan Tranh/Normal/B4_ff_1.wav",
+     "note": 83,
+     "dyn": 3,
+     "rr": 1,
+     "md5": "2bb20c8d26dfd409aa624ccf0a5b0f56"
+    }
+   ]
+  },
+  {
+   "id": "folkharp",
+   "name": "Folk Harp",
+   "family": "plucked",
+   "loop": false,
+   "maxSeconds": 5.0,
+   "tuneWindow": [
+    0.6,
+    1.6
+   ],
+   "files": [
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_C1_v2_RR1.wav",
+     "note": 36,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "ecbec9626d74bc850645d1e28d4cc2a9"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_C1_v3_RR1.wav",
+     "note": 36,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "38e829a936d196d2e143635f8e22ba6d"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_D1_v2_RR1.wav",
+     "note": 38,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "04046db0f07d648a31a4d404eca314fe"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_D1_v3_RR1.wav",
+     "note": 38,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "03d033fe064ab41fced3f6b535265b66"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_E1_v2_RR1.wav",
+     "note": 40,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "3b21837bdff845ddea1bd5422f33a116"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_E1_v3_RR1.wav",
+     "note": 40,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "eb65d9f7f9294e54c9ceaa2716e559c6"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_F#1_v2_RR1.wav",
+     "note": 42,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "4d31000b84bdc6e9f5e9d6fd158d9b31"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_F#1_v3_RR1.wav",
+     "note": 42,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "179378a9ec9e3e2845a026720fcb9c12"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_G#1_v2_RR1.wav",
+     "note": 44,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "97ca5784b438d598ccc47621df46ae5e"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_G#1_v3_RR1.wav",
+     "note": 44,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "9273889f7960af766c8b242efd1ee078"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_A#1_v2_RR1.wav",
+     "note": 46,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "0d7af67fa1db784491ef7d3ddc450bde"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_A#1_v3_RR1.wav",
+     "note": 46,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "70d165e87d14070ab83ce86c6c6dd852"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_C2_v2_RR1.wav",
+     "note": 48,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "980099a1233e74c5be9b7862997b6224"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_C2_v3_RR1.wav",
+     "note": 48,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "762bc4d3b49a59a3ff4518185c6ff2cd"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_D2_v2_RR1.wav",
+     "note": 50,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "acea9b10b90e688e26382e4124bb6495"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_D2_v3_RR1.wav",
+     "note": 50,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "3538a5daae77eb86c6a4f37825c5878b"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_E2_v2_RR1.wav",
+     "note": 52,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "d08e291c408d001f7d7fc7c01ee43b41"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_E2_v3_RR1.wav",
+     "note": 52,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "fde5d7bd139c7817de0cbbaf307b32be"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_F#2_v2_RR1.wav",
+     "note": 54,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "15cc86c37a91a0de73003a15db8f8f27"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_F#2_v3_RR1.wav",
+     "note": 54,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "62b32d1e9820403b8289fcca1ac094d3"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_G#2_v2_RR1.wav",
+     "note": 56,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "ed035c1a7c811366e02e763ea0d32c51"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_G#2_v3_RR1.wav",
+     "note": 56,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "5a4b91f429c05ff6881edd3f008c56c4"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_A#2_v2_RR1.wav",
+     "note": 58,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "774a22166664c542121ecdc927ea2bb0"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_A#2_v3_RR1.wav",
+     "note": 58,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "fd736afb67b3ed93655fef079b6b3566"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_C3_v2_RR1.wav",
+     "note": 60,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "c4fcf8cbdebbfdb5a4e0397eced5a42f"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_C3_v3_RR1.wav",
+     "note": 60,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "439c091ad1f5f3599e80a232378be225"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_D3_v2_RR1.wav",
+     "note": 62,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "81c11a77814a55ce3ca82c7a6818125f"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_D3_v3_RR1.wav",
+     "note": 62,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "a849a13d7cd06ad62af9f7f605d4673e"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_E3_v2_RR1.wav",
+     "note": 64,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "b3d64fad951002ba4382230325cf3961"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_E3_v3_RR1.wav",
+     "note": 64,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "59e968abbb9d8c4887e1af98fd09525d"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_F#3_v2_RR1.wav",
+     "note": 66,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "e68aaaa6282a9a2015178f7e347da174"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_F#3_v3_RR1.wav",
+     "note": 66,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "11b1240ea1023d6d75fdcd6cb6f71c65"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_G#3_v2_RR1.wav",
+     "note": 68,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "86757ee8b9c97581cd9f87542e6bec78"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_G#3_v3_RR1.wav",
+     "note": 68,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "ec2b4b0a9f479c580c8cbb4e8b4f1a6e"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_A#3_v2_RR1.wav",
+     "note": 70,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "c07483750b0476da32faba577fd6e68a"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_A#3_v3_RR1.wav",
+     "note": 70,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "1def4beec55ef7242f0e0ea855f67be2"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_C4_v2_RR1.wav",
+     "note": 72,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "4934908e3868ab423cd0d16cbc1dc626"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_C4_v3_RR1.wav",
+     "note": 72,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "36063e60765d3d7ef8349ba4877490c3"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_D4_v2_RR1.wav",
+     "note": 74,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "86643438357c23917a44dc92dac17e1a"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_D4_v3_RR1.wav",
+     "note": 74,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "4c1eaea6d820ab1e2381bd7d5e8a3b69"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_E4_v2_RR1.wav",
+     "note": 76,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "e89e1235aa2513ae95bb1a1db56427c9"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_E4_v3_RR1.wav",
+     "note": 76,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "dda7a240eb0159c86364401756bbd458"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_F#4_v2_RR1.wav",
+     "note": 78,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "32c51e47f47093661b9987b2c0a9168c"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_F#4_v3_RR1.wav",
+     "note": 78,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "550006a720a3f5446b7b4284500e0422"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_G#4_v2_RR1.wav",
+     "note": 80,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "eb50c2a7fa39cfc12f0bc69a88ceb783"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_G#4_v3_RR1.wav",
+     "note": 80,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "e77c779aaf4f15cde66e5b5d26db325c"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_A#4_v2_RR1.wav",
+     "note": 82,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "bc162c5f17f9d3abaa0fffd68f9dc784"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_A#4_v3_RR1.wav",
+     "note": 82,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "50ae34be8b587222bfaac2b1bd85a635"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_C5_v2_RR1.wav",
+     "note": 84,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "bf1cb9930afd39643d0069f7ac657d1a"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_C5_v3_RR1.wav",
+     "note": 84,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "3e8095a0356bf4c0c3e602421be2332e"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_D5_v2_RR1.wav",
+     "note": 86,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "37aad391f984eb619b7cefc4fe0ec8fc"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_D5_v3_RR1.wav",
+     "note": 86,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "7a062b3797e2d3732f6d2a8efe1139e7"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_E5_v2_RR1.wav",
+     "note": 88,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "9c7b0d314776c990e4113d2dcc3a6cc9"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_E5_v3_RR1.wav",
+     "note": 88,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "ddcc0e4abe3a4c77c24641071f9f9ad1"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_F#5_v2_RR1.wav",
+     "note": 90,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "1569fc0815f154cc4ec15d930f63eb53"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_F#5_v3_RR1.wav",
+     "note": 90,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "e25af5cba3abf37ce7ac10d0440c3608"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_G#5_v2_RR1.wav",
+     "note": 92,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "32f04424491ebbeb6133fdb372dbcc57"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_G#5_v3_RR1.wav",
+     "note": 92,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "46298c43ee1d56201698ebce2eae75d3"
+    }
+   ]
+  },
+  {
+   "id": "strumstick",
+   "name": "Strumstick",
+   "family": "plucked",
+   "loop": false,
+   "maxSeconds": 4.0,
+   "tuneWindow": [
+    0.6,
+    1.6
+   ],
+   "files": [
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str1_Main_D2_vl1_rr1.wav",
+     "note": 50,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "9991fdecba5d9e957489726d86ca9f66"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str1_Main_D2_vl3_rr1.wav",
+     "note": 50,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "211c98e840a81a522c046389da1f3d10"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str1_Main_E2_vl1_rr1.wav",
+     "note": 52,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "19860dc1e50067a68786be8919aa0731"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str1_Main_E2_vl3_rr1.wav",
+     "note": 52,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "ecb0078535cc48af554b70ccc9b0cf9a"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str1_Main_F#2_vl1_rr1.wav",
+     "note": 54,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "feb32f118c593526e577b6bd5931dcd6"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str1_Main_F#2_vl3_rr2.wav",
+     "note": 54,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "dfffea4011992dfac474705673007c9b"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str1_Main_G2_vl1_rr1.wav",
+     "note": 55,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "7ee71033aa59aaa0a1cd3ccd3afb48da"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str1_Main_G2_vl3_rr1.wav",
+     "note": 55,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "63ac7323fd29bbf46a86211ed5e45d6f"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str2_Main_A2_vl1_rr1.wav",
+     "note": 57,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "89546475e6229bd048a1ac7076e38e1a"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str2_Main_A2_vl3_rr1.wav",
+     "note": 57,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "7f60c805c74e850ccf090aa654d9ea57"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str2_Main_B2_vl1_rr1.wav",
+     "note": 59,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "217f4b286971302923ef7bc8783dcff6"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str2_Main_B2_vl3_rr1.wav",
+     "note": 59,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "4a9ad7fa947e07cacceb7b11272ef4c2"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str2_Main_C#3_vl1_rr1.wav",
+     "note": 61,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "d037b16bfde422e1c2325c94ac7bc73d"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str2_Main_C#3_vl3_rr1.wav",
+     "note": 61,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "6993e6afa3dbbafbfbf141b3def0946c"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str2_Main_D3_vl1_rr2.wav",
+     "note": 62,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "58d1c0afebac23470aec62dccc01c778"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str2_Main_D3_vl3_rr1.wav",
+     "note": 62,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "8f40d18f9fb42611f9bb65fe880752dd"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_E3_vl1_rr1.wav",
+     "note": 64,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "80dc953cda8f0302eaa642339685384b"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_E3_vl3_rr1.wav",
+     "note": 64,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "6cd2d4cb983b298d163a45a685908c3f"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_F#3_vl1_rr1.wav",
+     "note": 66,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "a56140ed94d08c275ae11fa50ca10a3d"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_F#3_vl3_rr1.wav",
+     "note": 66,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "a78d3281325c6d24769b09a9da04530a"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_G3_vl1_rr1.wav",
+     "note": 67,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "fc6b71e733c3e144a3fc723aa47f2711"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_G3_vl3_rr1.wav",
+     "note": 67,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "cbced7a6f70aa20bc338f6171b959ac9"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_A3_vl1_rr1.wav",
+     "note": 69,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "56b3762aae6ae77d515f21f4e1b53ec5"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_A3_vl3_rr1.wav",
+     "note": 69,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "b3c11149f3dd7e41cea8a42c6aebf671"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_B3_vl1_rr1.wav",
+     "note": 71,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "f129c8b9ca925f8cc4f15f22bebd6353"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_B3_vl3_rr1.wav",
+     "note": 71,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "c91c06d6d223928ddf79291e4df797c4"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_C#4_vl1_rr1.wav",
+     "note": 73,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "55e4b1734fd981e131a21654246492cb"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_C#4_vl3_rr1.wav",
+     "note": 73,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "e9e614ad1bc23836daca17e2fffc9bdf"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_D4_vl1_rr1.wav",
+     "note": 74,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "af740b6ab34e363399b12217677bece7"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_D4_vl3_rr1.wav",
+     "note": 74,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "df67dea36ff353113b88b6c1107f8546"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_E4_vl1_rr1.wav",
+     "note": 76,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "a4ce7989b28bb5d83c3471b85f89f5ad"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_E4_vl3_rr1.wav",
+     "note": 76,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "736eb9d30c830d8dd75d499c7ef54385"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_F#4_vl1_rr1.wav",
+     "note": 78,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "8f2017e06099d929ae99bc2ff1400210"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_F#4_vl3_rr1.wav",
+     "note": 78,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "76309cdbc335c54d3aa86b61ac4022f0"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_G4_vl1_rr1.wav",
+     "note": 79,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "d6a3d71a32d36f30651bd0450b5bc3a4"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_G4_vl3_rr1.wav",
+     "note": 79,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "dc2c609684fdae739eb8a772cc8b7d70"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_A4_vl1_rr1.wav",
+     "note": 81,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "2a9842cbbfd6a8b65894eabf36dc752b"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_A4_vl3_rr1.wav",
+     "note": 81,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "413522fc9608e3985718b71dd4381049"
+    }
+   ]
+  },
+  {
+   "id": "psaltery",
+   "name": "Psaltery",
+   "family": "plucked",
+   "loop": false,
+   "maxSeconds": 4.0,
+   "tuneWindow": [
+    0.6,
+    1.6
+   ],
+   "files": [
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_A#3_Main_Pluck_rr1.wav",
+     "note": 70,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "07b4bf4c56ca97b1e9e32291a438e432"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+     "note": 72,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "02a5b605b4229e31ce5618c909e7ab36"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_D4_Main_Pluck_rr1.wav",
+     "note": 74,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "b555a74678a1356c3d49f47a442bfd62"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_E4_Main_Pluck_rr2.wav",
+     "note": 76,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "0b5eabc235173f2f4ef0f320090ec2e8"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_F#4_Main_Pluck_rr1.wav",
+     "note": 78,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "ddd93e79618635db1d03330d1ea10451"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_G#4_Main_Pluck_rr3.wav",
+     "note": 80,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "5076276ceddfb45dae8378d5f6d93b3a"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_A#4_Main_Pluck_rr1.wav",
+     "note": 82,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "9747eace385b4f008135dbd0030866e7"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_C5_Main_Pluck_rr1.wav",
+     "note": 84,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "5fd0b7f632c6976fa9f1a9494cb1df03"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_D5_Main_Pluck_rr1.wav",
+     "note": 86,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "8a8192c772998475d25ad4adfe572f20"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_E5_Main_Pluck_rr1.wav",
+     "note": 88,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "0e5017befde16aed53343ab90cb064fe"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_F#5_Main_Pluck_rr3.wav",
+     "note": 90,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "98d5ab4c4d9bee0578ada8c4d07a2c3e"
+    }
+   ]
+  },
+  {
+   "id": "chimes",
+   "name": "Hand Chimes",
+   "family": "mallets",
+   "loop": false,
+   "maxSeconds": 6.0,
+   "files": [
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Struck Idiophones/Hand Chimes/sus_C3_r01_main.wav",
+     "note": 60,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "bd454330f0a0b11c7712d704996192fb"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Struck Idiophones/Hand Chimes/sus_D3_r01_main.wav",
+     "note": 62,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "5ebe0cd057307b5fb3de802887eff5fe"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Struck Idiophones/Hand Chimes/sus_E3_r01_main.wav",
+     "note": 64,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "f5618dd34fd23f348dc7227910f6c55e"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Struck Idiophones/Hand Chimes/sus_F#3_r01_main.wav",
+     "note": 66,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "91a38a115197773c57ac52e2051167f5"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Struck Idiophones/Hand Chimes/sus_G#3_r01_main.wav",
+     "note": 68,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "ac4a0aa144961cbad8735330b4b64066"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Struck Idiophones/Hand Chimes/sus_A#3_r01_main.wav",
+     "note": 70,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "a96ff15a396efa1875b1a715ade21040"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Struck Idiophones/Hand Chimes/sus_C4_r01_main.wav",
+     "note": 72,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "0d75416d8302e59ba9ef985850d12adf"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Struck Idiophones/Hand Chimes/sus_D4_r01_main.wav",
+     "note": 74,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "59549c6314538ba5b781e7f44455329e"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Struck Idiophones/Hand Chimes/sus_E4_r01_main.wav",
+     "note": 76,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "3dfcd71dd53bb1821459a262cfcaf42e"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Struck Idiophones/Hand Chimes/sus_F#4_r01_main.wav",
+     "note": 78,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "f831464c7a79594b40974d08056edae3"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Struck Idiophones/Hand Chimes/sus_G#4_r01_main.wav",
+     "note": 80,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "4042bc28768d9e95aa51aa5dfd79d171"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Struck Idiophones/Hand Chimes/sus_A4_r01_main.wav",
+     "note": 81,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "8a6680480bff88d7a7173b949ea6fc01"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Struck Idiophones/Hand Chimes/sus_C5_r01_main.wav",
+     "note": 84,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "15c3c37f7cca55c72192e4a1419897f3"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Struck Idiophones/Hand Chimes/sus_D5_r01_main.wav",
+     "note": 86,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "35634d655f0bd760581ac9f448f8dc13"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Struck Idiophones/Hand Chimes/sus_E5_r01_main.wav",
+     "note": 88,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "7c40ffd622b89a6bd7ed583bce4d15fd"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Struck Idiophones/Hand Chimes/sus_F#5_r01_main.wav",
+     "note": 90,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "80a49f0452bb034523881e630533fec1"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Struck Idiophones/Hand Chimes/sus_G#5_r01_main.wav",
+     "note": 92,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "0e7d25b77f9e0b70c0471b8334270de2"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Struck Idiophones/Hand Chimes/sus_A#5_r01_main.wav",
+     "note": 94,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "906b8ac9997fea6be73e49411f796a07"
+    },
+    {
+     "repo": "vcsl",
+     "path": "Idiophones/Struck Idiophones/Hand Chimes/sus_C6_r01_main.wav",
+     "note": 96,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "6d1a60f43c1eb6dffe29693841dc8cab"
+    }
+   ]
   }
  ]
 }
