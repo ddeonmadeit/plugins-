@@ -50,14 +50,28 @@ VOWELS = "aeiou"
 # Sources
 
 def http_range(url, a, b):
+    import time
+    import urllib.error
     err = None
-    for _ in range(6):
+    for attempt in range(10):
         try:
             req = urllib.request.Request(url, headers={"Range": "bytes=%d-%d" % (a, b)})
             with urllib.request.urlopen(req, timeout=180) as r:
-                return r.read()
-        except Exception as e:  # network hiccup: retry
+                data = r.read()
+            if len(data) != b - a + 1:
+                raise IOError("short read: %d of %d bytes" % (len(data), b - a + 1))
+            return data
+        except Exception as e:  # network hiccup or Zenodo's rate limit: wait, then retry
             err = e
+            if attempt == 9:
+                break
+            wait = min(300, 5 * 2 ** attempt)
+            if isinstance(e, urllib.error.HTTPError) and e.code in (429, 503):
+                try:
+                    wait = max(wait, int(e.headers.get("Retry-After", "0")))
+                except ValueError:
+                    pass
+            time.sleep(wait)
     raise err
 
 
@@ -100,13 +114,8 @@ def ensure_sources(src, singers, kits, download):
         sys.exit("VocalSet archive is %d bytes, expected %d" % (size, src["vocalset"]["bytes"]))
     directory = zip_directory(url, size)
 
-    def fetch(name):
-        if name not in directory:
-            return name + " (not in the archive)"
-        meth, crc, csize, off = directory[name]
-        head = http_range(url, off, off + 29)
-        nl, el = struct.unpack("<HH", head[26:30])
-        data = http_range(url, off + 30 + nl + el, off + 30 + nl + el + csize - 1)
+    def save(name, data):
+        meth, crc = directory[name][0], directory[name][1]
         data = zlib.decompress(data, -15) if meth == 8 else data
         if zlib.crc32(data) & 0xFFFFFFFF != crc:
             return name + " (CRC mismatch)"
@@ -117,10 +126,48 @@ def ensure_sources(src, singers, kits, download):
         os.replace(dst + ".part", dst)
         return None
 
+    def fetch_one(name):
+        meth, crc, csize, off = directory[name]
+        head = http_range(url, off, off + 29)
+        nl, el = struct.unpack("<HH", head[26:30])
+        return save(name, http_range(url, off + 30 + nl + el, off + 30 + nl + el + csize - 1))
+
+    # Zenodo allows a guest a few thousand requests an hour: members that lie next to each other in the zip
+    # (VocalSet stores each singer's takes together) are read with one request. The local header's extra
+    # field can differ from the central directory's, hence the slack.
+    slack = 4096
+    def extent(name):
+        meth, crc, csize, off = directory[name]
+        return off, min(size, off + 30 + len(name.encode("utf-8")) + slack + csize)
+
+    def fetch_run(run):
+        a, b = extent(run[0])[0], extent(run[-1])[1]
+        buf, errors = http_range(url, a, b - 1), []
+        for name in run:
+            off, csize = directory[name][3] - a, directory[name][2]
+            nl, el = struct.unpack("<HH", buf[off + 26:off + 30])
+            start = off + 30 + nl + el
+            e = save(name, buf[start:start + csize]) if start + csize <= len(buf) else fetch_one(name)
+            if e:
+                errors.append(e)
+        return errors
+
+    errors = [n + " (not in the archive)" for n in missing if n not in directory]
+    runs = []
+    for name in sorted((n for n in missing if n in directory), key=lambda n: directory[n][3]):
+        a, b = extent(name)
+        if runs and a <= runs[-1][1] and b - runs[-1][0] <= 64 << 20:
+            runs[-1][1] = max(runs[-1][1], b)
+            runs[-1][2].append(name)
+        else:
+            runs.append([a, b, [name]])
+
     from concurrent.futures import ThreadPoolExecutor
-    print("downloading %d VocalSet files" % len(missing), flush=True)
-    with ThreadPoolExecutor(8) as pool:
-        errors = [e for e in pool.map(fetch, missing) if e]
+    print("downloading %d VocalSet files in %d requests (%d MB)"
+          % (len(missing), len(runs), sum(r[1] - r[0] for r in runs) >> 20), flush=True)
+    with ThreadPoolExecutor(4) as pool:
+        for e in pool.map(fetch_run, [r[2] for r in runs]):
+            errors += e
     if errors:
         sys.exit("VocalSet download failed: " + "; ".join(errors[:5]))
     return root

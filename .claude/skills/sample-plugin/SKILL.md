@@ -165,7 +165,9 @@ has the sound swap combo, articulation rows with key learn, and per-piece knobs.
 
 - Source: VocalSet (Zenodo 1442513, CC BY 4.0): 20 trained singers, every one singing a e i o u scales
   straight, with vibrato and at pp / f. The builder (`library/build_library.py --download`) reads only the
-  takes it uses out of the 2 GB Zenodo zip by HTTP range requests, finds every stable sung note (YIN), makes
+  takes it uses out of the 2 GB Zenodo zip by HTTP range requests (neighbouring members in one request:
+  ~120 requests, not 2 per file; Zenodo answers a guest's few-thousandth request in an hour with 429, so
+  retries wait, honouring Retry-After), finds every stable sung note (YIN), makes
   one sample per vowel and layer every 3 semitones from the note that needs the least change (TD-PSOLA keeps
   the formants; the plugin transposes at most 1.5 st), loops it (whole periods, 200 ms baked crossfade;
   `loopMatch` < 0.5 is dropped by the plugin) and writes 32 kHz FLAC (112 MB for all 20 singers).
