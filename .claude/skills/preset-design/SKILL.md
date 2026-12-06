@@ -144,7 +144,10 @@ on a ~0.1 Hz LFO), gentle jazz keys and sweeping cinematic strings (REN, KIM), s
 joyful pizzicato (FAZAH & REEM); around it: piano lullabies, a groovy synth bass under a synth + violin line
 (ANSWERED PRAYERS), huge synth leads (RESOLUTE), wailing sax (FREEDOM), drum'n'bass reese, jittery FM, found
 sound (kitchen utensils, wind), spiritual-jazz flute (ASTRAL TRAVELLING). The UI font has no "≠": write her
-debut as "her 2022 debut album" in preset text.
+debut as "her 2022 debut album" in preset text. An artist preset that is one Live instrument plus effects lands on
+top of LIVE's own preset for it (Daughter Water Violin was 0.14 from LIVE - Solo Violin, and QA flags < 0.15): give it
+a second layer (here Tremolo Strings an octave down), its own envelope (a 450 ms swell) and tone, then check its
+nearest neighbour against the whole bank, not only its own category.
 
 Afterglow sources (shape / char): Analog (saw->pulse / PWM), Strings (brightness / 4'), Choir (vowel
 A-E-I-O-U / breath), Glass (FM index / ratio), Tines (bark / tine), Air (breath / pitchedness), Sine

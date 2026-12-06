@@ -143,12 +143,21 @@ def contact_sheet(results, folder, out_png):
     fig, axes = plt.subplots(rows, cols, figsize=(cols * 3.2, rows * 2.0), squeeze=False)
     for ax in axes.flat:
         ax.axis("off")
+    # Each cell is drawn on a small log-frequency x time grid: a full-resolution mesh per preset
+    # (~1M quads) took 14 GB for 254 presets, and a 3 x 2 inch cell can't show more than this anyway.
+    f_grid = np.geomspace(25, 12000, 160)
     for ax, r in zip(axes.flat, results):
         x, sr = sf.read(os.path.join(folder, r["file"]), always_2d=True)
         mono = x.mean(axis=1)
         f, t, s = signal.spectrogram(mono, sr, nperseg=4096, noverlap=3072)
-        keep = (f >= 20) & (f <= 12000)
-        ax.pcolormesh(t, f[keep], 10 * np.log10(s[keep] + 1e-12), shading="auto", vmin=-110, vmax=-20, cmap="magma")
+        s_db = 10 * np.log10(s + 1e-12)
+        s_db = np.array([np.interp(f_grid, f, col) for col in s_db.T]).T
+        step = max(1, int(math.ceil(len(t) / 300)))
+        frames = len(t) // step
+        if frames > 0:
+            t = t[: frames * step].reshape(frames, step).mean(axis=1)
+            s_db = s_db[:, : frames * step].reshape(len(f_grid), frames, step).max(axis=2)
+        ax.pcolormesh(t, f_grid, s_db, shading="auto", vmin=-110, vmax=-20, cmap="magma")
         ax.set_yscale("log")
         ax.set_ylim(25, 12000)
         ax.set_title(r.get("program", r["file"])[:34], fontsize=7)
