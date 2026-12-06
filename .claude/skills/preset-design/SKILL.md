@@ -131,7 +131,13 @@ ladder sweeps from the mod envelope, legato glide solos with delayed vibrato, br
 **Travis Scott** = eerie detuned FM bells, vocal textures, flute leads (sine + pitched air), 16th gates,
 bitcrushed drones, very long dark reverb with shimmer. **Yeezus** = see above: Sync screams, square alarms,
 amp-driven horn stabs, rectified buzz, gated breath. Every preset sets all FX switches explicitly; macros
-stay at 0 in factory presets.
+stay at 0 in factory presets. **Don Toliver** (1.17, from reviews and credits of NITROUS and
+OCTANE, 2026, not by ear) = glossy psychedelic trap-R&B; NITROUS: self-produced on the Orchid chord synth he
+designed with Kevin Parker, Houston rap meets house (Vogue) and hyperpop, pulsating gated saws (Party With The
+Boys), Yeezus-industrial fuzz on a synthesised choir (New Life), short club basses (MSG), glitch (Headache),
+dark drones (War Hero), dark marching brass ($100,000,000), soft strums (Centerstage); OCTANE: syrupy detuned
+layers over strings with gritty guitar through the haze (E85), horn chops, Rosary's strings and sax, nocturnal
+keys, a sugary synth-pop closer (Sweet Home). Keep it apart from TRAVIS SCOTT (eerie bells, flute, drones).
 
 Afterglow sources (shape / char): Analog (saw->pulse / PWM), Strings (brightness / 4'), Choir (vowel
 A-E-I-O-U / breath), Glass (FM index / ratio), Tines (bark / tine), Air (breath / pitchedness), Sine

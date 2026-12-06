@@ -11,11 +11,11 @@ AFTERGLOW: PLAYING IT
   POLY (top right) lets you play chords with any preset, even the mono leads; switch it off to hear
   a lead preset glide and play legato as designed. It stays as you set it when you change presets.
   Pads like held chords and the sustain pedal; leads (mono / legato presets) like overlapping notes.
-  LIVE and PLUCKS presets play real recorded instruments (strings, piano, harps, kalimba, mbira,
-  zither, flute, sax, horns, organ, mallets, chimes). They need the instrument library (about 120 MB):
-  the installer puts it in place, and with the .zip the install script copies the "Afterglow Library"
-  folder. Without it those layers stay silent and the screen says NOT INSTALLED. Play harder for the
-  louder recorded dynamic.
+  LIVE and PLUCKS presets (and others with real strings, horns or sax) play real recorded instruments
+  (strings, piano, harps, kalimba, mbira, zither, flute, sax, horns, organ, mallets, chimes). They need
+  the instrument library (about 120 MB): the installer puts it in place, and with the .zip the install
+  script copies the "Afterglow Library" folder. Without it those layers stay silent and the screen says
+  NOT INSTALLED. Play harder for the louder recorded dynamic.
   ARP (bottom right) plays the notes you hold one at a time, in time with the song; the menu beside
   it sets the speed. The ARPS presets have it on.
   TAPE STOP (top right) slows the sound to a halt like a tape machine powering down, then stays
