@@ -23,7 +23,7 @@ cfg() { python3 -c "import json,sys; d=json.load(open('$QA_JSON')) if __import__
 
 echo "== preset lint"
 if [[ -d "$ROOT/plugins/$PLUGIN/Presets" ]]; then
-    python3 "$ROOT/tools/qa/preset_lint.py" "$HARNESS" "$ROOT/plugins/$PLUGIN/Presets" --categories "$(cfg categories '')"
+    python3 "$ROOT/tools/qa/preset_lint.py" "$HARNESS" "$ROOT/plugins/$PLUGIN/Presets" --categories "$(cfg categories '')" --max-description "$(cfg maxDescription 0)"
 fi
 
 echo "== render all presets"

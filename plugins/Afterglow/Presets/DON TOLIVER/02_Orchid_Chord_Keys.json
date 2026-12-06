@@ -2,7 +2,7 @@
   "name": "Orchid Chord Keys",
   "category": "DON TOLIVER",
   "author": "DEON",
-  "description": "Warm chord keys in the spirit of the Orchid synth he designed with Kevin Parker for NITROUS: soft PWM plucks with a tape warble and a sine shimmer on top. Play chords on the beat.",
+  "description": "Warm chord keys in the spirit of the Orchid synth he designed with Kevin Parker for NITROUS: soft PWM plucks, tape warble and a sine shimmer on top. Play chords.",
   "params": {
     "aOn": true,
     "aSource": "Analog",

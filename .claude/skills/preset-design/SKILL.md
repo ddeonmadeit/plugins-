@@ -33,7 +33,9 @@ close, almost no FX). No two presets may share source + envelope class + registe
 subtle descriptions with "EXTREME:" / "SUBTLE:" so the owner can find them.
 
 Names: evocative, no artist names inside preset names (categories carry the style). Descriptions:
-one sentence of what it is plus how to play it ("overlap notes to slide").
+one sentence of what it is plus how to play it ("overlap notes to slide"). Keep them short enough to show uncut:
+Afterglow's horizon gives two lines (about 182 characters, `maxDescription` in qa.json, checked by preset_lint);
+a longer one ends in "..." and loses its how-to-play tip. Snapshot the preset if it's near the limit.
 
 ## SubGrit engine semantics (reuse for similar synths)
 

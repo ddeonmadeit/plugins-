@@ -22,6 +22,8 @@ def main():
     ap.add_argument("harness")
     ap.add_argument("presets_dir")
     ap.add_argument("--categories", default=None, help="comma-separated allowed categories")
+    ap.add_argument("--max-description", type=int, default=0,
+                    help="longest description the editor shows uncut (qa.json maxDescription; 0 = no limit)")
     args = ap.parse_args()
 
     info = json.loads(subprocess.check_output([args.harness, "param-info"]).decode())
@@ -53,6 +55,10 @@ def main():
         names[name] = rel
         if allowed and data.get("category") not in allowed:
             errors.append("%s: unknown category '%s'" % (rel, data.get("category")))
+        desc = data.get("description", "")
+        if args.max_description and len(desc) > args.max_description:
+            errors.append("%s: description is %d characters; the editor cuts it off after about %d"
+                          % (rel, len(desc), args.max_description))
         for pid, v in data.get("params", {}).items():
             if pid.startswith("perf"):
                 errors.append("%s: '%s' is a performance parameter; presets must not set it" % (rel, pid))
