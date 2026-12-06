@@ -84,8 +84,10 @@ the editor's drawing is replayed on the (virtual) GPU inside the host's process.
 1.2: full-window repaints at 60 Hz with many vector overlays) hit it reproducibly. Override
 `AudioProcessorEditor::wantsLayerBackedView()` to return false: the wrapper then adds the editor with
 `windowRequiresSynchronousCoreGraphicsRendering` and it draws on the CPU. Even so it came back once (Mirage
-1.3, Nov 2026, same code that had passed the day before), so the macOS pluginval step validates a plugin a
-second time when, and only when, the log shows `AppleParavirt` (real Macs never load that driver).
+1.3, Nov 2026, same code that had passed the day before), so the macOS pluginval step validates a plugin
+again when, and only when, the log shows `AppleParavirt` (real Macs never load that driver). By Dec 2026 Mirage
+hit it on the first attempt in most runs and twice in a row once (blocking Afterglow 1.18.0's release),
+so that crash now gets up to three attempts.
 
 ## Linux pluginval: Segmentation fault right after "Fuzz parameters"
 
