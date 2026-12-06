@@ -137,7 +137,14 @@ designed with Kevin Parker, Houston rap meets house (Vogue) and hyperpop, pulsat
 Boys), Yeezus-industrial fuzz on a synthesised choir (New Life), short club basses (MSG), glitch (Headache),
 dark drones (War Hero), dark marching brass ($100,000,000), soft strums (Centerstage); OCTANE: syrupy detuned
 layers over strings with gritty guitar through the haze (E85), horn chops, Rosary's strings and sax, nocturnal
-keys, a sugary synth-pop closer (Sweet Home). Keep it apart from TRAVIS SCOTT (eerie bells, flute, drones).
+keys, a sugary synth-pop closer (Sweet Home). Keep it apart from TRAVIS SCOTT (eerie bells, flute, drones). **Elle Shimada** (1.18, from reviews, the label page and
+interviews, not by ear) = Tokyo-born, Melbourne-based violinist / producer; DAUGHTER WATER (EP, 2026): violin-led
+oceanic chamber jazz ("lover girl jazz"), the violin singing free, ocean waves throughout (Wind noise swelling
+on a ~0.1 Hz LFO), gentle jazz keys and sweeping cinematic strings (REN, KIM), soothing lobby calm (AAKANKSHA),
+joyful pizzicato (FAZAH & REEM); around it: piano lullabies, a groovy synth bass under a synth + violin line
+(ANSWERED PRAYERS), huge synth leads (RESOLUTE), wailing sax (FREEDOM), drum'n'bass reese, jittery FM, found
+sound (kitchen utensils, wind), spiritual-jazz flute (ASTRAL TRAVELLING). The UI font has no "≠": write her
+debut as "her 2022 debut album" in preset text.
 
 Afterglow sources (shape / char): Analog (saw->pulse / PWM), Strings (brightness / 4'), Choir (vowel
 A-E-I-O-U / breath), Glass (FM index / ratio), Tines (bark / tine), Air (breath / pitchedness), Sine
