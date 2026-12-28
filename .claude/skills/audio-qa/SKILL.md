@@ -16,6 +16,8 @@ $H render --program N --out x.wav [--phrase demo|single|slide|chords] [--sr 4800
 $H render --preset-file p.json --set id=value --set id2=value --out x.wav     # no rebuild needed
 $H render-all --outdir qa-out/<Name>/renders                                  # + index.json
 $H stress --seconds 20 [--block 1] [--sr 96000]       # random notes + param jumps + program changes
+$H layouts [--phrase vocal] [--passes 2]              # every bus layout it accepts (Logic: mono, Mono->Stereo)
+$H render --layout mono|mono-stereo|stereo --out x.wav # hear one of them (effects; --mono = mono)
 xvfb-run -a -s "-screen 0 2560x1600x24" $H snapshot --out ui.png [--program N]
 python3 tools/qa/analyze.py <dir> --sheet --target-lufs -9.5 --tolerance 1.5 --similar 0.2
 python3 tools/qa/variety.py <dir> [<older dir>]         # do the presets play like different instruments?
