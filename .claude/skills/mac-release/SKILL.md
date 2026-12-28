@@ -79,9 +79,13 @@ nothing to configure). Each plugin's card uses `plugins/<Name>/site.json` and it
 
 ## Checking CI from the container
 
-No `gh` CLI: use the GitHub MCP tools (`mcp__github__actions_list` / `actions_get` / `get_job_logs`)
-on `ddeonmadeit/plugins-`. After a push, find the run for the branch, wait for it, read failing job logs.
-Fix and push again until every job is green.
+Use `gh api` (REST; GraphQL porcelain such as `gh run list` is refused here) on `ddeonmadeit/plugins-`:
+`actions/runs?branch=<b>&per_page=1` finds the run, `actions/runs/<id>/jobs` its jobs and step states,
+`actions/jobs/<id>/logs` a finished job's log (CRLF on Windows: `tr -d '\r'` before grepping), and
+`check-runs/<job id>/annotations` why a job was cancelled. Logs exist only once a job has ended. Wait with a
+background until-loop, not a foreground sleep. Re-runs, dispatches and the cache list answer 403 from this
+container. After a push, find the run for the branch, wait for it, read failing job logs. Fix and push
+again until every job is green.
 
 ## Releasing
 
@@ -95,7 +99,7 @@ Other triggers (same result): the owner can tap Actions > Build plugins > Run wo
 release = <Name>, or push a `<Name>-v<version>` tag from their own machine. From this container neither
 works: the GitHub integration gets 403 on workflow dispatch and the git proxy drops tag pushes. Plain
 branch pushes are fine, hence the version-bump model.
-3. When the run finishes, verify: `mcp__github__actions_list` shows the run green; the asset URL
+3. When the run finishes, verify: `gh api repos/ddeonmadeit/plugins-/actions/runs/<id>` shows it green; the asset URL
    `https://github.com/ddeonmadeit/plugins-/releases/download/<Name>-v<ver>/<Name>-<ver>-macOS.pkg` (and
    `-Windows.exe`) answers `curl -sI` with 302; https://ddeonmadeit.github.io/plugins-/ shows the version.
 
@@ -103,7 +107,11 @@ If the macOS job is cancelled before any step ran (annotation "The job was not a
 hosted even after multiple attempts": GitHub ran out of macOS runners), nothing is released, and from this
 container a re-run or dispatch gets 403. The release is still due, so the next push to `main` releases it
 (`pick_plugins.sh` adds every plugin whose VERSION has no release): push the next real commit, never an
-empty one. A main run whose `libraries` cache was evicted (7 days unused) rebuilds it first (~1h45).
+empty one. A main run whose `libraries` cache was evicted (7 days unused, or the repo's 10 GB cache limit)
+rebuilds it first (about an hour). A cache saved by a branch run is visible only to that branch, so after
+testing on a branch with a cold cache, main rebuilds the libraries once more. The arm64 Mac pool runs short
+now and then ("Due to capacity constraints ... macOS arm64 runners"); keep `macos-15` anyway: an Intel
+runner would validate only the x86_64 slice, and most users are on Apple Silicon.
 
 The repo is public, so release assets download without a GitHub login. Never delete a release tag that
 users may have linked to; ship a new version instead. Releases made by CI do not trigger other workflows
