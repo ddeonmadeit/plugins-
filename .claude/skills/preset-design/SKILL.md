@@ -151,6 +151,24 @@ top of LIVE's own preset for it (Daughter Water Violin was 0.14 from LIVE - Solo
 a second layer (here Tremolo Strings an octave down), its own envelope (a 450 ms swell) and tone, then check its
 nearest neighbour against the whole bank, not only its own category.
 
+**Ambient** (1.19, AMBIENT) = organic textural soundscapes: no rhythm (pump, arp, synced LFOs off; delays are
+dark washes with wobble), slow motion on a held chord (LFO 2 at 0.02-0.06 Hz on filter / shape / blend), swells of
+1.5-5 s and releases of 6-12 s (struck sources ring by themselves), big dark rooms, and in every preset a recorded
+(Live) layer, breath (Air / Choir) or a weather bed (Wind, Vinyl as rain / leaves); no Analog or Sync. UNIQUE already
+owns the singing bowl, bowed cymbal, wind chimes and water drops, ELLE SHIMADA the air + wind tide: don't redo them.
+Previews play a slow two-chord phrase (`previewPhraseByCategory`; the struck presets get rolled chords plus a sparse
+melody under their own "AMBIENT - Name" keys) at QA-like velocities (~95-100: soft velocities pick quiet
+recordings), and `previewLoudnessByCategory` levels them to -14 LUFS in make_previews.py, since Output only
+matches loudness on QA's mixed phrase. Very slow LFOs run free, so a preset's loudness in `render-all` depends on
+the phase the previous presets left: keep LFO 2's reach on cutoff / shape modest (Cave Choir moved 3 dB). Keep the highs'
+L/R correlation (analyze.py "width") at or above ~0.15 for tonal presets: Width above 1 plus ping-pong pushed some
+below 0 (out of phase in mono); a wind or rain bed sits near 0 by nature, which is fine.
+
+Live layers: Shape picks the dynamic, and the softest recordings can be far quieter than the next: Tremolo
+Strings' pp layer is ~20 dB under its mp (Shape 0.15 vs 0.35), soft upright piano and vibraphone 5-10 dB. For a
+soft timbre without vanishing, go one notch up and darken with the filter; spiky struck presets need glue / tape
+drive to reach the loudness window under the peak cap, not more output gain.
+
 Afterglow sources (shape / char): Analog (saw->pulse / PWM), Strings (brightness / 4'), Choir (vowel
 A-E-I-O-U / breath), Glass (FM index / ratio), Tines (bark / tine), Air (breath / pitchedness), Sine
 (->triangle / octave), Pluck (brightness / ring time 0.35-16 s: harp, harpsichord, nylon), Organ (drawbars

@@ -15,6 +15,7 @@ import glob
 import json
 import os
 import shutil
+import sys
 import subprocess
 import tempfile
 
@@ -23,6 +24,8 @@ import soundfile as sf
 from scipy import signal
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(ROOT, "tools", "qa"))
+from analyze import integrated_lufs  # noqa: E402  (the loudness meter QA uses)
 S16 = 60.0 / 140.0 / 4.0  # one sixteenth at 140 BPM, matches the harness groove phrase
 
 
@@ -95,9 +98,19 @@ def main():
                 subprocess.run([harness, "render", "--program", str(item["index"]), "--phrase", special,
                                 "--out", os.path.join(tmp, item["file"])] + (["--bpm", bpm] if bpm else []),
                                check=True, stdout=subprocess.DEVNULL)
+        # Previews played on a phrase other than QA's are not loudness-matched by the presets' Output gain
+        # (AMBIENT's struck sounds decay between slow chords while its pads hold): such a category can ask
+        # for its previews at one level. Keys as above; never louder than -1 dBTP.
+        level_by_category = qa.get("previewLoudnessByCategory", {})
         entries = []
         for item in index:
             x, sr = sf.read(os.path.join(tmp, item["file"]), always_2d=True)
+            target = level_by_category.get(item["program"], level_by_category.get(item["program"].partition(" - ")[0]))
+            if target is not None:
+                lufs = integrated_lufs(x, sr)
+                peak = np.max(np.abs(signal.resample_poly(x, 4, 1, axis=0)))
+                if lufs > -70 and peak > 0:
+                    x = x * min(10 ** ((target - lufs) / 20), 10 ** (-1 / 20) / peak)
             mix = x
             if backing:
                 mix = x * 0.9 + drums(len(x), sr)
