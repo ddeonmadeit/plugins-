@@ -428,11 +428,12 @@ jobs:
         run: |
           # GitHub's asset server now and then answers with something that is not the zip: retry until it is.
           for i in 1 2 3 4 5; do
+            # Python reads the zip: the Windows image's Git Bash has no unzip any more.
             if curl -fsSL --retry 3 -o pluginval.zip https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_Windows.zip \
-                && unzip -tq pluginval.zip > /dev/null; then break; fi
+                && python3 -c "import sys, zipfile; sys.exit(zipfile.ZipFile(sys.argv[1]).testzip() is not None)" pluginval.zip; then break; fi
             echo "pluginval download $i failed, retrying"; sleep $((i * 5))
           done
-          unzip -q pluginval.zip -d pluginval
+          python3 -c "import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])" pluginval.zip pluginval
           python3 tools/ci/plugin_meta.py > plugins.json
           for p in $PLUGINS; do
             product=$(python3 -c "import json; print({x['target']: x['product'] for x in json.load(open('plugins.json'))}['$p'])")
