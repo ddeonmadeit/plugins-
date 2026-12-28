@@ -17,7 +17,8 @@ plugin listed by `tools/ci/plugin_meta.py` (parsed from each `dd_add_plugin()` c
    `BundleIsRelocatable=false`, then productbuild).
 4. `auval -v aumu|aufx <code> Ddeo` after copying the component to `~/Library/Audio/Plug-Ins/Components`
    and killing `AudioComponentRegistrar`.
-5. pluginval strictness 8 on the VST3. A plugin is validated again (up to three attempts) only when a run died in
+5. pluginval strictness 8 on the VST3 and on the AU (the installed .component: Logic Pro loads only AUs, and the
+   AU wrapper's state, programs and editor view are not the VST3's code path). A bundle is validated again (up to three attempts) only when a run died in
    the runner VM's virtual GPU driver (`Assertion failed ... AppleParavirtCommandBuffer endCurrentChunk`
    during an editor test: the VM's paravirtual Metal driver, which real Macs never load); any other failure
    fails the job. Every push that touches shared code rebuilds Mirage, which hits it on most runs, so a
@@ -163,6 +164,15 @@ quarantine flag, so Gatekeeper never assesses them, and `installer` doesn't eith
   browser under Plug-Ins. Ableton names MIDI 60 "C3" (two octaves below FL's names): the plugins follow the
   host via `dd::noteName()`. Live shows a plug-in's parameters in its device panel only up to 64; above that,
   touching a control in the plug-in window puts it in the automation chooser (or use Configure).
+- Logic Pro (Mac only) loads only the AU and checks every new or updated one by itself when it starts (its own
+  auval run), so: quit Logic, install, reopen. Instruments: Software Instrument track > Instrument slot > AU
+  Instruments > ddeonmadeit; effects: Audio FX slot > Audio Units > ddeonmadeit, with Mono / Mono->Stereo /
+  Stereo versions on a mono track (from the layouts the plugin accepts). A plug-in Logic once found broken
+  stays off until Logic Pro > Settings > Plug-in Manager > select it > "Reset & Rescan Selection". Logic names
+  MIDI 60 "C3" like Ableton (`dd::host()` detects it). Automation: press A, pick the parameter in the track's
+  automation menu, or move the control in Latch / Touch mode (edits are gestures, so Logic records them).
+  Logic bypasses plug-ins with latency above its limit while Low Latency Mode is on (Aircheck: 60 ms).
 - Install text lives in tools/site/template.html, tools/site/release_notes.py, tools/site/install.sh / install.ps1,
   packaging/macos/{README.txt,Install.command}, packaging/windows/{README.txt,installer.iss,Install.ps1} and each
-  plugin's site.json / README.txt: keep FL Studio and Ableton steps side by side, for Mac and Windows.
+  plugin's site.json / README.txt: keep FL Studio and Ableton steps side by side, for Mac and Windows, and Logic's
+  on the Mac (site.json `installTipsMac` holds Mac-only lines; the page and release notes add where to find it).

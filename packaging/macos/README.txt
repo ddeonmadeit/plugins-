@@ -1,5 +1,5 @@
-INSTALLING ON macOS (FL Studio, Ableton Live, Logic, ...)
-=========================================================
+INSTALLING ON macOS (FL Studio, Ableton Live, Logic Pro, ...)
+=============================================================
 
 Quickest, with no macOS warning: one Terminal command
   Open Terminal (Cmd+Space, type Terminal, Return), paste this line and press Return:
@@ -39,12 +39,26 @@ OR, IN ABLETON LIVE
   Contour and Hush: use them in Arrangement View (Session clips have no fixed place
   in the song, so the take can't line up with them).
 
+OR, IN LOGIC PRO
+  Logic loads the Audio Unit (the .component) and checks every new or updated plug-in by
+  itself the next time it starts, so quit Logic before installing and reopen it afterwards.
+  Instruments: make a Software Instrument track, click its Instrument slot >
+    AU Instruments > ddeonmadeit > the plug-in.
+  Effects: click an empty Audio FX slot > Audio Units > ddeonmadeit > the plug-in. On a mono
+    track, choose Mono->Stereo where the menu offers it (Aircheck keeps its doubler and reverb
+    wide that way; Orbit needs it for 3D).
+  Not in the menu? Logic Pro > Settings > Plug-in Manager: select the ddeonmadeit plug-ins and
+    click "Reset & Rescan Selection".
+  Key names follow Logic's piano roll: middle C is "C3", as in Ableton.
+
 AUTOMATING A KNOB
   Right-click any knob, switch or menu in the plug-in (a right-click never moves it).
   FL Studio (VST3): FL's own menu opens; choose "Create automation clip" (or "Link to controller").
     With the AU version, move the knob, then Tools > Last tweaked > Create automation clip.
   Ableton Live: in Arrangement View press A, then pick the control by name in the track's
     automation chooser (or arm Automation and move it while the song plays).
+  Logic Pro: press A to show automation, then pick the control by name in the track's
+    automation menu (or set the track to Latch and move it while the song plays).
 
 CREDITS
   Interface font: Instrument Sans, Copyright 2022 The Instrument Sans Project Authors,

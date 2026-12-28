@@ -8,11 +8,11 @@ KITROOM: KEYS AND SOUNDS
     F#3 Hi-hat closed   G#3 Hi-hat pedal    A#3 Hi-hat open     B1  Hi-hat half open
     C4  Tom 1           A3  Tom 2           G3  Floor tom
     C#4 Crash L         A4  Crash R         D#4 Ride            F4  Ride bell    E4  China
-  Ableton names the same keys two octaves lower (C3 = middle C): kick C1, snare D1, closed hat F#1,
+  Ableton and Logic name the same keys two octaves lower (C3 = middle C): kick C1, snare D1, closed hat F#1,
   toms C2 / A1 / G1, ride D#2, and so on. The plug-in always shows the names your DAW uses.
-  Log drum: C5 to C8 in FL Studio (C3 to C6 in Ableton), sounding three octaves lower, so A5
-  (Ableton: A3) is the classic low A. Overlap two notes to slide; click the log for its controls.
-  Steel drum: C#8 to G10 in FL Studio (C#6 to G8 in Ableton), sounding three octaves lower like a
+  Log drum: C5 to C8 in FL Studio (C3 to C6 in Ableton and Logic), sounding three octaves lower, so A5
+  (Ableton and Logic: A3) is the classic low A. Overlap two notes to slide; click the log for its controls.
+  Steel drum: C#8 to G10 in FL Studio (C#6 to G8 in Ableton and Logic), sounding three octaves lower like a
   tenor pan. With Roll up, holding a note rolls it. Click the pan (front right) for its controls.
   Click any piece in the window to hear it and edit it: swap its sound (any recorded snare, kick,
   tom...), re-learn its key from your keyboard, and set its volume, pan, tuning, decay, mics and Punch

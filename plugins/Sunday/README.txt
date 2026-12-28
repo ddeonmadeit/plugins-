@@ -3,8 +3,8 @@ SUNDAY: PLAYING THE CHOIR
   the .zip, the install script copies the "Sunday Library" folder. Without it the plug-in opens but
   shows "The choir library is not installed".
 
-  Range: about A3 to A6 in FL Studio (A1 to A4 in Ableton). In a Mixed choir the men sing the notes
-  below middle C (C5 in FL Studio, C3 in Ableton) and the women the ones above it; notes outside the
+  Range: about A3 to A6 in FL Studio (A1 to A4 in Ableton and Logic). In a Mixed choir the men sing the notes
+  below middle C (C5 in FL Studio, C3 in Ableton and Logic) and the women the ones above it; notes outside the
   singers' range move an octave. The plug-in always shows the note names your DAW uses.
 
   SING picks what the choir sings: OOH, OH, AH, EH, EE, MM (a closed-mouth hum), or WORDS.

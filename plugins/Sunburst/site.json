@@ -15,15 +15,20 @@
   ],
   "installTips": [
     "The installer also installs the guitar sample library (about 130 MB). With the .zip, its install script copies it for you.",
-    "Play between E3 and D7 in FL Studio (E1 to D5 in Ableton). Mod wheel = palm mute, sustain pedal = let ring, pitch bend = string bend. C2 to E2 (Ableton: C0 to E0) play noises: muted strum, body knock, string mute, fret squeak, pick.",
+    "Play between E3 and D7 in FL Studio (E1 to D5 in Ableton and Logic). Mod wheel = palm mute, sustain pedal = let ring, pitch bend = string bend. C2 to E2 (Ableton and Logic: C0 to E0) play noises: muted strum, body knock, string mute, fret squeak, pick.",
     "TAPE STOP: in FL Studio, right-click the switch > Create automation clip, then draw it on where the beat should stop. In Ableton, click the switch once so it appears in the track's automation chooser, then draw it in Arrangement View. It stays silent until switched off again."
+  ],
+  "installTipsMac": [
+    "TAPE STOP in Logic: press A to show automation, pick Tape Stop in the track's automation menu, then draw it where the beat should stop. It stays silent until switched off again."
   ],
   "previewNote": "on the same 80 BPM part: strummed Em, C and G chords (down and up strokes), then a single-note riff.",
   "whatsNew": {
-    "version": "1.11.2",
+    "version": "1.11.3",
     "items": [
-      "FL Studio: the channel can carry the preset's name instead of just \"Sunburst\". The plugin now tells FL every preset you pick (with its keys or FL's preset arrows), so FL's preset box shows its name; with Options > General settings > Auto name channels on, the Channel Rack button follows it.",
-      "The host's program list now shows plain preset names (the category is still shown in the plugin's own preset keys)."
+      "Works in Logic Pro on Mac: this page and the download's README now say where to find it in Logic and what to do if it's missing. Updating also makes Logic check it again from scratch.",
+      "In Logic, the TAPE STOP switch's tip explains how to automate it there.",
+      "Every build now also tests the Audio Unit, the version Logic loads, as thoroughly as the VST3.",
+      "Nothing changes in FL Studio or Ableton, on Mac or Windows."
     ]
   }
 }

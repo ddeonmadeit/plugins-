@@ -2,7 +2,7 @@ dd_add_plugin(SubGrit
     PRODUCT_NAME "SubGrit"
     PLUGIN_CODE  Sgrt
     KIND         SYNTH
-    VERSION      1.16.2
+    VERSION      1.16.3
     PRESETS_DIR  Presets
     SOURCES
         Source/PluginProcessor.cpp

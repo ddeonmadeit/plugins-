@@ -4,7 +4,8 @@
 
       <Plugin>Harness list
       <Plugin>Harness render  --out x.wav [--program N | --preset-file p.json] [--set id=value ...]
-                              [--phrase demo|single|slide|groove|chords|pads|mixed|guitar|drums|drumvel|vocal] [--sr 48000] [--block 256] [--mono]
+                              [--phrase demo|single|slide|groove|chords|pads|mixed|guitar|drums|drumvel|vocal] [--sr 48000] [--block 256]
+                              [--layout mono|mono-stereo|stereo]   bus layout (--mono = mono); mono-stereo: effects, one in, two out
                               [--input voice.wav]   effects: process this file instead of the test programme
                               [--passes 2]          play the phrase twice on a host timeline, keep the last pass
                                                     (plugins that capture first and play back an edit: Contour)
@@ -14,6 +15,9 @@
       <Plugin>Harness render-all --outdir dir [--phrase demo] [--sr 48000] [--bpm 80]
       <Plugin>Harness snapshot --out ui.png [--program N] [--scale 1] [--phrase vocal] [--hover x,y] [--bench N]   effects: what to play before the picture
       <Plugin>Harness stress  [--seconds 20] [--sr 48000] [--block 128]
+      <Plugin>Harness layouts [--phrase demo] [--program N]   render in every bus layout the plugin accepts (mono, mono-stereo,
+                              stereo: Logic's mono tracks), each twice with opposite junk in output-only channels; fails on
+                              NaN, silence, or output that depends on the junk
       <Plugin>Harness dump-params    current values as preset-style JSON
       <Plugin>Harness param-info     ids, ranges, kinds and choice names (used by tools/qa/preset_lint.py)
       <Plugin>Harness controls       every control in the editor and the parameter it is bound to
@@ -487,6 +491,7 @@ juce::AudioBuffer<float> lyricTestSignal (double sr, double seconds)
 
 juce::File gInputFile;   // --input: an audio file to run through an effect instead of the test programme
 int gPasses = 1;         // --passes 2: play the phrase twice on a host timeline (capture-then-edit plugins: Contour)
+float gJunk = 0.37f;     // what an effect finds in output channels that have no input (a host may leave anything there)
 
 /** Loads --input at the render rate (resampled if needed). */
 juce::AudioBuffer<float> loadInputFile (double sr, double& seconds)
@@ -602,8 +607,12 @@ juce::AudioBuffer<float> renderPhrase (juce::AudioProcessor& proc, const juce::S
             buf.setSize (numBuf, n, false, false, true);
             buf.clear();
             if (isEffect)
+            {
                 for (int ch = 0; ch < numIn; ++ch)
                     buf.copyFrom (ch, 0, input, std::min (ch, 1), pos, n);
+                for (int ch = numIn; ch < numBuf; ++ch)
+                    juce::FloatVectorOperations::fill (buf.getWritePointer (ch), gJunk, n);
+            }
             playHead.sample = pos;
             midi.clear();
             proc.processBlock (buf, midi);
@@ -631,8 +640,12 @@ juce::AudioBuffer<float> renderPhrase (juce::AudioProcessor& proc, const juce::S
         buf.setSize (numBuf, n, false, false, true);
         buf.clear();
         if (isEffect)
+        {
             for (int ch = 0; ch < numIn; ++ch)
                 buf.copyFrom (ch, 0, input, std::min (ch, 1), pos, n);
+            for (int ch = numIn; ch < numBuf; ++ch)
+                juce::FloatVectorOperations::fill (buf.getWritePointer (ch), gJunk, n);
+        }
         playHead.sample = pos;
         while (nextTimed < timed.size() && timed[nextTimed].first < pos + n)
             applySets (proc, juce::StringArray (timed[nextTimed++].second));
@@ -723,6 +736,21 @@ int cmdParamInfo (juce::AudioProcessor& proc)
     return 0;
 }
 
+/** mono, mono-stereo (one in, two out: effects only) or stereo. False if the plugin refuses it. */
+bool setLayout (juce::AudioProcessor& proc, const juce::String& name)
+{
+    const bool hasInput = proc.getBusCount (true) > 0;
+    const auto mono = juce::AudioChannelSet::mono(), stereo = juce::AudioChannelSet::stereo();
+    juce::AudioProcessor::BusesLayout layout;
+    if (name == "mono")             layout.outputBuses.add (mono);
+    else if (name == "stereo")      layout.outputBuses.add (stereo);
+    else if (name == "mono-stereo") { if (! hasInput) return false; layout.outputBuses.add (stereo); }
+    else                            return false;
+    if (hasInput)
+        layout.inputBuses.add (name == "stereo" ? stereo : mono);
+    return proc.setBusesLayout (layout);
+}
+
 int cmdRender (juce::AudioProcessor& proc, const Args& a)
 {
     const double sr = a.get ("--sr", "48000").getDoubleValue();
@@ -732,18 +760,12 @@ int cmdRender (juce::AudioProcessor& proc, const Args& a)
         return 1;
     applySets (proc, a.getAll ("--set"));
 
-    if (a.has ("--mono"))
-    {
-        juce::AudioProcessor::BusesLayout layout;
-        layout.outputBuses.add (juce::AudioChannelSet::mono());
-        if (proc.getBusCount (true) > 0)
-            layout.inputBuses.add (juce::AudioChannelSet::mono());
-        if (! proc.setBusesLayout (layout))
+    if (const auto layout = a.has ("--mono") ? juce::String ("mono") : a.get ("--layout", ""); layout.isNotEmpty())
+        if (! setLayout (proc, layout))
         {
-            std::cerr << "error: plugin rejected a mono layout\n";
+            std::cerr << "error: plugin rejected the " << layout << " layout\n";
             return 1;
         }
-    }
     auto buf = renderPhrase (proc, a.get ("--phrase", "demo"), sr, a.get ("--block", "256").getIntValue(), a.get ("--bpm", "0").getDoubleValue(),
                              a.getAll ("--at"));
     const juce::File out (a.get ("--out", "render.wav"));
@@ -1203,6 +1225,69 @@ int cmdAutomation (juce::AudioProcessor& proc, const Args& args)
     return failures.isEmpty() ? 0 : 2;
 }
 
+int cmdLayouts (juce::AudioProcessor& proc, const Args& a)
+{
+    // Logic puts plugins on mono tracks (mono, or "Mono->Stereo" for an effect that takes one channel in and
+    // gives two out); FL Studio and Ableton always use stereo. Every layout the plugin accepts must play.
+    if (a.has ("--program"))
+        proc.setCurrentProgram (a.get ("--program").getIntValue());
+    const auto original = proc.getBusesLayout();
+    const auto phraseName = a.get ("--phrase", "demo");
+    int failures = 0, tried = 0;
+    for (auto name : { "mono", "mono-stereo", "stereo" })
+    {
+        if (! setLayout (proc, name))
+            continue;
+        ++tried;
+        const bool outputOnly = proc.getTotalNumOutputChannels() > proc.getTotalNumInputChannels()
+                                && proc.getTotalNumInputChannels() > 0;
+        gJunk = 0.37f;
+        const auto first = renderPhrase (proc, phraseName, 48000.0);
+        int bad = 0;
+        for (int ch = 0; ch < first.getNumChannels(); ++ch)
+            for (int i = 0; i < first.getNumSamples(); ++i)
+                bad += std::isfinite (first.getSample (ch, i)) ? 0 : 1;
+        const float peak = bad > 0 ? 0.0f : first.getMagnitude (0, first.getNumSamples());
+        juce::String verdict = "ok";
+        if (bad > 0)
+            verdict = juce::String (bad) + " non-finite samples";
+        else if (peak < juce::Decibels::decibelsToGain (-60.0f))
+            verdict = "silent";
+        else if (outputOnly)
+        {
+            // Same input, opposite junk in the output-only channel: what comes out must not change. Rendered
+            // twice with the same junk first, so a plugin that randomises its sound isn't mistaken for one that
+            // reads the junk.
+            const auto again = renderPhrase (proc, phraseName, 48000.0);
+            gJunk = -0.37f;
+            const auto flipped = renderPhrase (proc, phraseName, 48000.0);
+            gJunk = 0.37f;
+            float noise = 0.0f, diff = 0.0f;
+            for (int ch = 0; ch < first.getNumChannels(); ++ch)
+                for (int i = 0; i < first.getNumSamples(); ++i)
+                {
+                    noise = std::max (noise, std::abs (first.getSample (ch, i) - again.getSample (ch, i)));
+                    diff = std::max (diff, std::abs (first.getSample (ch, i) - flipped.getSample (ch, i)));
+                }
+            if (diff > std::max (1.0e-4f, 4.0f * noise))
+                verdict = "output depends on the junk in its output-only channel (off by up to "
+                          + juce::String (juce::Decibels::gainToDecibels (diff), 1) + " dBFS)";
+        }
+        if (verdict != "ok")
+            ++failures;
+        std::cout << "layout " << juce::String (name).paddedRight (' ', 12) << " in " << proc.getTotalNumInputChannels()
+                  << " out " << proc.getTotalNumOutputChannels() << "  peak "
+                  << juce::String (juce::Decibels::gainToDecibels (peak), 1) << " dBFS  " << verdict << "\n";
+    }
+    juce::ignoreUnused (proc.setBusesLayout (original));
+    if (tried == 0)
+    {
+        std::cout << "layouts: the plugin accepts none of mono, mono-stereo, stereo\n";
+        return 1;
+    }
+    return failures > 0 ? 1 : 0;
+}
+
 int cmdStress (juce::AudioProcessor& proc, const Args& a)
 {
     const double sr = a.get ("--sr", "48000").getDoubleValue();
@@ -1350,6 +1435,7 @@ int main (int argc, char* argv[])
     else if (cmd == "render-all")  rc = cmdRenderAll (*proc, a);
     else if (cmd == "snapshot")    rc = cmdSnapshot (*proc, a);
     else if (cmd == "stress")      rc = cmdStress (*proc, a);
+    else if (cmd == "layouts")     rc = cmdLayouts (*proc, a);
     else if (cmd == "controls")    rc = cmdControls (*proc);
     else if (cmd == "automation")  rc = cmdAutomation (*proc, a);
     else

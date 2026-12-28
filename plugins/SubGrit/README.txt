@@ -1,7 +1,7 @@
 PLAYING 808s
   Notes play at their real pitch, so the deep range is low on the keyboard:
-  the classic 808 range (about 33-65 Hz) is C2-C3 in FL Studio's piano roll, C0-C1 in Ableton's
-  (Ableton numbers octaves two lower; the plug-in shows notes the way your DAW names them).
+  the classic 808 range (about 33-65 Hz) is C2-C3 in FL Studio's piano roll, C0-C1 in Ableton's and Logic's
+  (they number octaves two lower; the plug-in shows notes the way your DAW names them).
   Use the OCTAVE knob in the VOICE section to shift if you prefer to play higher.
   Overlap notes to slide on presets with glide; leave gaps for clean re-hits.
   POLY (top right) plays chords with any preset; switch it off for mono 808 slides and glides.

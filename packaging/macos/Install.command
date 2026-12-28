@@ -42,3 +42,6 @@ echo "Done. In FL Studio: Options > Manage plugins > Find more plugins (or Start
 echo "then find the plug-in under Generators or Effects."
 echo "In Ableton Live: Settings > Plug-Ins, turn on Use Audio Units and Use VST3 Plug-In"
 echo "System Folders, then click Rescan; it appears in the browser under Plug-Ins."
+echo "In Logic Pro: quit and reopen Logic (it checks new plug-ins as it starts); instruments are in"
+echo "the Instrument slot > AU Instruments > ddeonmadeit, effects in an Audio FX slot > Audio Units >"
+echo "ddeonmadeit. Not listed? Logic Pro > Settings > Plug-in Manager > Reset & Rescan Selection."

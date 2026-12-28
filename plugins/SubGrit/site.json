@@ -14,13 +14,14 @@
     "Favourites: star the presets you love and browse just those; your stars survive updates"
   ],
   "installTips": [
-    "Notes play at real pitch: the classic 808 range is C2–C3 in FL Studio's piano roll, C0–C1 in Ableton's (or use the Octave knob)."
+    "Notes play at real pitch: the classic 808 range is C2–C3 in FL Studio's piano roll, C0–C1 in Ableton's and Logic's (or use the Octave knob)."
   ],
   "whatsNew": {
-    "version": "1.16.2",
+    "version": "1.16.3",
     "items": [
-      "FL Studio: the channel can carry the preset's name instead of just \"SubGrit\". The plugin now tells FL every preset you pick (with its keys or FL's preset arrows), so FL's preset box shows its name; with Options > General settings > Auto name channels on, the Channel Rack button follows it.",
-      "The host's program list now shows plain preset names (the category is still shown in the plugin's own preset keys)."
+      "Works in Logic Pro on Mac: this page and the download's README now say where to find it in Logic and what to do if it's missing. Updating also makes Logic check it again from scratch. Key names follow Logic's piano roll (C3 = middle C, like Ableton).",
+      "Every build now also tests the Audio Unit, the version Logic loads, as thoroughly as the VST3.",
+      "Nothing changes in FL Studio or Ableton, on Mac or Windows."
     ]
   }
 }

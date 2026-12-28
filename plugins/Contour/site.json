@@ -19,12 +19,16 @@
     "Optional, to print the edit as audio: PRINT, then drag DRAG OUT into the playlist and drop it at bar 1 (the file starts at the song's beginning, so it lines up).",
     "In Ableton, work in Arrangement View (Session clips have no fixed place in the song, so the take can't line up with them). To print, drop DRAG OUT on an audio track at 1.1.1 and switch the clip's Warp off."
   ],
+  "installTipsMac": [
+    "In Logic, put Contour in the first Audio FX slot of the vocal track, play the part, then stop. To print, drop DRAG OUT on an audio track at bar 1."
+  ],
   "previewNote": "on a synthetic sung test phrase (slightly off pitch on purpose), captured and played back through each correction style.",
   "whatsNew": {
-    "version": "1.4.1",
+    "version": "1.4.2",
     "items": [
-      "Now on Windows: a 64-bit VST3 for FL Studio and Ableton Live on Windows 10 and 11, with an installer, a zip, and a one-line PowerShell command that installs or updates it.",
-      "On Mac nothing changes: this is the same plugin as 1.4.0, so there's no need to update."
+      "Works in Logic Pro on Mac: this page and the download's README now say where to find it in Logic and what to do if it's missing. Updating also makes Logic check it again from scratch.",
+      "Every build now also tests the Audio Unit, the version Logic loads, as thoroughly as the VST3.",
+      "Nothing changes in FL Studio or Ableton, on Mac or Windows."
     ]
   }
 }

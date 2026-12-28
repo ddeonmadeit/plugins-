@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ddeonmadeit plugins</title>
-<meta name="description" content="Free VST3 and AU plugins for macOS and Windows, for FL Studio and Ableton Live.">
+<meta name="description" content="Free VST3 and AU plugins for macOS and Windows, for FL Studio, Ableton Live and Logic Pro.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -110,7 +110,7 @@ footer { margin-top: 48px; color: var(--dim); font-size: 13px; display: grid; ga
   <header class="site">
     <p class="eyebrow">ddeonmadeit</p>
     <h1>PLUGINS</h1>
-    <p class="lede">Free instruments and effects for <b>Windows</b> (64-bit, VST3) and <b>macOS</b> (Apple Silicon and Intel, VST3 + AU), for FL Studio and Ableton Live (and any DAW that loads VST3 or AU). Every download link on this page always points at the newest release.</p>
+    <p class="lede">Free instruments and effects for <b>Windows</b> (64-bit, VST3) and <b>macOS</b> (Apple Silicon and Intel, VST3 + AU), for FL Studio, Ableton Live and Logic Pro (Mac; it loads the AU) and any DAW that loads VST3 or AU. Every download link on this page always points at the newest release.</p>
     <div class="os-switch" role="group" aria-label="Show downloads for">
       <span>Downloads for</span>
       <button class="chip" type="button" data-os="win" aria-pressed="false">Windows</button>
@@ -124,7 +124,7 @@ footer { margin-top: 48px; color: var(--dim); font-size: 13px; display: grid; ga
   </section>
   <section class="quick only-mac" id="quick" aria-labelledby="quick-h" hidden>
     <h2 id="quick-h">Install without the macOS warning</h2>
-    <p>Open <b>Terminal</b> (press <b>⌘ Space</b>, type <b>Terminal</b>, press Return), paste this line and press Return. It installs every plugin, or updates the ones you already have, and macOS won't say <b>“Apple could not verify…”</b>. When it asks for your Mac password, type it and press Return (nothing shows while you type).</p>
+    <p>Open <b>Terminal</b> (press <b>⌘ Space</b>, type <b>Terminal</b>, press Return), paste this line and press Return. It installs every plugin, or updates the ones you already have, and macOS won't say <b>“Apple could not verify…”</b>. When it asks for your Mac password, type it and press Return (nothing shows while you type). Quit FL Studio, Ableton Live or Logic Pro first and reopen it afterwards: Logic checks the new plugins as it starts.</p>
     <div class="cmd" id="cmd-all"></div>
   </section>
   <main id="plugins"></main>
@@ -224,18 +224,26 @@ function installSteps(p) {
 
   const ableton = "Ableton Live: Settings (⌘,) → Plug-Ins: turn on Use Audio Units and Use VST3 Plug-In System Folders, then click Rescan. "
     + p.product + " appears in the browser under Plug-Ins (ddeonmadeit folder); drag it onto " + track;
+  // Logic Pro loads only Audio Units, and checks every new or updated one by itself as it starts.
+  const logic = (p.kind === "SYNTH"
+      ? "Logic Pro: open Logic (it checks new plugins as it starts), make a Software Instrument track and click its Instrument slot → AU Instruments → ddeonmadeit → " + p.product + "."
+      : "Logic Pro: open Logic (it checks new plugins as it starts) and click an empty Audio FX slot on a track → Audio Units → ddeonmadeit → " + p.product + ". On a mono track, pick Mono→Stereo where the menu offers it.")
+    + " Not in the menu? Logic Pro → Settings → Plug-in Manager: select the ddeonmadeit plugins and click Reset & Rescan Selection.";
   const mac = p.release && !p.release.notarized ? [
     "Easiest, with no macOS warning: open Terminal, paste the command under the download button, press Return and type your Mac password when asked.",
     "Or download the .pkg and double-click it. macOS says “Apple could not verify…” the first time: click Done, open System Settings → Privacy & Security, click Open Anyway, then run the .pkg again.",
     where,
     ableton,
+    logic,
   ] : [
     "Download the .pkg and double-click it.",
     where,
     ableton,
+    logic,
   ];
   mac.push(...(p.installTips || []));
-  mac.push("Updating from an older version: quit your DAW, run the new .pkg (it replaces the old version), then reopen. Your projects keep all their settings and the new presets appear in the plugin's preset menu. If Ableton still shows the old version, click Rescan in Settings → Plug-Ins.");
+  mac.push(...(p.installTipsMac || []));
+  mac.push("Updating from an older version: quit your DAW, run the new .pkg (it replaces the old version), then reopen. Your projects keep all their settings and the new presets appear in the plugin's preset menu. If Ableton still shows the old version, click Rescan in Settings → Plug-Ins; Logic checks the new version by itself when it opens.");
   const macAlt = el("li");
   macAlt.innerHTML = "No admin password? Download the .zip, unzip it, and run <code>bash ~/Downloads/" + p.product + "-*-macOS/Install.command</code> in Terminal.";
 
@@ -255,7 +263,7 @@ function installSteps(p) {
 
   const frag = document.createDocumentFragment();
   frag.append(list("How to install on Windows (FL Studio, Ableton Live)", "only-win", win, winAlt),
-              list("How to install on Mac (FL Studio, Ableton Live)", "only-mac", mac, macAlt));
+              list("How to install on Mac (FL Studio, Ableton Live, Logic Pro)", "only-mac", mac, macAlt));
   return frag;
 }
 

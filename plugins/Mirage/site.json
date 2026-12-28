@@ -18,12 +18,16 @@
     "Detach the plugin window (the arrow menu at the top left of the plugin window > Detached), then drag its bottom-right corner to stretch it under the playlist. It keeps its size in the project.",
     "Pick a look from the selector in the middle of the top bar (click the name for the list, or the arrows to step). SCENE and STYLE next to DEON mix any scene with any style, the glowing dot opens the colour wheel, and the CONTROL dials change the rest (you can automate them too)."
   ],
+  "installTipsMac": [
+    "In Logic, put Mirage in an Audio FX slot on the Stereo Out channel so it sees the whole song, then drag the plugin window's bottom-right corner to stretch it."
+  ],
   "previewNote": "Mirage does not change the sound; the preview is the test programme passing through.",
   "whatsNew": {
-    "version": "1.4.1",
+    "version": "1.4.2",
     "items": [
-      "Now on Windows: a 64-bit VST3 for FL Studio and Ableton Live on Windows 10 and 11, with an installer, a zip, and a one-line PowerShell command that installs or updates it.",
-      "On Mac nothing changes: this is the same plugin as 1.4.0, so there's no need to update."
+      "Works in Logic Pro on Mac: this page and the download's README now say where to find it in Logic and what to do if it's missing. Updating also makes Logic check it again from scratch.",
+      "Every build now also tests the Audio Unit, the version Logic loads, as thoroughly as the VST3.",
+      "Nothing changes in FL Studio or Ableton, on Mac or Windows."
     ]
   }
 }

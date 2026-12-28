@@ -22,6 +22,12 @@ ableton = ("Ableton Live: Settings (Cmd+,) → Plug-Ins: turn on **Use Audio Uni
            "**Rescan**. %s appears in the browser under Plug-Ins (ddeonmadeit folder); drag it onto %s."
            % (meta["product"], "a MIDI track" if meta["kind"] == "SYNTH" else "a track"))
 
+logic = (("Logic Pro: reopen Logic (it checks new plug-ins as it starts), make a Software Instrument track and click its "
+          "Instrument slot → AU Instruments → ddeonmadeit → %s." if meta["kind"] == "SYNTH" else
+          "Logic Pro: reopen Logic (it checks new plug-ins as it starts) and click an empty Audio FX slot → Audio Units → "
+          "ddeonmadeit → %s. On a mono track, pick Mono→Stereo where the menu offers it.") % meta["product"]
+         + " Not in the menu? Logic Pro → Settings → Plug-in Manager → **Reset & Rescan Selection**.")
+
 lines = ["**%s**: %s" % (meta["product"], site.get("tagline", "")), "", site.get("description", ""), ""]
 new = site.get("whatsNew") or {}
 if new.get("version") == version and new.get("items"):
@@ -56,6 +62,7 @@ if notarized:
         "1. Download **%s-%s-macOS.pkg** below and double-click it." % (plugin, version),
         "2. FL Studio: Options → Manage plugins → **Find more plugins**. %s appears under %s." % (meta["product"], where),
         "3. " + ableton,
+        "4. " + logic,
     ]
 else:
     lines += [
@@ -71,16 +78,18 @@ else:
         "Then in FL Studio: Options → Manage plugins → **Find more plugins**. %s appears under %s." % (meta["product"], where),
         "",
         "Or in " + ableton,
+        "",
+        "Or in " + logic,
     ]
 lines += [
     "",
     "No admin password? Use the .zip: unzip it and run `bash ~/Downloads/%s-%s-macOS/Install.command` in Terminal." % (plugin, version),
     "",
     "**Updating from an older version:** quit your DAW, run the new installer (it replaces the old version), then reopen. "
-    "Projects keep all their settings; FL Studio needs no rescan (in Ableton, click Rescan if it still shows the old version).",
+    "Projects keep all their settings; FL Studio and Logic need no rescan (in Ableton, click Rescan if it still shows the old version).",
     "",
 ]
-for t in site.get("installTips", []):
+for t in site.get("installTips", []) + site.get("installTipsMac", []):
     lines.append("- " + t)
 lines += [
     "",

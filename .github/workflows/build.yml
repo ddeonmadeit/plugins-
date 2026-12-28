@@ -271,7 +271,7 @@ jobs:
             auval -v "$type" "$code" "$manu"
           done < au_list.txt
 
-      - name: Validate VST3 (pluginval)
+      - name: Validate VST3 and AU (pluginval)
         if: env.PLUGINS != ''
         run: |
           # GitHub's asset server now and then answers with something that is not the zip: retry until it is.
@@ -283,23 +283,28 @@ jobs:
           unzip -q pluginval.zip -d pluginval
           for p in $PLUGINS; do
             product=$(python3 -c "import json; print({x['target']: x['product'] for x in json.load(open('dist/plugins.json'))}['$p'])")
-            for attempt in 1 2 3; do
-              set +e
-              pluginval/pluginval.app/Contents/MacOS/pluginval --strictness-level 8 --validate-in-process \
-                --timeout-ms 600000 --validate "build/plugins/$p/${p}_artefacts/Release/VST3/$product.vst3" 2>&1 | tee pluginval.log
-              status=${PIPESTATUS[0]}
-              set -e
-              [ "$status" -eq 0 ] && break
-              # The runner VM's virtual GPU driver now and then asserts while an editor draws
-              # ("AppleParavirtCommandBuffer endCurrentChunk"): that is the VM, not the plugin, and real Macs
-              # never load that driver. Mirage's editor (a full software image every frame) hits it on most
-              # runs, twice in a row now and then, so that crash alone gets up to three attempts; any other
-              # failure fails the job at once.
-              if [ "$attempt" -lt 3 ] && grep -q "AppleParavirt" pluginval.log; then
-                echo "::warning::$p: the runner's virtual GPU driver crashed under pluginval; validating once more"
-                continue
-              fi
-              exit "$status"
+            # The AU too, as installed by the auval step: it is the only format Logic Pro loads, and its
+            # wrapper (state, programs, automation, editor view) is a different code path from the VST3's.
+            for bundle in "build/plugins/$p/${p}_artefacts/Release/VST3/$product.vst3" \
+                          "$HOME/Library/Audio/Plug-Ins/Components/$product.component"; do
+              for attempt in 1 2 3; do
+                set +e
+                pluginval/pluginval.app/Contents/MacOS/pluginval --strictness-level 8 --validate-in-process \
+                  --timeout-ms 600000 --validate "$bundle" 2>&1 | tee pluginval.log
+                status=${PIPESTATUS[0]}
+                set -e
+                [ "$status" -eq 0 ] && break
+                # The runner VM's virtual GPU driver now and then asserts while an editor draws
+                # ("AppleParavirtCommandBuffer endCurrentChunk"): that is the VM, not the plugin, and real Macs
+                # never load that driver. Mirage's editor (a full software image every frame) hits it on most
+                # runs, twice in a row now and then, so that crash alone gets up to three attempts; any other
+                # failure fails the job at once.
+                if [ "$attempt" -lt 3 ] && grep -q "AppleParavirt" pluginval.log; then
+                  echo "::warning::$p ($(basename "$bundle")): the runner's virtual GPU driver crashed under pluginval; validating once more"
+                  continue
+                fi
+                exit "$status"
+              done
             done
           done
 

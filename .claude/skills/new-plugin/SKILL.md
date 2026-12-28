@@ -58,8 +58,12 @@ Reuse `modules/dd_dsp` before writing anything new; add genuinely reusable piece
   a crossover (it smears transients).
 - Use `dd::Clipper` last before output gain; DC-block before and after it.
 - Sanitize: if a chunk produces NaN/Inf, zero it and reset all state (see SubGrit).
+- Bus layouts (Logic Pro records on mono tracks): instruments accept mono and stereo out; effects accept mono ->
+  mono and stereo -> stereo, plus mono -> stereo if they have anything stereo (doubler, reverb, panning: see
+  Aircheck's `isBusesLayoutSupported` / `processBlock`). With one input and two outputs, copy channel 0 into
+  channel 1 first (the host leaves junk there); with one output, run the stereo chain and fold it down.
 
-Check: `$H stress` clean, `$H render` sounds right in `analyze.py`.
+Check: `$H stress` clean, `$H render` sounds right in `analyze.py`, `$H layouts` ok in every layout.
 
 ## 4. UI
 

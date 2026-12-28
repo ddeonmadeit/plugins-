@@ -118,6 +118,8 @@ __RELEASES__
     echo "Done. If your DAW is open, restart it."
     echo "  FL Studio: new plug-ins appear after Options > Manage plugins > Find more plugins."
     echo "  Ableton Live: Settings > Plug-Ins, turn on Use Audio Units and Use VST3 Plug-In System Folders, click Rescan."
+    echo "  Logic Pro: checks new plug-ins as it starts. Instruments: Instrument slot > AU Instruments > ddeonmadeit;"
+    echo "    effects: Audio FX slot > Audio Units > ddeonmadeit. Not listed? Settings > Plug-in Manager > Reset & Rescan Selection."
 }
 
 installed_version ()

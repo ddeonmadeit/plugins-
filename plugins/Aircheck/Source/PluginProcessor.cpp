@@ -38,10 +38,11 @@ AircheckProcessor::AircheckProcessor()
 
 bool AircheckProcessor::isBusesLayoutSupported (const BusesLayout& layouts) const
 {
-    const auto out = layouts.getMainOutputChannelSet();
-    if (layouts.getMainInputChannelSet() != out)
-        return false;
-    return out == juce::AudioChannelSet::stereo() || out == juce::AudioChannelSet::mono();
+    // Mono -> stereo too: Logic records vocals on mono tracks, and only a plugin that takes one channel in
+    // and gives two out keeps the doubler, chorus and reverb wide there ("Mono->Stereo" in its menu).
+    const auto in = layouts.getMainInputChannelSet(), out = layouts.getMainOutputChannelSet();
+    const auto mono = juce::AudioChannelSet::mono(), stereo = juce::AudioChannelSet::stereo();
+    return (in == mono && (out == mono || out == stereo)) || (in == stereo && out == stereo);
 }
 
 void AircheckProcessor::prepareToPlay (double sampleRate, int)
@@ -170,6 +171,10 @@ void AircheckProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::Mi
     mixSm.setTargetValue (params.get (P::mix));
     tuneMixSm.setTargetValue (pitchActive ? 1.0f : 0.0f);
 
+    // One voice in, two out: the right channel holds whatever the host left there, so it gets the voice too.
+    if (getTotalNumInputChannels() == 1 && numCh > 1)
+        buffer.copyFrom (1, 0, buffer, 0, 0, numSamples);
+
     for (int pos = 0; pos < numSamples; pos += kChunk)
     {
         const int n = std::min (kChunk, numSamples - pos);
@@ -177,9 +182,14 @@ void AircheckProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::Mi
             processChunk (buffer.getWritePointer (0) + pos, buffer.getWritePointer (1) + pos, n);
         else
         {
+            // Mono out: the chain runs in stereo, then both sides fold down, so a mono track still hears the
+            // doubler's other voice and the reverb's other side (identical sides come out unchanged).
             std::array<float, kChunk> scratch {};
-            std::copy (buffer.getReadPointer (0) + pos, buffer.getReadPointer (0) + pos + n, scratch.begin());
-            processChunk (buffer.getWritePointer (0) + pos, scratch.data(), n);
+            auto* L = buffer.getWritePointer (0) + pos;
+            std::copy (L, L + n, scratch.begin());
+            processChunk (L, scratch.data(), n);
+            for (int i = 0; i < n; ++i)
+                L[i] = 0.5f * (L[i] + scratch[(size_t) i]);
         }
     }
     for (int ch = 2; ch < numCh; ++ch)

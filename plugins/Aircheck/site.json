@@ -20,12 +20,17 @@
     "For a higher or lower voice use Pitch Shift: leave Formant at 0 and you still sound like you (turn Formant up with it only if you want the chipmunk). The PITCHED presets, including justend, start from there.",
     "It delays the sound by about 60 ms so the pitch correction and Pitch Shift can look ahead; FL Studio and Ableton compensate automatically. To sing through it live, use a separate low-latency monitor."
   ],
+  "installTipsMac": [
+    "In Logic, put Aircheck in the first Audio FX slot of the vocal track. On a mono vocal track choose Mono→Stereo from its menu, so the doubler, chorus and reverb stay wide.",
+    "Logic compensates its 60 ms too, but while you record with Low Latency Mode on (Logic's clock button) it bypasses Aircheck: sing with it off, or monitor without Aircheck and hear it on playback."
+  ],
   "previewNote": "on a synthetic sung test phrase (slightly off pitch on purpose), so you hear the chain and the correction, not a real singer.",
   "whatsNew": {
-    "version": "1.8.1",
+    "version": "1.9.0",
     "items": [
-      "Now on Windows: a 64-bit VST3 for FL Studio and Ableton Live on Windows 10 and 11, with an installer, a zip, and a one-line PowerShell command that installs or updates it.",
-      "On Mac nothing changes: this is the same plugin as 1.8.0, so there's no need to update."
+      "Logic Pro: on a mono vocal track Aircheck now has a Mono→Stereo version, so the doubler, chorus and reverb stay wide. On a plain mono insert, both sides of those effects now fold into the mono output instead of one side being lost.",
+      "Works in Logic Pro on Mac: this page and the download's README now say where to find it in Logic and what to do if it's missing. Updating also makes Logic check it again from scratch.",
+      "Every build now also tests the Audio Unit, the version Logic loads, as thoroughly as the VST3."
     ]
   }
 }

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Full offline QA for one plugin: preset lint -> render every preset -> objective analysis ->
-# randomized stress test -> UI snapshot -> automation from the editor -> (optional) pluginval.
+# randomized stress test -> bus layouts -> UI snapshot -> automation from the editor -> (optional) pluginval.
 #
 #   tools/qa/run_qa.sh SubGrit                 # uses ./build, writes qa-out/SubGrit/
 #   BUILD_DIR=build-ci PLUGINVAL=/path/to/pluginval tools/qa/run_qa.sh SubGrit
@@ -43,6 +43,9 @@ P="--passes $(cfg passes 1)"
 "$HARNESS" stress --seconds 20 $P | tee "$OUT/stress.txt"
 "$HARNESS" stress --seconds 5 --block 1 $P | tee -a "$OUT/stress.txt"
 "$HARNESS" stress --seconds 5 --sr 96000 --block 1024 $P | tee -a "$OUT/stress.txt"
+
+echo "== bus layouts (Logic's mono and Mono->Stereo tracks)"
+"$HARNESS" layouts --phrase "$(cfg phrase demo)" $P | tee "$OUT/layouts.txt"
 
 echo "== UI snapshot"
 if command -v xvfb-run > /dev/null; then

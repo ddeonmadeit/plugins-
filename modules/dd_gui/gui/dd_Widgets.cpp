@@ -494,8 +494,11 @@ void LampSwitch::mouseDown (const juce::MouseEvent& e)
 TapeStopControl::TapeStopControl (juce::AudioProcessorValueTreeState& state, const juce::String& switchId, const juce::String& timeId)
     : lamp (*state.getParameter (switchId), "Tape Stop", sunset::red)
 {
-    const auto howToAutomate = dd::host().ableton
+    const auto& h = dd::host();
+    const juce::String howToAutomate = h.ableton
         ? "In Ableton, click it once so it appears in the track's automation chooser, then draw it in Arrangement View where the beat should stop."
+        : h.shortName == "Logic"
+        ? "In Logic, press A to show automation, pick Tape Stop in the track's automation menu, then draw it where the beat should stop."
         : "In FL Studio, right-click it > Create automation clip to drop it at the end of a beat.";
     lamp.setTooltip (juce::String ("Tape stop: the sound slows down to a halt like a tape machine powering off, and stays silent "
                                    "until you switch it off again. ") + howToAutomate);

@@ -23,15 +23,20 @@
     "Every macro's centre position is the preset as designed: double-click a knob, or the sun, to go back to it.",
     "ARP (bottom right) arpeggiates whatever you hold; the menu beside it sets the speed. The ARPS presets have it on.",
     "Pump, gate, delay and synced LFOs follow the DAW's tempo (FL Studio, Ableton, ...).",
-    "Guitar presets: play chords as voicings within one or two octaves (like a real neck), around C2-C5 in FL Studio's piano roll (C0-C3 in Ableton's); the POLY switch must be on for chords.",
+    "Guitar presets: play chords as voicings within one or two octaves (like a real neck), around C2-C5 in FL Studio's piano roll (C0-C3 in Ableton's and Logic's); the POLY switch must be on for chords.",
     "TAPE STOP: in FL Studio, right-click the switch > Create automation clip, then draw it on where the beat should stop. In Ableton, click the switch once so it appears in the track's automation chooser, then draw it in Arrangement View. It stays silent until switched off again."
+  ],
+  "installTipsMac": [
+    "TAPE STOP in Logic: press A to show automation, pick Tape Stop in the track's automation menu, then draw it where the beat should stop. It stays silent until switched off again."
   ],
   "previewNote": "on the same 120 BPM phrase: a held Dm9, an arpeggio over Bb, Fmaj7 stabs, then a legato melody. GUITAR presets play strummed Em, C and G chords at 80 BPM and a riff.",
   "whatsNew": {
-    "version": "1.18.0",
+    "version": "1.18.1",
     "items": [
-      "ELLE SHIMADA: a new category of 17 presets after the violinist and producer, led by her EP DAUGHTER WATER (2026): a real violin by the shore, sweeping strings, jazz keys, harp, pizzicato, ocean waves, a soft choir and vibes, plus the groovy bass, synth leads, sax, drum'n'bass reese and spiritual-jazz flute of LULLABY FOR THE RIVER IN MY BODY and her earlier records.",
-      "Every earlier preset keeps its place, so your projects open exactly as before."
+      "Works in Logic Pro on Mac: this page and the download's README now say where to find it in Logic and what to do if it's missing. Updating also makes Logic check it again from scratch.",
+      "In Logic, the TAPE STOP switch's tip explains how to automate it there.",
+      "Every build now also tests the Audio Unit, the version Logic loads, as thoroughly as the VST3.",
+      "Nothing changes in FL Studio or Ableton, on Mac or Windows."
     ]
   }
 }
