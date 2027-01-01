@@ -26,6 +26,7 @@ struct LayerParams
     float pan = 0.0f;
     float drift = 0.2f;
     const LiveInstrument* live = nullptr;   // Live source: the layer's recorded instrument (null while loading)
+    float dynamics = -1.0f;     // Live source: the mod wheel (0..1) once it has moved, else -1 (velocity picks)
 };
 
 /**
@@ -48,6 +49,10 @@ struct LayerParams
                dynamic layer the velocity asks for, played in tune and looped where it sustains. shape = which
                recorded dynamic (0 softest .. 0.5 follows velocity .. 1 hardest), char = start into the note
                past its attack (0 natural .. 1 a soft swell for pads). Unison is not used.
+               Once the mod wheel moves, it plays the dynamics of held notes that sustain: the two nearest
+               recorded layers crossfade (pp -> ff is a change of tone, not just of level). A legato note
+               (Legato mode) moves to the new note's own recording: the old one fades out while the new one
+               fades in past its attack, both following the glide, like a slurred bow change.
 */
 class Layer
 {
@@ -75,10 +80,13 @@ public:
         configured = -1;
     }
 
-    /** fresh = the voice was silent, so a plucked string starts from rest instead of being re-plucked. */
-    void start (const LayerParams& p, float vel, bool fresh) noexcept
+    /** fresh = the voice was silent, so a plucked string starts from rest instead of being re-plucked.
+        note = the voice's note (a recording is picked for it, not for where a glide starts). */
+    void start (const LayerParams& p, float vel, bool fresh, float note) noexcept
     {
         velocity = vel;
+        liveNote = note;
+        liveLegato = false;
         for (int i = 0; i < kMaxUnison; ++i)
         {
             // Free-running phases: chord notes never line up into one spike at the attack (the
@@ -127,8 +135,14 @@ public:
         tineCoef = dd::onePoleCoef (p.source == Source::Organ ? 0.22f : 0.045f, sr);
         clickCoef = dd::onePoleCoef (p.source == Source::Mallet ? 0.0025f : (p.source == Source::Electric ? 0.0009f : 0.0012f), sr);
         liveNeedsZone = true;
-        liveZone = nullptr;
         configure (p);
+    }
+
+    /** Legato mode: the voice moves to another note without a new attack. */
+    void legatoTo (float note) noexcept
+    {
+        liveNote = note;
+        liveLegato = true;
     }
 
     /** Adds n samples into L/R. hz = note frequency per sample, env = mod envelope, morph = LFO 1 -> shape. */
@@ -228,51 +242,217 @@ private:
     static constexpr std::array<float, kNumSources> kSourceGain { 0.14f, 0.17f, 0.29f, 0.13f, 0.14f, 0.61f, 0.135f,
                                                                   0.47f, 0.135f, 0.147f, 0.165f, 0.36f, 0.9f };
 
+    // A recording being played: the note's zone (one per recorded dynamic while the mod wheel plays them), or
+    // the previous note's fading out after a legato.
+    struct LivePlayer
+    {
+        const LiveZone* zone = nullptr;
+        double pos = 0.0;
+        int dynLayer = -1;       // the recorded layer it plays in dynamics mode, -1 = velocity picked it
+        bool current = true;     // false: an old note fading out
+        float fade = 1.0f;       // equal-power fade progress, 0 .. 1
+        float fadeStep = 0.0f;   // per sample, + fading in, - fading out
+        float gain = 0.0f;       // gain reached at the end of the last block (the next ramps on from it)
+    };
+    static constexpr int kLivePlayers = 8;
+
     void renderLive (const LayerParams& p, const float* hz, float* L, float* R, int n) noexcept
     {
         const auto* inst = p.live;
         if (inst == nullptr)
             return;
+        const int numDyn = (int) inst->layers.size();
+        const double instSr = inst->sampleRate;
+
         if (liveNeedsZone || liveOwner != inst)
         {
-            // The note sounding at the start (with the layer's octave / semitone offset) picks the recording.
-            const float noteF = 69.0f + 12.0f * std::log2 (std::max (1.0f, hz[0] * ratio[0]) / 440.0f);
-            const float t = juce::jlimit (0.0f, 1.0f, velocity + (p.shape - 0.5f) * 1.2f);
-            liveZone = inst->find (noteF, t, liveRoundRobin++);
+            // The note the voice plays (with the layer's octave / semitone offset) picks the recording.
+            for (auto& pl : livePlayers) pl.zone = nullptr;
             liveOwner = inst;
             liveNeedsZone = false;
-            livePos = 0.0;
-            if (liveZone != nullptr)
+            liveLegato = false;
+            liveRr = liveRoundRobin++;
+            const float noteF = liveNote + p.offset;
+            const float t = juce::jlimit (0.0f, 1.0f, velocity + (p.shape - 0.5f) * 1.2f);
+            const auto* z = inst->find (noteF, t, liveRr);
+            // The mod wheel plays the dynamics of sustained recordings; struck ones keep what velocity picked.
+            liveDynMode = z != nullptr && z->looped() && numDyn > 1 && p.dynamics >= 0.0f;
+            if (liveDynMode)
             {
+                liveDyn = p.dynamics;
+                addDynPlayers (inst, noteF, liveDyn, true, p.character);
+            }
+            else if (z != nullptr)
+            {
+                auto& pl = livePlayers[0];
+                pl = {};
+                pl.zone = z;
                 // Character starts into the note: past the attack of a sustain, or softening a struck note.
-                const double skip = liveZone->looped() ? std::min ((double) liveZone->loopStart, 0.35 * inst->sampleRate)
-                                                       : 0.05 * inst->sampleRate;
-                livePos = (double) p.character * skip;
+                const double skip = z->looped() ? std::min ((double) z->loopStart, 0.35 * instSr) : 0.05 * instSr;
+                pl.pos = (double) p.character * skip;
+                pl.gain = 1.0f;
             }
         }
-        const auto* z = liveZone;
-        if (z == nullptr || z->frames < 8)
-            return;
+        else if (liveLegato)
+        {
+            liveLegato = false;
+            legatoPlayers (p, inst);
+        }
 
+        if (liveDynMode)
+        {
+            // Smooth the wheel (a 7-bit controller steps) and give every recorded layer it reaches a player.
+            if (p.dynamics >= 0.0f)
+                liveDyn += (p.dynamics - liveDyn) * (1.0f - std::exp (-(float) n / (0.05f * (float) sr)));
+            addDynPlayers (inst, liveNote + p.offset, liveDyn, false, p.character);
+        }
+
+        bool any = false;
+        for (auto& pl : livePlayers)
+            any = any || pl.zone != nullptr;
+        if (! any)
+            return;
         driftRatio[0] = std::exp2 (drift[0].process (rng) * p.drift * 9.0f / 1200.0f);
-        const double base = inst->sampleRate / sr / (double) z->rootHz() * (double) (ratio[0] * driftRatio[0]);
         const float angle = (juce::jlimit (-1.0f, 1.0f, p.pan) + 1.0f) * dd::kPi * 0.25f;
         const float gain = p.level * kSourceGain[(size_t) Source::Live] / 32767.0f;
         const float gl = std::cos (angle) * 1.41421356f * gain, gr = std::sin (angle) * 1.41421356f * gain;
+
+        for (auto& pl : livePlayers)
+        {
+            if (pl.zone == nullptr)
+                continue;
+            float target = 1.0f;
+            if (! juce::exactlyEqual (pl.fadeStep, 0.0f))
+            {
+                pl.fade = juce::jlimit (0.0f, 1.0f, pl.fade + pl.fadeStep * (float) n);
+                if (pl.fade >= 1.0f) pl.fadeStep = 0.0f;
+                target = std::sin (pl.fade * dd::kPi * 0.5f);
+            }
+            if (pl.dynLayer >= 0)
+                target *= dynWeight (pl.dynLayer, numDyn, liveDyn);
+            const bool gone = target <= 0.0f && pl.gain <= 0.0f;
+            if (gone || ! playZone (pl, instSr, hz, L, R, n, gl, gr, target))
+                pl.zone = nullptr;   // faded out, out of reach of the wheel, or a struck note that has rung out
+        }
+    }
+
+    // Weight of recorded layer k when the wheel is at t: the two nearest layers share it linearly. The takes are
+    // different performances (their powers add), so the level climbs evenly in dB from pp to ff.
+    static float dynWeight (int k, int numDyn, float t) noexcept
+    {
+        const float d = std::abs (t * (float) (numDyn - 1) - (float) k);
+        return d >= 1.0f ? 0.0f : 1.0f - d;
+    }
+
+    LivePlayer* freePlayer() noexcept
+    {
+        LivePlayer* best = nullptr;
+        for (auto& pl : livePlayers)
+            if (pl.zone == nullptr)
+                return &pl;
+        // Full (very fast legato runs): take the quietest old note.
+        for (auto& pl : livePlayers)
+            if (! pl.current && (best == nullptr || pl.gain < best->gain))
+                best = &pl;
+        return best;
+    }
+
+    // Dynamics mode: a player for every recorded layer the wheel reaches that has none yet. A new note starts
+    // them all at its start (past the attack by Character); one the wheel reaches later joins in the sustain.
+    void addDynPlayers (const LiveInstrument* inst, float noteF, float t, bool noteStart, float character) noexcept
+    {
+        const int numDyn = (int) inst->layers.size();
+        for (int k = 0; k < numDyn; ++k)
+        {
+            if (dynWeight (k, numDyn, t) <= 0.0f)
+                continue;
+            bool have = false;
+            for (auto& pl : livePlayers)
+                have = have || (pl.zone != nullptr && pl.current && pl.dynLayer == k);
+            if (have)
+                continue;
+            const auto* z = inst->find (noteF, (float) k / (float) (numDyn - 1), liveRr);
+            auto* pl = freePlayer();
+            if (z == nullptr || pl == nullptr)
+                continue;
+            *pl = {};
+            pl->zone = z;
+            pl->dynLayer = k;
+            const double skip = z->looped() ? std::min ((double) z->loopStart, 0.35 * inst->sampleRate) : 0.0;
+            pl->pos = noteStart ? (double) character * skip : (z->looped() ? (double) z->loopStart : 0.0);
+            pl->gain = noteStart ? dynWeight (k, numDyn, t) : 0.0f;
+        }
+    }
+
+    // Legato: the notes playing fade out and the new note's recordings fade in, past their attack (a slur, not a
+    // new bow); a struck instrument strikes the new note and cuts the old one quickly.
+    void legatoPlayers (const LayerParams& p, const LiveInstrument* inst) noexcept
+    {
+        const float noteF = liveNote + p.offset;
+        const int numDyn = (int) inst->layers.size();
+        const float t = liveDynMode ? liveDyn : juce::jlimit (0.0f, 1.0f, velocity + (p.shape - 0.5f) * 1.2f);
+        const auto* z = inst->find (noteF, t, liveRr);
+        if (z == nullptr)
+            return;
+        if (! liveDynMode)
+            for (auto& pl : livePlayers)
+                if (pl.zone == z && pl.current)
+                    return;   // the same recording covers the new note: it just slides there
+        const bool sustained = z->looped();
+        const float step = 1.0f / ((sustained ? 0.07f : 0.012f) * (float) sr);
+        for (auto& pl : livePlayers)
+            if (pl.zone != nullptr && pl.current)
+            {
+                pl.current = false;
+                pl.fadeStep = -step;
+                if (pl.dynLayer >= 0)
+                {
+                    // Keep its dynamics weight in the fade (the wheel no longer moves an old note).
+                    pl.fade = std::asin (juce::jlimit (0.0f, 1.0f, pl.gain)) / (dd::kPi * 0.5f);
+                    pl.dynLayer = -1;
+                }
+            }
+        const double into = sustained ? std::min ((double) z->loopStart, 0.25 * inst->sampleRate) : 0.0;
+        for (int k = 0; k < (liveDynMode ? numDyn : 1); ++k)
+        {
+            if (liveDynMode && dynWeight (k, numDyn, t) <= 0.0f)
+                continue;
+            const auto* zk = liveDynMode ? inst->find (noteF, (float) k / (float) (numDyn - 1), liveRr) : z;
+            auto* pl = freePlayer();
+            if (zk == nullptr || pl == nullptr)
+                continue;
+            *pl = {};
+            pl->zone = zk;
+            pl->dynLayer = liveDynMode ? k : -1;
+            pl->pos = zk->looped() ? std::max (into, (double) p.character * std::min ((double) zk->loopStart, 0.35 * inst->sampleRate))
+                                   : 0.0;
+            pl->fade = 0.0f;
+            pl->fadeStep = step;
+        }
+    }
+
+    // Adds one recording into L / R with its gain ramped from where it was to target. False once it has rung out.
+    bool playZone (LivePlayer& pl, double instSr, const float* hz, float* L, float* R, int n, float gl, float gr, float target) noexcept
+    {
+        const auto* z = pl.zone;
+        if (z->frames < 8)
+            return false;
+        const double base = instSr / sr / (double) z->rootHz() * (double) (ratio[0] * driftRatio[0]);
         const int16_t* pcm = z->pcm.data();
         const int last = z->frames - 3;
         const bool looped = z->looped();
         const double loopLen = looped ? (double) (z->loopEnd - z->loopStart) : 0.0;
+        const float g0 = pl.gain, dg = (target - g0) / (float) n;
+        const bool ramp = ! juce::exactlyEqual (g0, target);
+        pl.gain = target;
+        double pos = pl.pos;
 
         for (int i = 0; i < n; ++i)
         {
-            const int i0 = (int) livePos;
+            const int i0 = (int) pos;
             if (i0 >= last)
-            {
-                liveZone = nullptr;   // a struck note that has rung out
-                return;
-            }
-            const float f = (float) (livePos - (double) i0);
+                return false;
+            const float f = (float) (pos - (double) i0);
             const int16_t* p0 = pcm + (size_t) std::max (0, i0 - 1) * 2;
             const int16_t* p1 = pcm + (size_t) i0 * 2;
             const int16_t* p2 = p1 + 2;
@@ -286,19 +466,22 @@ private:
                 const float c3 = 0.5f * (x2 - xm1) + 1.5f * (x0 - x1);
                 out[c] = ((c3 * f + c2) * f + c1) * f + x0;
             }
-            L[i] += out[0] * gl;
-            R[i] += out[1] * gr;
-            livePos += (double) hz[i] * base;
-            if (looped && livePos >= (double) z->loopEnd)
-                livePos -= loopLen;
+            const float g = ramp ? g0 + dg * (float) (i + 1) : target;
+            L[i] += out[0] * gl * g;
+            R[i] += out[1] * gr * g;
+            pos += (double) hz[i] * base;
+            if (looped && pos >= (double) z->loopEnd)
+                pos -= loopLen;
         }
+        pl.pos = pos;
+        return true;
     }
 
     const LiveInstrument* liveOwner = nullptr;
-    const LiveZone* liveZone = nullptr;
-    double livePos = 0.0;
-    bool liveNeedsZone = true;
-    int liveRoundRobin = 0;
+    std::array<LivePlayer, kLivePlayers> livePlayers {};
+    bool liveNeedsZone = true, liveLegato = false, liveDynMode = false;
+    float liveNote = 60.0f, liveDyn = 0.5f;
+    int liveRoundRobin = 0, liveRr = 0;
 
     static float saw (float t, float dt) noexcept { return 2.0f * t - 1.0f - dd::polyBlep (t, dt); }
 

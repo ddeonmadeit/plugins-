@@ -9,9 +9,9 @@ namespace ag
 {
 /** The live instruments, in the order of the aInstr / bInstr choices (permanent: presets and sessions use it). */
 struct LiveInstrumentDef { const char* id; const char* name; };
-inline const std::array<LiveInstrumentDef, 26>& liveInstruments()
+inline const std::array<LiveInstrumentDef, 34>& liveInstruments()
 {
-    static const std::array<LiveInstrumentDef, 26> defs {{
+    static const std::array<LiveInstrumentDef, 34> defs {{
         { "strings", "String Section" }, { "pizz", "Pizzicato Strings" }, { "trem", "Tremolo Strings" }, { "violin", "Solo Violin" },
         { "grand", "Grand Piano" }, { "upright", "Upright Piano" }, { "harp", "Harp" },
         { "flute", "Flute" }, { "clarinet", "Clarinet" }, { "sax", "Tenor Sax" }, { "harmonica", "Harmonica" },
@@ -21,6 +21,9 @@ inline const std::array<LiveInstrumentDef, 26>& liveInstruments()
         // 1.16: plucked instruments for the ethereal plucks (appended: the choice indices above are permanent)
         { "kalimba", "Kalimba" }, { "mbira", "Mbira" }, { "dantranh", "Dan Tranh Zither" }, { "folkharp", "Folk Harp" },
         { "strumstick", "Strumstick" }, { "psaltery", "Psaltery" }, { "chimes", "Hand Chimes" },
+        // 1.20: the strings family (sections with vibrato, solo cello / viola, double bass, shorts)
+        { "vlnsec", "Violin Section" }, { "vlasec", "Viola Section" }, { "vcsec", "Cello Section" }, { "bass", "Double Bass" },
+        { "cello", "Solo Cello" }, { "viola", "Solo Viola" }, { "spic", "Spiccato Strings" }, { "bpizz", "Pizzicato Bass" },
     }};
     return defs;
 }

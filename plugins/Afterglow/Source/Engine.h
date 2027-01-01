@@ -8,7 +8,8 @@ namespace ag
     Voice management. Poly: 12 voices, oldest released voice stolen first; with glide set, new notes
     slide in from the last note played. Mono: one voice, every note restarts the envelopes and glides
     from the previous pitch. Legato: overlapping notes slide on the same voice without retriggering.
-    The sustain pedal holds notes in every mode.
+    The sustain pedal holds notes in every mode. The mod wheel (CC 1) plays the dynamics of recorded
+    instruments that sustain (strings, winds, brass...); CC 121 hands them back to velocity.
 
     Strum (poly only): notes that arrive together start one after another, lowest first, like a pick
     crossing the strings; a chord that follows quickly is an up-stroke (highest first, a little faster).
@@ -56,6 +57,8 @@ public:
 
     void setSettings (const Settings& s) noexcept { settings = s; }
     float getBend() const noexcept               { return bendSemis; }
+    /** The mod wheel (0..1) once it has moved, -1 before (recorded instruments: velocity picks the dynamic). */
+    float getModWheel() const noexcept           { return modWheel; }
 
     void handleMidi (const juce::MidiMessage& m, const VoiceParams& vp)
     {
@@ -65,6 +68,10 @@ public:
             noteOff (m.getNoteNumber(), vp);
         else if (m.isPitchWheel())
             bendSemis = (float) (m.getPitchWheelValue() - 8192) / 8192.0f * settings.bendRange;
+        else if (m.isController() && m.getControllerNumber() == 1)
+            modWheel = (float) m.getControllerValue() / 127.0f;
+        else if (m.isResetAllControllers())
+            modWheel = -1.0f;
         else if (m.isSustainPedalOn())
             sustainDown = true;
         else if (m.isSustainPedalOff())
@@ -311,7 +318,7 @@ private:
     std::vector<int> held, sustained, pending;
     Settings settings;
     bool sustainDown = false;
-    float lastPitch = -1.0f, bendSemis = 0.0f;
+    float lastPitch = -1.0f, bendSemis = 0.0f, modWheel = -1.0f;   // the wheel survives reset(): it is where the hand left it
     uint32_t stamp = 0;
 };
 } // namespace ag

@@ -23,7 +23,7 @@ AfterglowProcessor::~AfterglowProcessor()
 
 const juce::StringArray& AfterglowProcessor::categoryOrder()
 {
-    static const juce::StringArray order { "TAME IMPALA", "MASSIVE ATTACK", "BRENT FAIYAZ", "MIKE DEAN", "TRAVIS SCOTT", "YEEZUS", "MOSHC0RE", "GUITAR", "TRIP HOP", "80S", "2000S", "SOFT", "UNIQUE", "LIVE", "PADS", "ARPS", "INTERNET GIRL", "NEO SOUL", "SOUL", "SAFE", "PLUCKS", "DON TOLIVER", "ELLE SHIMADA", "AMBIENT", "USER" };
+    static const juce::StringArray order { "TAME IMPALA", "MASSIVE ATTACK", "BRENT FAIYAZ", "MIKE DEAN", "TRAVIS SCOTT", "YEEZUS", "MOSHC0RE", "GUITAR", "TRIP HOP", "80S", "2000S", "SOFT", "UNIQUE", "LIVE", "PADS", "ARPS", "INTERNET GIRL", "NEO SOUL", "SOUL", "SAFE", "PLUCKS", "DON TOLIVER", "ELLE SHIMADA", "AMBIENT", "STRINGS", "USER" };
     return order;
 }
 
@@ -189,6 +189,8 @@ ag::VoiceParams AfterglowProcessor::buildVoiceParams (float lfo2v, double bpm) c
     const float glideMs = params.get (P::glide);
     v.glideCoef = glideMs > 0.5f ? dd::onePoleCoef (glideMs * 0.001f / 3.0f, sr) : 0.0f;
     v.bend = engine.getBend();
+    for (auto& lp : v.layer)
+        lp.dynamics = engine.getModWheel();
 
     v.lfo1Shape = (dd::Lfo::Shape) params.getInt (P::lfo1Shape);
     v.lfo1Rate = params.getBool (P::lfo1Sync) ? (float) ((bpm / 60.0) / dd::divisionBeats (params.getInt (P::lfo1Div)))
@@ -350,6 +352,8 @@ void AfterglowProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::M
                 if (t > done) { segEnd = t; break; }
                 engine.handleMidi (meta.getMessage(), vp);
                 vp.bend = engine.getBend();
+                for (auto& lp : vp.layer)
+                    lp.dynamics = engine.getModWheel();
                 ++midiIt;
             }
             engine.render (cl + done, cr + done, segEnd - done, vp);

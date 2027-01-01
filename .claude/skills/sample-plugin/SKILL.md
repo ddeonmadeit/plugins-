@@ -148,7 +148,7 @@ has the sound swap combo, articulation rows with key learn, and per-piece knobs.
   160 ms equal-gain crossfade baked into the samples before loopEnd and a 64-frame guard after it (the start of
   the loop) for interpolation. Measured wrap step: ~0.4x a typical sample step, no clicks. Measure a sustain's
   loudness on its loop, not its first 250 ms (slow organ / bowed attacks read 3+ dB low otherwise).
-- 26 instruments, 827 samples = 122 MB of FLAC (one-shots capped at 2.5-6 s).
+- 1.19: 26 instruments, 827 samples = 122 MB of FLAC (one-shots capped at 2.5-6 s).
 - Plucked additions (1.16): VCSL's plucked idiophones and zithers are named an octave low too. Kalimba / mbira tines
   are inharmonic and ring sympathetically, so YIN alone misleads: check each file's spectrum at name + 12 (it
   dominates for every confirmed tine; drop files where it doesn't, as with five high kalimba tines). Traditional
@@ -156,10 +156,32 @@ has the sound swap combo, articulation rows with key learn, and per-piece knobs.
   st, settling over ~1.5 s), so their instruments measure tuning over a later `tuneWindow` ([0.6, 1.6] s).
   One gain per instrument is peak-limited: drop a take whose transient peaks far above the rest (one mbira key
   held the whole mbira 7 dB down).
+- Strings (1.20): VSCO's section sustains (violin / viola / cello sections, solo contrabass: all named an octave low,
+  2 dynamics) plus solo cello and viola from the University of Iowa MIS (theremin.music.uiowa.edu; "freely
+  available ... used for any projects, without restrictions"; repo entry with a `url` instead of a commit). Iowa
+  files are chromatic runs, one per string and dynamic, notes separated by digital silence: `split` cuts them at
+  -35 dB below the loudest frame and names each note by its measured pitch (file names can be off by a note;
+  players sit up to 40 cents off). Iowa's players don't use vibrato and scoop into notes by up to 50 cents, so
+  `steadyLoop` finds the longest stretch whose pitch stays within 15 cents (`pitch_track`: NCC within 1.5 st of
+  the note, no octave errors), tunes by it, loops only inside it (>= 0.45 s, else the note is dropped), and evens
+  the level across the loop (short bowed notes swell). Among takes of one note (several strings), the one that
+  holds longest wins, then the higher string. Presets add a delayed LFO 1 vibrato (5.3 Hz, +-15 cents, 420 ms fade).
+- Check every loop, not just the file: pitch range inside the loop and start-vs-end pitch (a loop spanning a
+  scoop replays it every cycle), and tuning measured on the loop (`tuneLoop`: the solo violin's loud notes were
+  tuned on their attack and played 12-15 cents off; one clarinet take labelled F#5 is an F). `evenLevels` pulls a
+  take more than 2 dB off its four nearest other notes back to 2 dB (the contrabass's open A rang 10 dB hot).
+  A dynamic layer that covers only part of the range makes loud notes borrow a recording far away: drop it (the
+  contrabass pizz's loud layer) or rank dynamics per folder (spiccato mixes v1/v2 sections with a v1/v3 bass).
+- 34 instruments, ~1,400 samples = ~160 MB of FLAC.
 - Plugin: `LiveLoader` takes the wanted instrument per layer through atomics (the audio thread never locks),
   polls on its own thread, retires replaced instruments for 30 s. The voice picks the nearest recorded note in
   the dynamic layer the velocity asks for on its first block and plays it at hz / rootHz (glide, bend and
-  vibrato stay smooth); offline renders wait for loading in processBlock.
+  vibrato stay smooth); offline renders wait for loading in processBlock. A layer holds up to 8 players (zone,
+  position, gain ramp): Legato mode fades the old note's recording out while the new note's own recording fades
+  in past its attack (70 ms equal power; struck instruments restrike, 12 ms); once CC 1 moves, a held sustain
+  plays every recorded dynamic the wheel reaches, weighted linearly (takes are different performances, powers
+  add, so the level climbs evenly in dB). Old presets stay bit-identical: check by rendering every Live preset
+  with the previous build and the new one against the same library.
 
 ## 9. Choir (worked example: plugins/Sunday)
 

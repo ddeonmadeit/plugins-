@@ -164,6 +164,18 @@ the phase the previous presets left: keep LFO 2's reach on cutoff / shape modest
 L/R correlation (analyze.py "width") at or above ~0.15 for tonal presets: Width above 1 plus ping-pong pushed some
 below 0 (out of phase in mono); a wind or rain bed sits near 0 by nature, which is fine.
 
+**Strings** (1.20, STRINGS) = real recorded strings played as the players would, not pads made from them: Live layers
+only, no oscillators. Solo presets are Legato lines (40-55 ms shift glide; each new note slurs into its own
+recording), and the non-vibrato Iowa solos (cello, viola) get LFO 1 vibrato at 5.3-5.6 Hz, +-13-15 cents, fading in
+over ~420 ms, plus a little drift; the VSCO violin and sections carry their own vibrato. Sections play chords with
+bowed envelopes (80-200 ms attack, 0.9-1.5 s release) into real-sized halls (size 0.6-0.85, mix 0.2-0.4); pairs
+layer a section with the one an octave below (tutti, low strings, duo). Shorts (spiccato, pizzicato) need glue
+0.45-0.6 and +2-6 dB Output to reach -14 LUFS through the limiter. Names must be unique across the whole bank
+(LIVE already has Solo Violin, MIKE DEAN a Cinematic Swell, SOUL the Philly strings): preset_lint catches it.
+Previews give every role its phrase (a slurred melody, the Dm-Bb-F-C chords, eighth-note ostinatos, a walking
+bass, stabs at 140 BPM) at QA-like velocities. Check the solo previews' tuning note by note (pitch_track on the
+middle of each note): it found the old violin's 15-cent errors.
+
 Live layers: Shape picks the dynamic, and the softest recordings can be far quieter than the next: Tremolo
 Strings' pp layer is ~20 dB under its mp (Shape 0.15 vs 0.35), soft upright piano and vibraphone 5-10 dB. For a
 soft timbre without vanishing, go one notch up and darken with the filter; spiky struck presets need glue / tape

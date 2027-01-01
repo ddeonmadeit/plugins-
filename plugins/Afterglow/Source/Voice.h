@@ -71,14 +71,20 @@ public:
             for (auto& f : svf) f.reset();
         }
         for (int l = 0; l < 2; ++l)
-            layers[(size_t) l].start (vp.layer[(size_t) l], vel, ! wasActive);
+            layers[(size_t) l].start (vp.layer[(size_t) l], vel, ! wasActive, (float) newNote);
         lfo.retrigger();
         windDrift.reset (rng);
         amp.noteOn();
         mod.noteOn();
     }
 
-    void legatoTo (int newNote) noexcept { note = newNote; targetPitch = (float) newNote; }
+    void legatoTo (int newNote) noexcept
+    {
+        note = newNote;
+        targetPitch = (float) newNote;
+        for (auto& l : layers)
+            l.legatoTo ((float) newNote);
+    }
     void release() noexcept              { gate = false; amp.noteOff(); mod.noteOff(); }
     void choke() noexcept                { if (active) { choking = true; gate = false; } }
 

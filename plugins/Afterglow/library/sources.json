@@ -1,5 +1,5 @@
 {
- "comment": "Afterglow's live instruments: VSCO 2 CE and VCSL by Versilian Studios LLC, both CC0 1.0 (public domain). Each file is fetched from GitHub at a pinned commit and checked against its md5; 'note' is the true MIDI note (most files are named an octave low, checked against a pitch estimate when this list was made).",
+ "comment": "Afterglow's live instruments: VSCO 2 CE and VCSL by Versilian Studios, both CC0 1.0 (public domain), and the University of Iowa Musical Instrument Samples (free to use for any project, without restrictions). Each file is fetched at a pinned commit (Iowa: from the studios' site) and checked against its md5; 'note' is the true MIDI note (most Versilian files are named an octave low, checked against a pitch estimate when this list was made). Iowa files are chromatic runs: 'split' is the named first / last note, the builder finds the notes by pitch.",
  "repos": {
   "vsco": {
    "name": "sgossner/VSCO-2-CE",
@@ -8,6 +8,10 @@
   "vcsl": {
    "name": "sgossner/VCSL",
    "commit": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+  },
+  "iowa": {
+   "name": "University of Iowa Electronic Music Studios, Musical Instrument Samples",
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/"
   }
  },
  "processing": {
@@ -796,6 +800,7 @@
    "name": "Solo Violin",
    "family": "strings",
    "loop": true,
+   "tuneLoop": true,
    "files": [
     {
      "repo": "vsco",
@@ -1376,7 +1381,7 @@
     {
      "repo": "vsco",
      "path": "Woodwinds/Clarinet/susLong/DCClar_susLong_F#5_v1_rr1_sum.wav",
-     "note": 90,
+     "note": 89,
      "dyn": 1,
      "rr": 1,
      "md5": "fe3869184a3277afbdaf3b031a51f2d2"
@@ -1384,7 +1389,7 @@
     {
      "repo": "vsco",
      "path": "Woodwinds/Clarinet/susLong/DCClar_susLong_F#5_v2_rr1_sum.wav",
-     "note": 90,
+     "note": 89,
      "dyn": 2,
      "rr": 1,
      "md5": "b11e8be1f696a9224a5372770948f7ab"
@@ -1392,7 +1397,7 @@
     {
      "repo": "vsco",
      "path": "Woodwinds/Clarinet/susLong/DCClar_susLong_F#5_v3_rr1_sum.wav",
-     "note": 90,
+     "note": 89,
      "dyn": 3,
      "rr": 1,
      "md5": "02972704beed8e9c3a344e86915999fd"
@@ -6874,6 +6879,2569 @@
      "dyn": 1,
      "rr": 1,
      "md5": "6d1a60f43c1eb6dffe29693841dc8cab"
+    }
+   ]
+  },
+  {
+   "id": "vlnsec",
+   "name": "Violin Section",
+   "family": "strings",
+   "loop": true,
+   "evenLevels": true,
+   "tuneLoop": true,
+   "files": [
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/susVib/VlnEns_susVib_G2_v1.wav",
+     "note": 55,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "2df10ca6e0c396425f75ff003b4b0d9b"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/susVib/VlnEns_susVib_G2_v2.wav",
+     "note": 55,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "a57690f9b098cab63034c12aa62b1372"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/susVib/VlnEns_susVib_A2_v1.wav",
+     "note": 57,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "d639408423fd10cbf996b39840bf5a94"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/susVib/VlnEns_susVib_A2_v2.wav",
+     "note": 57,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "fca4cf87d8f365ba92cfc7a75f0ccf46"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/susVib/VlnEns_susVib_B2_v1.wav",
+     "note": 59,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "bdc6330f1c6f72be6f2d6baa2606099e"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/susVib/VlnEns_susVib_B2_v2.wav",
+     "note": 59,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "4fac9865c5eff8b34ba8c7b46fad2532"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/susVib/VlnEns_susVib_D3_v1.wav",
+     "note": 62,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "874cea7468771954256cd1c0762cad53"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/susVib/VlnEns_susVib_D3_v2.wav",
+     "note": 62,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "7c27b284ff76fd3029b555d141c14238"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/susVib/VlnEns_susVib_F#3_v1.wav",
+     "note": 66,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "17c290eb83739e384cf224c76b23f7ce"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/susVib/VlnEns_susVib_F#3_v2.wav",
+     "note": 66,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "1f1a7d7d756f4183bf4277525292b6b1"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/susVib/VlnEns_susVib_A3_v1.wav",
+     "note": 69,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "3f3ad8a696ab8839477c3d45bc37885a"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/susVib/VlnEns_susVib_A3_v2.wav",
+     "note": 69,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "e892386c31bc175b9af6fc9333a40412"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/susVib/VlnEns_susVib_C4_v1.wav",
+     "note": 72,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "512c939bb1de6b0839ae5e1d882e4a43"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/susVib/VlnEns_susVib_C4_v2.wav",
+     "note": 72,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "2473eb442da77de45059badd0eee764a"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/susVib/VlnEns_susVib_E4_v1.wav",
+     "note": 76,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "c6e569b06472bcf270eb7d472b2f0900"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/susVib/VlnEns_susVib_E4_v2.wav",
+     "note": 76,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "84ec02dda35685d743c7b25eabf59b32"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/susVib/VlnEns_susVib_G4_v1.wav",
+     "note": 79,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "83661609e3afac5a82d91bdbfce5acd0"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/susVib/VlnEns_susVib_G4_v2.wav",
+     "note": 79,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "4b1ec2cdcf1fd66da01967ed32b21585"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/susVib/VlnEns_susVib_B4_v1.wav",
+     "note": 83,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "afc7e4da262d3e207dc67a4b292113e6"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/susVib/VlnEns_susVib_B4_v2.wav",
+     "note": 83,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "646ff1ed19e1b7508d3212c47960db8c"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/susVib/VlnEns_susVib_D5_v1.wav",
+     "note": 86,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "8434744baf8c60cfed14da809ce65e27"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/susVib/VlnEns_susVib_D5_v2.wav",
+     "note": 86,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "ad30e416b65be9fb8302bd9916604e33"
+    }
+   ]
+  },
+  {
+   "id": "vlasec",
+   "name": "Viola Section",
+   "family": "strings",
+   "loop": true,
+   "evenLevels": true,
+   "tuneLoop": true,
+   "files": [
+    {
+     "repo": "vsco",
+     "path": "Strings/Viola Section/susvib/ViolaEns_susvib_C2_v1_1.wav",
+     "note": 48,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "606f1a020e6f9b563351b478acc9b740"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Viola Section/susvib/ViolaEns_susvib_C2_v2_1.wav",
+     "note": 48,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "f0a652d6e3d116a365cb4dfe7c4a1760"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Viola Section/susvib/ViolaEns_susvib_D2_v1_1.wav",
+     "note": 50,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "039fda348fecc9675c219130618ebd80"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Viola Section/susvib/ViolaEns_susvib_D2_v2_1.wav",
+     "note": 50,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "acd0bf3959362d01c2d049c5763cc9bf"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Viola Section/susvib/ViolaEns_susvib_E2_v1_1.wav",
+     "note": 52,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "59b98b78770e952469209ed41a68ada8"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Viola Section/susvib/ViolaEns_susvib_E2_v2_1.wav",
+     "note": 52,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "f461fc1742a831cc2c05ab0fd37f8c5d"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Viola Section/susvib/ViolaEns_susvib_G2_v1_1.wav",
+     "note": 55,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "af8c9654e7ae1bbed5ea1f55c14ee1b7"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Viola Section/susvib/ViolaEns_susvib_G2_v2_1.wav",
+     "note": 55,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "cfb37838758b2c1893739df5fb168dad"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Viola Section/susvib/ViolaEns_susvib_B2_v1_1.wav",
+     "note": 59,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "4ed68ced661abbe5bfae7fac623a14ac"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Viola Section/susvib/ViolaEns_susvib_B2_v2_1.wav",
+     "note": 59,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "c914b955a9ef4ff997deb8cef87e56d7"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Viola Section/susvib/ViolaEns_susvib_D3_v1_1.wav",
+     "note": 62,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "efff125e2028a637b362dde2902c78f6"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Viola Section/susvib/ViolaEns_susvib_D3_v2_1.wav",
+     "note": 62,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "391064f5b05ed079b13bbd1178d1b177"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Viola Section/susvib/ViolaEns_susvib_F3_v1_1.wav",
+     "note": 65,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "db047d064108ec1d946e3cfa142deee3"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Viola Section/susvib/ViolaEns_susvib_F3_v2_1.wav",
+     "note": 65,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "6bcc185030da239f8f56a624f856d48f"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Viola Section/susvib/ViolaEns_susvib_A3_v1_1.wav",
+     "note": 69,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "ace9394d6b4c5c666dbc529df76f789a"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Viola Section/susvib/ViolaEns_susvib_A3_v2_1.wav",
+     "note": 69,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "6c090d24a763eed235003806fe27f8a1"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Viola Section/susvib/ViolaEns_susvib_C4_v1_1.wav",
+     "note": 72,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "15dbc9d1351748736f465d993667ecbf"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Viola Section/susvib/ViolaEns_susvib_C4_v2_1.wav",
+     "note": 72,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "8dec913324cafde14ec470683be6e207"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Viola Section/susvib/ViolaEns_susvib_E4_v1_1.wav",
+     "note": 76,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "1630cea133951798af6111b7b8ef7eba"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Viola Section/susvib/ViolaEns_susvib_E4_v2_1.wav",
+     "note": 76,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "a67c573b370295a675d3f65db4b77f45"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Viola Section/susvib/ViolaEns_susvib_G4_v1_1.wav",
+     "note": 79,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "6f625cd64a0094f4c19f37a142d88b5a"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Viola Section/susvib/ViolaEns_susvib_G4_v2_1.wav",
+     "note": 79,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "8b0c45a2ccf7a3ba7174b4621c66f412"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Viola Section/susvib/ViolaEns_susvib_B4_v1_1.wav",
+     "note": 83,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "a8b4b98d77616f105eab2ebaedebfcfc"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Viola Section/susvib/ViolaEns_susvib_B4_v2_1.wav",
+     "note": 83,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "78428a1cab89a7facfccf6fcebb2c236"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Viola Section/susvib/ViolaEns_susvib_D5_v1_1.wav",
+     "note": 86,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "bbef7248993198de0798332725e5372f"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Viola Section/susvib/ViolaEns_susvib_D5_v2_1.wav",
+     "note": 86,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "83f3d2ac6405a9e5dbf3e775ffdabbe3"
+    }
+   ]
+  },
+  {
+   "id": "vcsec",
+   "name": "Cello Section",
+   "family": "strings",
+   "loop": true,
+   "evenLevels": true,
+   "tuneLoop": true,
+   "files": [
+    {
+     "repo": "vsco",
+     "path": "Strings/Cello Section/susvib/susvib_C1_v1_1.wav",
+     "note": 36,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "de3d332f6fb5838da8666beb9e47e843"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Cello Section/susvib/susvib_C1_v3_1.wav",
+     "note": 36,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "b0ddeab2a42114d5f3b3b94e1c591640"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Cello Section/susvib/susvib_E1_v1_1.wav",
+     "note": 40,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "4cfcc2670ec73427ca2794b287855e04"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Cello Section/susvib/susvib_E1_v1_2.wav",
+     "note": 40,
+     "dyn": 1,
+     "rr": 2,
+     "md5": "ce3dad55a3a40d1d8444aa189956dfc2"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Cello Section/susvib/susvib_E1_v3_1.wav",
+     "note": 40,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "d5a2443277f5f270901fecb0e810e279"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Cello Section/susvib/susvib_G1_v1_1.wav",
+     "note": 43,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "af9d433dcd77301c6ab7d51bc55c17de"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Cello Section/susvib/susvib_G1_v3_1.wav",
+     "note": 43,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "c6b51a4d6920c888df00f5a71cae74e0"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Cello Section/susvib/susvib_B1_v1_1.wav",
+     "note": 47,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "e354ee17dd38f4ac955a192d7a810b60"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Cello Section/susvib/susvib_B1_v3_1.wav",
+     "note": 47,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "b537671f83448172f11a6370d2a64cd5"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Cello Section/susvib/susvib_D2_v1_1.wav",
+     "note": 50,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "691d9190be2166d4934e1c5e2dd42feb"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Cello Section/susvib/susvib_D2_v3_1.wav",
+     "note": 50,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "fa84c8af67539c1ec55ba93feb4345dc"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Cello Section/susvib/susvib_F2_v1_1.wav",
+     "note": 53,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "58b67e1ea5b3a4151f8ee8647d1b1927"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Cello Section/susvib/susvib_F2_v3_1.wav",
+     "note": 53,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "3cb72eef9649f5b431fb43375a268c53"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Cello Section/susvib/susvib_A2_v1_1.wav",
+     "note": 57,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "aa86979e4da54d7992bbae4550411c04"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Cello Section/susvib/susvib_A2_v3_1.wav",
+     "note": 57,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "da986c68b823c6339517bec6176ab229"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Cello Section/susvib/susvib_C3_v1_1.wav",
+     "note": 60,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "a2dba55913042bce8eab150604b67624"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Cello Section/susvib/susvib_C3_v3_1.wav",
+     "note": 60,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "69dc98f724063bf4b126639d23d0a265"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Cello Section/susvib/susvib_E3_v1_1.wav",
+     "note": 64,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "e6d30a7e07e540a95fa6477d1e4cba7f"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Cello Section/susvib/susvib_E3_v3_1.wav",
+     "note": 64,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "6b571831650f92fd0fa6d327aeeb079b"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Cello Section/susvib/susvib_G3_v1_1.wav",
+     "note": 67,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "92bf79cc7bd17f4edd2af685c96fee48"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Cello Section/susvib/susvib_G3_v3_1.wav",
+     "note": 67,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "7005036c62b6015c7e72b5b50884b406"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Cello Section/susvib/susvib_B3_v1_1.wav",
+     "note": 71,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "54481f0f766a755e51f51d370a5d5d94"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Cello Section/susvib/susvib_B3_v3_1.wav",
+     "note": 71,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "ee5b3f3158f3ea3498d0e2c0aefdb347"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Cello Section/susvib/susvib_D4_v1_1.wav",
+     "note": 74,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "37cb1d7f78fc1aec45afc65dddc4a1a3"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Cello Section/susvib/susvib_D4_v3_1.wav",
+     "note": 74,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "679dcf965e893ad905f8414f29ce1a51"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Cello Section/susvib/susvib_F4_v1_1.wav",
+     "note": 77,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "82d0aaadf7cb7db2c0cd74dcff5f7883"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Cello Section/susvib/susvib_F4_v3_1.wav",
+     "note": 77,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "88bdcd5a7a0a947ece5354f5cd7b887d"
+    }
+   ]
+  },
+  {
+   "id": "bass",
+   "name": "Double Bass",
+   "family": "strings",
+   "loop": true,
+   "evenLevels": true,
+   "tuneLoop": true,
+   "files": [
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_F#0_v1_rr1.wav",
+     "note": 30,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "bfb1afefceb949a830ba665503dffad0"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_F#0_v3_rr1.wav",
+     "note": 30,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "d27c702b4eb0453a4a709a212cac8f59"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_G0_v1_rr1.wav",
+     "note": 31,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "b71237e7e1bd87f0ccf4829083bf0fb3"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_G0_v3_rr1.wav",
+     "note": 31,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "0a172030acbb7b8bd764d92ac7daa916"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_A#0_v1_rr1.wav",
+     "note": 34,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "155bc324a6b22da33adb8ede61c58d54"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_A#0_v3_rr1.wav",
+     "note": 34,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "53f441726b5c4f9c7e0d008dc140f661"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_C1_v1_rr1.wav",
+     "note": 36,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "2e559fc75f92cdcec6530a3d6c909b6d"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_C1_v3_rr1.wav",
+     "note": 36,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "10bc07b9bf0e24f29ebed9d1512aa3f0"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_D1_v1_rr1.wav",
+     "note": 38,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "be73b29d5e14d4abcf5f2a14ae364d47"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_D1_v3_rr1.wav",
+     "note": 38,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "6dcbc2621beeecf0f075efdf279c0e4b"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_E1_v1_rr1.wav",
+     "note": 40,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "56254d704d288ba6fc39eeca9b39d147"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_E1_v3_rr1.wav",
+     "note": 40,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "ad00f33c9fd211aebba3c1e2514b7e2e"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_F#1_v1_rr1.wav",
+     "note": 42,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "ed54e6ca024659c20ae8fb26960e6536"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_F#1_v3_rr1.wav",
+     "note": 42,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "396bacf6c61e559ffe9bd1ef59650a51"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_G#1_v1_rr1.wav",
+     "note": 44,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "1ec87a6c091fc2a9320f0c43b260658f"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_G#1_v3_rr1.wav",
+     "note": 44,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "204e6319eb9ec1c5adf211d53fcd6df6"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_A1_v1_rr1.wav",
+     "note": 45,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "1e74c844432c5a06cf0a81cfb77c2bd5"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_A1_v3_rr1.wav",
+     "note": 45,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "45e2ef668a20d7981319d0b413a138d7"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_C#2_v1_rr1.wav",
+     "note": 49,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "eab277712da5194438b9931352954909"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_C#2_v3_rr1.wav",
+     "note": 49,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "fa732489e17314fb480459bda78cc648"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_E2_v1_rr1.wav",
+     "note": 52,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "e7376908fc57744628350ed569eacb74"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_E2_v3_rr1.wav",
+     "note": 52,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "2564446a997ae97d67f1d5878127e9f6"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_G#2_v1_rr1.wav",
+     "note": 56,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "1c2b721267ad20c25bf293e6b30ac8db"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_G#2_v3_rr1.wav",
+     "note": 56,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "1f1295efcee623517c0f605a8459d6ce"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_B2_v1_rr1.wav",
+     "note": 59,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "a88e1d8cbed6427d373f9cebee134324"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_B2_v3_rr1.wav",
+     "note": 59,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "38cef5698cf60df6442893494c67b187"
+    }
+   ]
+  },
+  {
+   "id": "cello",
+   "name": "Solo Cello",
+   "family": "strings",
+   "loop": true,
+   "steadyLoop": true,
+   "range": [
+    36,
+    81
+   ],
+   "evenLevels": true,
+   "files": [
+    {
+     "repo": "iowa",
+     "path": "Strings/cello/Cello.arco.pp.sulC.C2Gb2.aiff",
+     "dyn": 1,
+     "string": "sulC",
+     "split": [
+      36,
+      42
+     ],
+     "md5": "204106478496779e0a65d1ffc5be84c5"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/cello/Cello.arco.mf.sulC.C2Ab2.aiff",
+     "dyn": 2,
+     "string": "sulC",
+     "split": [
+      36,
+      44
+     ],
+     "md5": "96155b46866a16d9b878289eaa31d7db"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/cello/Cello.arco.ff.sulC.C2A2.aiff",
+     "dyn": 3,
+     "string": "sulC",
+     "split": [
+      36,
+      45
+     ],
+     "md5": "ec87ebbfd3e3c2aafc6adcc1c939f16e"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/cello/Cello.arco.pp.sulC.Gb2D3.aiff",
+     "dyn": 1,
+     "string": "sulC",
+     "split": [
+      42,
+      50
+     ],
+     "md5": "77f79cf7a254a28e7a48cdb822cb477d"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/cello/Cello.arco.pp.sulG.G2Bb2.aiff",
+     "dyn": 1,
+     "string": "sulG",
+     "split": [
+      43,
+      46
+     ],
+     "md5": "1fea44960b39ca44a316908961a6c846"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/cello/Cello.arco.mf.sulG.G2Bb2.aiff",
+     "dyn": 2,
+     "string": "sulG",
+     "split": [
+      43,
+      46
+     ],
+     "md5": "bfbf690564593052037eb8ed92c019ec"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/cello/Cello.arco.ff.sulG.G2B2.aiff",
+     "dyn": 3,
+     "string": "sulG",
+     "split": [
+      43,
+      47
+     ],
+     "md5": "6285cc15798de9a70233c1449894982e"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/cello/Cello.arco.mf.sulC.A2Gb3.aiff",
+     "dyn": 2,
+     "string": "sulC",
+     "split": [
+      45,
+      54
+     ],
+     "md5": "5bdc5998a4a2b1253aa856cc4a6ba3cd"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/cello/Cello.arco.ff.sulC.Bb2F3.aiff",
+     "dyn": 3,
+     "string": "sulC",
+     "split": [
+      46,
+      53
+     ],
+     "md5": "5c51bfb36c27cfb331961b93a2b046fb"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/cello/Cello.arco.pp.sulG.B2A3.aiff",
+     "dyn": 1,
+     "string": "sulG",
+     "split": [
+      47,
+      57
+     ],
+     "md5": "d6cd2ecd44743efd34680814dc537ac0"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/cello/Cello.arco.mf.sulG.B2A3.aiff",
+     "dyn": 2,
+     "string": "sulG",
+     "split": [
+      47,
+      57
+     ],
+     "md5": "4b27fec49958407c0c5ca714345acb34"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/cello/Cello.arco.ff.sulG.B2Bb3.aiff",
+     "dyn": 3,
+     "string": "sulG",
+     "split": [
+      47,
+      58
+     ],
+     "md5": "d34f9f4e2a11e58f9eb070377c1818b2"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/cello/Cello.arco.pp.sulC.D3Bb3.aiff",
+     "dyn": 1,
+     "string": "sulC",
+     "split": [
+      50,
+      58
+     ],
+     "md5": "71be0490dd4fcc881948ea3b5f7f0cd6"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/cello/Cello.arco.pp.sulD.D3B3.aiff",
+     "dyn": 1,
+     "string": "sulD",
+     "split": [
+      50,
+      59
+     ],
+     "md5": "d7e04079c535a19c4bbdbd4c6dacf971"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/cello/Cello.arco.mf.sulD.D3B3.aiff",
+     "dyn": 2,
+     "string": "sulD",
+     "split": [
+      50,
+      59
+     ],
+     "md5": "4795a75613be6296219a7fcba0b5e24d"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/cello/Cello.arco.ff.sulD.D3B3.aiff",
+     "dyn": 3,
+     "string": "sulD",
+     "split": [
+      50,
+      59
+     ],
+     "md5": "1afd69b4764aa3f1da43f7f2b3799939"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/cello/Cello.arco.ff.sulC.Gb3Db4.aiff",
+     "dyn": 3,
+     "string": "sulC",
+     "split": [
+      54,
+      61
+     ],
+     "md5": "aae93ec664c9edb5620954db10c6e1a6"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/cello/Cello.arco.pp.sulA.A3B3.aiff",
+     "dyn": 1,
+     "string": "sulA",
+     "split": [
+      57,
+      59
+     ],
+     "md5": "7e16f95bf46b0e88883e2d1d5f1508aa"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/cello/Cello.arco.mf.sulA.A3B3.aiff",
+     "dyn": 2,
+     "string": "sulA",
+     "split": [
+      57,
+      59
+     ],
+     "md5": "844ca8f7f31c2a81d798c53cf0a739d5"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/cello/Cello.arco.ff.sulA.A3B3.aiff",
+     "dyn": 3,
+     "string": "sulA",
+     "split": [
+      57,
+      59
+     ],
+     "md5": "7f26cfc10184bae5292d60925cceaff2"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/cello/Cello.arco.pp.sulG.Bb3Gb4.aiff",
+     "dyn": 1,
+     "string": "sulG",
+     "split": [
+      58,
+      66
+     ],
+     "md5": "4b7e59ad03282adaaf2d8244201f1d9e"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/cello/Cello.arco.mf.sulG.Bb3Eb4.aiff",
+     "dyn": 2,
+     "string": "sulG",
+     "split": [
+      58,
+      63
+     ],
+     "md5": "97322bbbab58a3fefb919493976e57f1"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/cello/Cello.arco.pp.sulC.B3Db4.aiff",
+     "dyn": 1,
+     "string": "sulC",
+     "split": [
+      59,
+      61
+     ],
+     "md5": "53244f6285b4666ec49c3550982552ba"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/cello/Cello.arco.ff.sulG.B3Gb4.aiff",
+     "dyn": 3,
+     "string": "sulG",
+     "split": [
+      59,
+      66
+     ],
+     "md5": "cd3ef4ecbf5e6725860ea5a0a066dc03"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/cello/Cello.arco.pp.sulD.C4A4.aiff",
+     "dyn": 1,
+     "string": "sulD",
+     "split": [
+      60,
+      69
+     ],
+     "md5": "18e7a74cc4ecce924d4d9e149b026411"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/cello/Cello.arco.pp.sulA.C4Bb4.aiff",
+     "dyn": 1,
+     "string": "sulA",
+     "split": [
+      60,
+      70
+     ],
+     "md5": "dfad7bf69033a6703d98a1e2c3daa913"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/cello/Cello.arco.mf.sulC.C4Gb4.aiff",
+     "dyn": 2,
+     "string": "sulC",
+     "split": [
+      60,
+      66
+     ],
+     "md5": "2321b72a5ca60f615200266471e4eac7"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/cello/Cello.arco.mf.sulD.C4Bb4.aiff",
+     "dyn": 2,
+     "string": "sulD",
+     "split": [
+      60,
+      70
+     ],
+     "md5": "6c2b203443af8300369e1cec99a2b2c5"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/cello/Cello.arco.mf.sulA.C4C5.aiff",
+     "dyn": 2,
+     "string": "sulA",
+     "split": [
+      60,
+      72
+     ],
+     "md5": "031eba9c2bf487e529b76e142d09adc6"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/cello/Cello.arco.ff.sulD.C4Bb4.aiff",
+     "dyn": 3,
+     "string": "sulD",
+     "split": [
+      60,
+      70
+     ],
+     "md5": "c5c7a2aef4d25891bacb71adea561fce"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/cello/Cello.arco.ff.sulA.C4B4.aiff",
+     "dyn": 3,
+     "string": "sulA",
+     "split": [
+      60,
+      71
+     ],
+     "md5": "c349f9b6221d88e9d4cfeb82432a867a"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/cello/Cello.arco.mf.sulG.E4G4.aiff",
+     "dyn": 2,
+     "string": "sulG",
+     "split": [
+      64,
+      67
+     ],
+     "md5": "8567c6f2a455146c371b1045c1ce7ab2"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/cello/Cello.arco.pp.sulG.Gb4G4.aiff",
+     "dyn": 1,
+     "string": "sulG",
+     "split": [
+      66,
+      67
+     ],
+     "md5": "6f0ccdd52f756b254a6294eb6032331e"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/cello/Cello.arco.ff.sulG.G4.aiff",
+     "dyn": 3,
+     "string": "sulG",
+     "split": [
+      67,
+      67
+     ],
+     "md5": "6567633e5f02da820f76582973f37252"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/cello/Cello.arco.pp.sulD.Bb4D5.aiff",
+     "dyn": 1,
+     "string": "sulD",
+     "split": [
+      70,
+      74
+     ],
+     "md5": "806b91f2e491c395dd321ccd2a528ad5"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/cello/Cello.arco.pp.sulA.B4Ab5.aiff",
+     "dyn": 1,
+     "string": "sulA",
+     "split": [
+      71,
+      80
+     ],
+     "md5": "309191c0c988c2783f6cc714b7cf88e5"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/cello/Cello.arco.mf.sulD.B4Eb5.aiff",
+     "dyn": 2,
+     "string": "sulD",
+     "split": [
+      71,
+      75
+     ],
+     "md5": "d52c35e7966e16c1955bc31d19c3c8c7"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/cello/Cello.arco.ff.sulD.B4D5.aiff",
+     "dyn": 3,
+     "string": "sulD",
+     "split": [
+      71,
+      74
+     ],
+     "md5": "bd2a26120feb507fbf0e1845e8053371"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/cello/Cello.arco.mf.sulA.C5Ab5.aiff",
+     "dyn": 2,
+     "string": "sulA",
+     "split": [
+      72,
+      80
+     ],
+     "md5": "0b5a4506b48e5563bd86c1c9e27d7cb6"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/cello/Cello.arco.ff.sulA.C5Bb5.aiff",
+     "dyn": 3,
+     "string": "sulA",
+     "split": [
+      72,
+      82
+     ],
+     "md5": "cab80c90d2c0e18ed4c329736214ed72"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/cello/Cello.arco.pp.sulA.Ab5.aiff",
+     "dyn": 1,
+     "string": "sulA",
+     "split": [
+      80,
+      80
+     ],
+     "md5": "62bde041b7ec394578ee224e585db801"
+    }
+   ]
+  },
+  {
+   "id": "viola",
+   "name": "Solo Viola",
+   "family": "strings",
+   "loop": true,
+   "steadyLoop": true,
+   "range": [
+    48,
+    88
+   ],
+   "evenLevels": true,
+   "files": [
+    {
+     "repo": "iowa",
+     "path": "Strings/viola/Viola.arco.sulC.pp.C3B3.aiff",
+     "dyn": 1,
+     "string": "sulC",
+     "split": [
+      48,
+      59
+     ],
+     "md5": "0dbfd27e2ed9367e23e818901a320ad5"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/viola/Viola.arco.sulC.mf.C3B3.aiff",
+     "dyn": 2,
+     "string": "sulC",
+     "split": [
+      48,
+      59
+     ],
+     "md5": "d65710b68fc7ee8751eedbed12f86a71"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/viola/Viola.arco.sulC.ff.C3B3.aiff",
+     "dyn": 3,
+     "string": "sulC",
+     "split": [
+      48,
+      59
+     ],
+     "md5": "7926756ecba756164d183975a9f0c66a"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/viola/Viola.arco.sulG.pp.G3B3.aiff",
+     "dyn": 1,
+     "string": "sulG",
+     "split": [
+      55,
+      59
+     ],
+     "md5": "e6a59fe251f9186870f3383d49c591ea"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/viola/Viola.arco.sulG.mf.G3B3.aiff",
+     "dyn": 2,
+     "string": "sulG",
+     "split": [
+      55,
+      59
+     ],
+     "md5": "7b037de946d2e874588e31ea15434296"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/viola/Viola.arco.sulG.ff.G3B3.aiff",
+     "dyn": 3,
+     "string": "sulG",
+     "split": [
+      55,
+      59
+     ],
+     "md5": "b1dd0451951daf5b15a19490fb1f8f20"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/viola/Viola.arco.sulC.mf.C4B4.aiff",
+     "dyn": 2,
+     "string": "sulC",
+     "split": [
+      60,
+      71
+     ],
+     "md5": "79706d3293cac337330fdceddd17cc10"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/viola/Viola.arco.sulG.mf.C4B4.aiff",
+     "dyn": 2,
+     "string": "sulG",
+     "split": [
+      60,
+      71
+     ],
+     "md5": "05f807f8a311f9409374baf805adae75"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/viola/Viola.arco.sulC.ff.C4B4.aiff",
+     "dyn": 3,
+     "string": "sulC",
+     "split": [
+      60,
+      71
+     ],
+     "md5": "ea9f15efccfbce99dd1013b091e656f9"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/viola/Viola.arco.sulG.ff.C4B4.aiff",
+     "dyn": 3,
+     "string": "sulG",
+     "split": [
+      60,
+      71
+     ],
+     "md5": "d2e5afa7bcd0a17172cf5a0c3c1c2ec0"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/viola/Viola.arco.sulC.pp.Db4C5.aiff",
+     "dyn": 1,
+     "string": "sulC",
+     "split": [
+      61,
+      72
+     ],
+     "md5": "c604f1b36fa5adb06b976dfe920d96a4"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/viola/Viola.arco.sulG.pp.Db4B4.aiff",
+     "dyn": 1,
+     "string": "sulG",
+     "split": [
+      61,
+      71
+     ],
+     "md5": "789ed70c9dcf7b53fe590822dd6e35b1"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/viola/Viola.arco.sulD.pp.D4B4.aiff",
+     "dyn": 1,
+     "string": "sulD",
+     "split": [
+      62,
+      71
+     ],
+     "md5": "f492583f590a729a8bd9c1e56af64113"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/viola/Viola.arco.sulD.mf.D4B4.aiff",
+     "dyn": 2,
+     "string": "sulD",
+     "split": [
+      62,
+      71
+     ],
+     "md5": "4cdef34a0a3ba87084895f53a34d002f"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/viola/Viola.arco.sulD.ff.D4B4.aiff",
+     "dyn": 3,
+     "string": "sulD",
+     "split": [
+      62,
+      71
+     ],
+     "md5": "0ab7bb58e3ad70cb4552259fc36371f2"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/viola/Viola.arco.sulA.pp.A4B4.aiff",
+     "dyn": 1,
+     "string": "sulA",
+     "split": [
+      69,
+      71
+     ],
+     "md5": "97afa94efb8636f57fea88617bffb1e7"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/viola/Viola.arco.sulA.mf.A4B4.aiff",
+     "dyn": 2,
+     "string": "sulA",
+     "split": [
+      69,
+      71
+     ],
+     "md5": "b9d55a92a30759f89130c5a538dc27e2"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/viola/Viola.arco.sulA.ff.A4B4.aiff",
+     "dyn": 3,
+     "string": "sulA",
+     "split": [
+      69,
+      71
+     ],
+     "md5": "3f424bd397500f8a0c52cc0f0da472af"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/viola/Viola.arco.sulG.pp.C5Gb5.aiff",
+     "dyn": 1,
+     "string": "sulG",
+     "split": [
+      72,
+      78
+     ],
+     "md5": "b0fcf35fcb6a670c8201fd75698f868f"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/viola/Viola.arco.sulD.pp.C5B5.aiff",
+     "dyn": 1,
+     "string": "sulD",
+     "split": [
+      72,
+      83
+     ],
+     "md5": "012735497e8bb6f312ee4e6b9e16a1fc"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/viola/Viola.arco.sulA.pp.C5B5.aiff",
+     "dyn": 1,
+     "string": "sulA",
+     "split": [
+      72,
+      83
+     ],
+     "md5": "e04f0cbe48b7f5dc80420e738f4fe957"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/viola/Viola.arco.sulG.mf.C5G5.aiff",
+     "dyn": 2,
+     "string": "sulG",
+     "split": [
+      72,
+      79
+     ],
+     "md5": "bf717534b1cc9d6b51e71afc665bd58a"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/viola/Viola.arco.sulD.mf.C5B5.aiff",
+     "dyn": 2,
+     "string": "sulD",
+     "split": [
+      72,
+      83
+     ],
+     "md5": "c727081b60078ba212f16772b11e157f"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/viola/Viola.arco.sulA.mf.C5B5.aiff",
+     "dyn": 2,
+     "string": "sulA",
+     "split": [
+      72,
+      83
+     ],
+     "md5": "b74c7e774aa780cca5a66b7fb4c336e5"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/viola/Viola.arco.sulG.ff.C5Ab5.aiff",
+     "dyn": 3,
+     "string": "sulG",
+     "split": [
+      72,
+      80
+     ],
+     "md5": "d4ead551ff25ccb7353898c6861ca662"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/viola/Viola.arco.sulD.ff.C5B5.aiff",
+     "dyn": 3,
+     "string": "sulD",
+     "split": [
+      72,
+      83
+     ],
+     "md5": "fe67f4cbb1c7af70dedae349175fb7b2"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/viola/Viola.arco.sulA.ff.C5B5.aiff",
+     "dyn": 3,
+     "string": "sulA",
+     "split": [
+      72,
+      83
+     ],
+     "md5": "045cf81de3f3259b1c7f0e8a7efa911e"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/viola/Viola.arco.sulA.pp.C6G6.aiff",
+     "dyn": 1,
+     "string": "sulA",
+     "split": [
+      84,
+      91
+     ],
+     "md5": "d76dc38d39d279350e01661a61ebba2e"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/viola/Viola.arco.sulD.mf.C6Eb6.aiff",
+     "dyn": 2,
+     "string": "sulD",
+     "split": [
+      84,
+      87
+     ],
+     "md5": "2aa42d0d8bbde974bf6d08c729e1ad95"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/viola/Viola.arco.sulA.mf.C6Ab6.aiff",
+     "dyn": 2,
+     "string": "sulA",
+     "split": [
+      84,
+      92
+     ],
+     "md5": "2a3305e84595f946b5967d3afdb33ffe"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/viola/Viola.arco.sulD.ff.C6D6.aiff",
+     "dyn": 3,
+     "string": "sulD",
+     "split": [
+      84,
+      86
+     ],
+     "md5": "e7741585c214943c6b931153c8203447"
+    },
+    {
+     "repo": "iowa",
+     "path": "Strings/viola/Viola.arco.sulA.ff.C6Bb6.aiff",
+     "dyn": 3,
+     "string": "sulA",
+     "split": [
+      84,
+      94
+     ],
+     "md5": "b1b6c37568fa1ab61b8f2b9a844e7b7a"
+    }
+   ]
+  },
+  {
+   "id": "spic",
+   "name": "Spiccato Strings",
+   "family": "strings",
+   "loop": false,
+   "maxSeconds": 1.2,
+   "evenLevels": true,
+   "files": [
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/Spic/BKCtbss_Spic_E0_v1_rr1.wav",
+     "note": 28,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "cfd490e2124a4321d03c7c15edd04d69"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/Spic/BKCtbss_Spic_E0_v1_rr2.wav",
+     "note": 28,
+     "dyn": 1,
+     "rr": 2,
+     "md5": "8e0a54ce18187be4a8f4c998e57d0510"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/Spic/BKCtbss_Spic_E0_v3_rr1.wav",
+     "note": 28,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "9d70f0f2cc007738538facc02f0195d3"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/Spic/BKCtbss_Spic_E0_v3_rr2.wav",
+     "note": 28,
+     "dyn": 2,
+     "rr": 2,
+     "md5": "911495d21d49173570f0b3c2fe2a81b2"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/Spic/BKCtbss_Spic_F#0_v1_rr1.wav",
+     "note": 30,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "67594d5bc9d965d8ffce1bb11fd8baec"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/Spic/BKCtbss_Spic_F#0_v1_rr2.wav",
+     "note": 30,
+     "dyn": 1,
+     "rr": 2,
+     "md5": "c43201209a36692d8c551bf469fd07fc"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/Spic/BKCtbss_Spic_F#0_v3_rr1.wav",
+     "note": 30,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "8b1a5cd11d908a2c6b25ba367bf910c1"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/Spic/BKCtbss_Spic_F#0_v3_rr2.wav",
+     "note": 30,
+     "dyn": 2,
+     "rr": 2,
+     "md5": "9b62b50bfd343eae8824519de29987bf"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/Spic/BKCtbss_Spic_G0_v1_rr1.wav",
+     "note": 31,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "93315c3603d3139b3646aff98e938e30"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/Spic/BKCtbss_Spic_G0_v1_rr2.wav",
+     "note": 31,
+     "dyn": 1,
+     "rr": 2,
+     "md5": "e0529d7abcc539ff76c4c067b1752a57"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/Spic/BKCtbss_Spic_G0_v3_rr1.wav",
+     "note": 31,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "45213bc33543dc0cbf8c6b97e2e342da"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/Spic/BKCtbss_Spic_G0_v3_rr2.wav",
+     "note": 31,
+     "dyn": 2,
+     "rr": 2,
+     "md5": "b1b98eb59d38467362a6cf26ac1126c0"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/Spic/BKCtbss_Spic_A#0_v1_rr1.wav",
+     "note": 34,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "f7a331a5b3cc1a1ee3cd1bd7c3258f63"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/Spic/BKCtbss_Spic_A#0_v1_rr2.wav",
+     "note": 34,
+     "dyn": 1,
+     "rr": 2,
+     "md5": "c9968f58ae5f50df897c422b7bac3795"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/Spic/BKCtbss_Spic_A#0_v3_rr1.wav",
+     "note": 34,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "066d5161679efee196dee63e9a24d036"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/Spic/BKCtbss_Spic_A#0_v3_rr2.wav",
+     "note": 34,
+     "dyn": 2,
+     "rr": 2,
+     "md5": "ae4e3c3656aae27f676c0cfef3ec1a1f"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Cello Section/spic/spic_C1_v1_RR1.wav",
+     "note": 36,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "3c1e29c5228b5672e1fb86ec11461e16"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Cello Section/spic/spic_C1_v1_RR2.wav",
+     "note": 36,
+     "dyn": 1,
+     "rr": 2,
+     "md5": "50c80ebd8c5a352adc1d245d2690da70"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Cello Section/spic/spic_C1_v2_RR1.wav",
+     "note": 36,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "959f6baaacbbf6e605562e2dfffc2972"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Cello Section/spic/spic_C1_v2_RR2.wav",
+     "note": 36,
+     "dyn": 2,
+     "rr": 2,
+     "md5": "bc76bac90aa1a8f7273406ee266df71b"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Cello Section/spic/spic_E1_v1_RR1.wav",
+     "note": 40,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "79fa98a44700d7ab4bb737e0176abaae"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Cello Section/spic/spic_E1_v1_RR2.wav",
+     "note": 40,
+     "dyn": 1,
+     "rr": 2,
+     "md5": "82ebfe07d8262ebd4bc5a1b9e7d4cede"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Cello Section/spic/spic_E1_v2_RR1.wav",
+     "note": 40,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "63df54476e058b0df8b2f96b1dfee916"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Cello Section/spic/spic_E1_v2_RR2.wav",
+     "note": 40,
+     "dyn": 2,
+     "rr": 2,
+     "md5": "1439434e36e6db73ab7eaabd5d2366ce"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Cello Section/spic/spic_G1_v1_RR1.wav",
+     "note": 43,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "9288f7d05620657712cc51fba47b2785"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Cello Section/spic/spic_G1_v1_RR2.wav",
+     "note": 43,
+     "dyn": 1,
+     "rr": 2,
+     "md5": "4d20a8f84c9a3c0ac56af0528f4fbd9b"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Cello Section/spic/spic_G1_v2_RR1.wav",
+     "note": 43,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "8c55830112c89c50bf85887e5e50611a"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Cello Section/spic/spic_G1_v2_RR2.wav",
+     "note": 43,
+     "dyn": 2,
+     "rr": 2,
+     "md5": "4f48e0691fc3fd3678d6dfa18078b254"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Cello Section/spic/spic_B1_v1_RR1.wav",
+     "note": 47,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "bfa605fc3f79bb7f3eec89c085dd8e95"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Cello Section/spic/spic_B1_v1_RR2.wav",
+     "note": 47,
+     "dyn": 1,
+     "rr": 2,
+     "md5": "bcf83954954a31998168d0c6d03dbd0f"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Cello Section/spic/spic_B1_v2_RR1.wav",
+     "note": 47,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "c2b23cfbcb7c5cc8c22cf634e87145aa"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Cello Section/spic/spic_B1_v2_RR2.wav",
+     "note": 47,
+     "dyn": 2,
+     "rr": 2,
+     "md5": "0f2804f23bcf6b811b709791e99cd4e6"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Cello Section/spic/spic_D2_v1_RR1.wav",
+     "note": 50,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "85bec204ac6d199a671a472b6a587bbc"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Cello Section/spic/spic_D2_v1_RR2.wav",
+     "note": 50,
+     "dyn": 1,
+     "rr": 2,
+     "md5": "ebfcbca26d0de4b50cfc8cebb07ee916"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Cello Section/spic/spic_D2_v2_RR1.wav",
+     "note": 50,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "e8f884b6470dd8e9f767a805d0163376"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Cello Section/spic/spic_D2_v2_RR2.wav",
+     "note": 50,
+     "dyn": 2,
+     "rr": 2,
+     "md5": "999b75e8311f1dd34793e6e91bd3d0f4"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Viola Section/spic/Violas_spic_E2_v1_rr1.wav",
+     "note": 52,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "dd56dcf12684161845031695ddfae89e"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Viola Section/spic/Violas_spic_E2_v1_rr2.wav",
+     "note": 52,
+     "dyn": 1,
+     "rr": 2,
+     "md5": "bb3accf96c0389b238f5db89d19c2281"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Viola Section/spic/Violas_spic_E2_v2_rr1.wav",
+     "note": 52,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "2b38f554ee2500ca50c608002cc12a89"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Viola Section/spic/Violas_spic_E2_v2_rr2.wav",
+     "note": 52,
+     "dyn": 2,
+     "rr": 2,
+     "md5": "2f4f9d0608b21d2d57b670b0215bf68d"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Viola Section/spic/Violas_spic_G2_v1_rr1.wav",
+     "note": 55,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "6f94cf18ccc2bc60dcbd4113b4d92fea"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Viola Section/spic/Violas_spic_G2_v1_rr2.wav",
+     "note": 55,
+     "dyn": 1,
+     "rr": 2,
+     "md5": "c98242c71ab9bf81ac918a854d5795d0"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Viola Section/spic/Violas_spic_G2_v2_rr1.wav",
+     "note": 55,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "9e95ebb133d663c2bb2f2c921c2cf9e4"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Viola Section/spic/Violas_spic_G2_v2_rr2.wav",
+     "note": 55,
+     "dyn": 2,
+     "rr": 2,
+     "md5": "c5e75ef298da602ae10f5c5946401fba"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Viola Section/spic/Violas_spic_B2_v1_rr1.wav",
+     "note": 59,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "83f887a286b7b51d0d6fb48cbb328dfc"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Viola Section/spic/Violas_spic_B2_v1_rr2.wav",
+     "note": 59,
+     "dyn": 1,
+     "rr": 2,
+     "md5": "667f7b235459b936b579e3a6b4e42c79"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Viola Section/spic/Violas_spic_B2_v2_rr1.wav",
+     "note": 59,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "b3676de0ee7e7a6fbef1979670a496d2"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Viola Section/spic/Violas_spic_B2_v2_rr2.wav",
+     "note": 59,
+     "dyn": 2,
+     "rr": 2,
+     "md5": "daf8a0987a4ebfd1a2ab421ee335ffd0"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/Spic/VlnEns_Spic_D3_v1_rr1.wav",
+     "note": 62,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "517d3e14dd51bccc5ee986c81ceba1bc"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/Spic/VlnEns_Spic_D3_v1_rr2.wav",
+     "note": 62,
+     "dyn": 1,
+     "rr": 2,
+     "md5": "db9f3b536028b37921c5b5562adee2bc"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/Spic/VlnEns_Spic_D3_v2_rr1.wav",
+     "note": 62,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "dfbb677a9cc6ef0ad5257bf93c938a52"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/Spic/VlnEns_Spic_D3_v2_rr2.wav",
+     "note": 62,
+     "dyn": 2,
+     "rr": 2,
+     "md5": "33f9353cb1361b974406b0ea1a7e398c"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/Spic/VlnEns_Spic_F#3_v1_rr1.wav",
+     "note": 66,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "f7faf5b1458e72d8279410acbf20bf6a"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/Spic/VlnEns_Spic_F#3_v1_rr2.wav",
+     "note": 66,
+     "dyn": 1,
+     "rr": 2,
+     "md5": "34671dce9a439a5317b09878ba314385"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/Spic/VlnEns_Spic_F#3_v2_rr1.wav",
+     "note": 66,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "5bdb2552721202af01bbc0d68906ee3c"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/Spic/VlnEns_Spic_F#3_v2_rr2.wav",
+     "note": 66,
+     "dyn": 2,
+     "rr": 2,
+     "md5": "4492382370ceee1cbce552b11c49103a"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/Spic/VlnEns_Spic_A3_v1_rr1.wav",
+     "note": 69,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "c19ebbbf460b226b34cad9a21c77cc10"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/Spic/VlnEns_Spic_A3_v1_rr2.wav",
+     "note": 69,
+     "dyn": 1,
+     "rr": 2,
+     "md5": "ec1e99f30d97216f7885d4e9a9beb97d"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/Spic/VlnEns_Spic_A3_v2_rr1.wav",
+     "note": 69,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "be5c0b4280887a6d76b47e754c0813f1"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/Spic/VlnEns_Spic_A3_v2_rr2.wav",
+     "note": 69,
+     "dyn": 2,
+     "rr": 2,
+     "md5": "3d1649bc80f331a4d287d11ab6d0b7c5"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/Spic/VlnEns_Spic_C4_v1_rr1.wav",
+     "note": 72,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "7a898b2fe86bfb8cdc34695b464678a3"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/Spic/VlnEns_Spic_C4_v1_rr2.wav",
+     "note": 72,
+     "dyn": 1,
+     "rr": 2,
+     "md5": "b156b386a1698dbd713bf6b6e65576f7"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/Spic/VlnEns_Spic_C4_v2_rr1.wav",
+     "note": 72,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "74676d04e1c3277ae112d8e578e4ed76"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/Spic/VlnEns_Spic_C4_v2_rr2.wav",
+     "note": 72,
+     "dyn": 2,
+     "rr": 2,
+     "md5": "3033e4149a2058313cf1d2cbcbf341fe"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/Spic/VlnEns_Spic_E4_v1_rr1.wav",
+     "note": 76,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "a352586d9302ffb645533d65727edcbc"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/Spic/VlnEns_Spic_E4_v1_rr2.wav",
+     "note": 76,
+     "dyn": 1,
+     "rr": 2,
+     "md5": "48465f51aeeb99f5cddfc782ba656af9"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/Spic/VlnEns_Spic_E4_v2_rr1.wav",
+     "note": 76,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "a6004777845743b74f86fe0acb13dac1"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/Spic/VlnEns_Spic_E4_v2_rr2.wav",
+     "note": 76,
+     "dyn": 2,
+     "rr": 2,
+     "md5": "8fd3ce6e6cc4489695036377836b764c"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/Spic/VlnEns_Spic_G4_v1_rr1.wav",
+     "note": 79,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "7949ddc73f9c2a550e6ab6887ebe0bb9"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/Spic/VlnEns_Spic_G4_v1_rr2.wav",
+     "note": 79,
+     "dyn": 1,
+     "rr": 2,
+     "md5": "768186458fdeae87c411972958a852d9"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/Spic/VlnEns_Spic_G4_v2_rr1.wav",
+     "note": 79,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "3c4c774c5af0c2f4530cd3295c75af61"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/Spic/VlnEns_Spic_G4_v2_rr2.wav",
+     "note": 79,
+     "dyn": 2,
+     "rr": 2,
+     "md5": "f9dc89384c188d7012ec0ffd4760782e"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/Spic/VlnEns_Spic_B4_v1_rr1.wav",
+     "note": 83,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "f32d1958136f64b2d3ee3fab71b077b5"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/Spic/VlnEns_Spic_B4_v1_rr2.wav",
+     "note": 83,
+     "dyn": 1,
+     "rr": 2,
+     "md5": "03ebdd56cdb742b93fe1d765da76ceb8"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/Spic/VlnEns_Spic_B4_v2_rr1.wav",
+     "note": 83,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "a1680c8a2d06e1f4b445f622ec7dc157"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/Spic/VlnEns_Spic_B4_v2_rr2.wav",
+     "note": 83,
+     "dyn": 2,
+     "rr": 2,
+     "md5": "3a31b00fb64b0609ccde989537853653"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/Spic/VlnEns_Spic_D5_v1_rr1.wav",
+     "note": 86,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "972a076e15435a3325d659089378bc68"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/Spic/VlnEns_Spic_D5_v1_rr2.wav",
+     "note": 86,
+     "dyn": 1,
+     "rr": 2,
+     "md5": "9ede5c87b029302fb3a21e0d14241d12"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/Spic/VlnEns_Spic_D5_v2_rr1.wav",
+     "note": 86,
+     "dyn": 2,
+     "rr": 1,
+     "md5": "3f590af7c6635a355355ef2f618f7091"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Violin Section/Spic/VlnEns_Spic_D5_v2_rr2.wav",
+     "note": 86,
+     "dyn": 2,
+     "rr": 2,
+     "md5": "847b6c82b1f38be6b12fd820782393c7"
+    }
+   ]
+  },
+  {
+   "id": "bpizz",
+   "name": "Pizzicato Bass",
+   "family": "strings",
+   "loop": false,
+   "maxSeconds": 2.5,
+   "evenLevels": true,
+   "files": [
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_E0_v1_rr1.wav",
+     "note": 28,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "c1ff4b5ca63cb33f243798f034f1a5b7"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_E0_v1_rr2.wav",
+     "note": 28,
+     "dyn": 1,
+     "rr": 2,
+     "md5": "1ce38f719d131a19ece0604f953e0b76"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_F#0_v1_rr1.wav",
+     "note": 30,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "614c3e444372deb5b5928e6be2e1d011"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_F#0_v1_rr2.wav",
+     "note": 30,
+     "dyn": 1,
+     "rr": 2,
+     "md5": "09acd052d44d270365b92f0877cdf018"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_G0_v1_rr1.wav",
+     "note": 31,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "80c4b0fb33b7c779af60c1aa86c083dc"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_G0_v1_rr2.wav",
+     "note": 31,
+     "dyn": 1,
+     "rr": 2,
+     "md5": "6ed4913dd88e3a6a510b2732a0820cae"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_A#0_v1_rr1.wav",
+     "note": 34,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "36b94e090b9f4b8c065a6671dc341ed0"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_A#0_v1_rr2.wav",
+     "note": 34,
+     "dyn": 1,
+     "rr": 2,
+     "md5": "b118273b5494e3320fc2e28f217ffa7a"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_C1_v1_rr1.wav",
+     "note": 36,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "a387f81d7e7464a2d60f77f8faf9bd98"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_C1_v1_rr2.wav",
+     "note": 36,
+     "dyn": 1,
+     "rr": 2,
+     "md5": "f887734b871648395644e158b1d6a953"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_D1_v1_rr1.wav",
+     "note": 38,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "6b1aee313c82b9b5d0e14bb8390e9b40"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_D1_v1_rr2.wav",
+     "note": 38,
+     "dyn": 1,
+     "rr": 2,
+     "md5": "1c30eec661154bea1273f6e79cda62de"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_E1_v1_rr1.wav",
+     "note": 40,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "6467e0b5fa9affe7e97486db561e4adc"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_E1_v1_rr2.wav",
+     "note": 40,
+     "dyn": 1,
+     "rr": 2,
+     "md5": "4abc8d789e678a3a51c1a22938dab27c"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_F#1_v1_rr1.wav",
+     "note": 42,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "ff0d4f0e6b714d6c0872338c38f649fb"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_F#1_v1_rr2.wav",
+     "note": 42,
+     "dyn": 1,
+     "rr": 2,
+     "md5": "d2bcb3d5651e4d4b6264815920bbc740"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_G#1_v1_rr1.wav",
+     "note": 44,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "5c2316058d9a2324d2b51398e8e17037"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_G#1_v1_rr2.wav",
+     "note": 44,
+     "dyn": 1,
+     "rr": 2,
+     "md5": "5194a8b7c65a27ee2ed3df0bc9afeb96"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_A1_v1_rr1.wav",
+     "note": 45,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "6595faffc79a077ac16633076e447536"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_A1_v1_rr2.wav",
+     "note": 45,
+     "dyn": 1,
+     "rr": 2,
+     "md5": "2f0db8e5435b9a6bfeefb5c3b4fd0ddd"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_C#2_v1_rr1.wav",
+     "note": 49,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "8251beb85fafa267bac5a0e0b37995fd"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_C#2_v1_rr2.wav",
+     "note": 49,
+     "dyn": 1,
+     "rr": 2,
+     "md5": "92684fc4793ec5c52982d9e16f9039a2"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_E2_v1_rr1.wav",
+     "note": 52,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "f698065337d7a2e929bbaaec27f63a44"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_E2_v1_rr2.wav",
+     "note": 52,
+     "dyn": 1,
+     "rr": 2,
+     "md5": "3753ef94f58dbdaad54a4118f9f58f45"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_G#2_v1_rr1.wav",
+     "note": 56,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "60bf9d1be549f325cfd222d2657110e9"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_G#2_v1_rr2.wav",
+     "note": 56,
+     "dyn": 1,
+     "rr": 2,
+     "md5": "be6e536a5dd227fcf1000247d4747dbe"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_B2_v1_rr1.wav",
+     "note": 59,
+     "dyn": 1,
+     "rr": 1,
+     "md5": "cfd0bc1319de33bfab46e34fad59fd7f"
+    },
+    {
+     "repo": "vsco",
+     "path": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_B2_v1_rr2.wav",
+     "note": 59,
+     "dyn": 1,
+     "rr": 2,
+     "md5": "be46d22e2c46cae7136c59f0e45bcb65"
     }
    ]
   }
